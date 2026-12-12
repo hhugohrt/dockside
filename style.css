@@ -64,6 +64,21 @@ html[lang="en"] .lang [data-l="en"], html[lang="fr"] .lang [data-l="fr"] { backg
   transition: transform 0.2s var(--ease), background 0.2s;
 }
 .btn-white:hover { background: #fff; transform: scale(1.03); }
+/* Lueur qui tourne autour du bouton Télécharger */
+@property --spin { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.btn-white { position: relative; isolation: isolate; background: transparent; }
+.btn-white:hover { background: transparent; }
+.btn-white::before, .btn-white::after {
+  content: ""; position: absolute; border-radius: inherit;
+  --ring: conic-gradient(from var(--spin), rgba(255,255,255,.15) 0deg, #4f8cff 60deg, #b56bff 120deg, #ff6fb1 170deg, rgba(255,255,255,.15) 230deg, rgba(255,255,255,.15) 360deg);
+  animation: spin 3s linear infinite;
+}
+.btn-white::before { inset: -2px; z-index: -1; border: 2px solid transparent; background: linear-gradient(#f5f5f7, #f5f5f7) padding-box, var(--ring) border-box; }
+.btn-white::after { inset: -5px; z-index: -2; background: var(--ring); filter: blur(11px); opacity: 0.9; transition: inset 0.3s, opacity 0.3s; }
+.btn-white:hover::before { background: linear-gradient(#fff, #fff) padding-box, var(--ring) border-box; }
+.btn-white:hover::after { inset: -9px; opacity: 1; }
+@keyframes spin { to { --spin: 360deg; } }
+
 
 /* ---------- Hero ---------- */
 .hero { text-align: center; padding: clamp(60px, 9vw, 116px) 20px 0; position: relative; }
