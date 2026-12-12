@@ -268,7 +268,7 @@ for (const det of document.querySelectorAll('.faq details')) {
   const say = (cls, en, frTxt) => { msg.className = 'rev-note ' + cls; msg.textContent = fr() ? frTxt : en; };
   const ERR = {
     links: ['Links are not allowed in reviews.', 'Les liens ne sont pas autorisés dans les avis.'],
-    wait: ['You just posted a review. Try again in a few minutes.', 'Tu viens de publier un avis. Réessaie dans quelques minutes.'],
+    wait: ['You just posted a review. Try again in a minute.', 'Tu viens de publier un avis. Réessaie dans une minute.'],
     text: ['Write a few words.', 'Écris quelques mots.'],
   };
   form.addEventListener('submit', async (e) => {
