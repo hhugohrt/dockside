@@ -83,7 +83,7 @@ rows.forEach(([n], r) => {
       t.innerHTML = `<svg viewBox="0 0 24 24"><path fill="${br.fg}" d="${br.d}"/></svg>`;
     } else {
       t.className = 'tile png';
-      t.innerHTML = `<img src="icons/${id}.png" alt="">`;
+      t.innerHTML = `<img src="icons/${id}.png?v=1797099066" alt="">`;
     }
     t.dataset.r = r; t.dataset.i = i; t.dataset.n = n;
     t.style.setProperty('--d', `${(rows.length - 1 - r) * 0.08 + Math.abs(i - (n - 1) / 2) * 0.05}s`);
