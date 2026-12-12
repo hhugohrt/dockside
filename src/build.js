@@ -19,11 +19,11 @@ const home = (l) => (l === 'en' ? '/' : `/${l}/`);
 
 // Titres et descriptions pour Google, par langue
 const META = {
-  en: { title: 'Grwoth Interface – Free Dock & Desktop Widgets for Windows 11/10', desc: 'Replace the Windows taskbar with a fluid dock, place widgets anywhere on your desktop and get a live top island for music and volume. Free for Windows 10 and 11.', og: 'Your Windows desktop, finally beautiful.' },
+  en: { title: 'Grwoth Interface – Free Dock & Widgets for Windows 11/10', desc: 'Replace the Windows taskbar with a fluid dock, place widgets anywhere on your desktop and get a live top island for music and volume. Free for Windows 10 and 11.', og: 'Your Windows desktop, finally beautiful.' },
   fr: { title: 'Grwoth Interface – Dock et widgets gratuits pour Windows 11/10', desc: 'Remplace la barre des tâches Windows par un dock fluide, pose des widgets où tu veux sur ton bureau et pilote ta musique depuis une île animée. Gratuit, Windows 10 et 11.', og: 'Ton bureau Windows, enfin beau.' },
   es: { title: 'Grwoth Interface – Dock y widgets gratis para Windows 11/10', desc: 'Sustituye la barra de tareas de Windows por un dock fluido, coloca widgets en tu escritorio y controla tu música desde una isla animada. Gratis para Windows 10 y 11.', og: 'Tu escritorio de Windows, por fin bonito.' },
   it: { title: 'Grwoth Interface – Dock e widget gratis per Windows 11/10', desc: "Sostituisci la barra delle applicazioni di Windows con un dock fluido, metti widget dove vuoi sul desktop e controlla la musica da un'isola animata. Gratis per Windows 10 e 11.", og: 'Il tuo desktop Windows, finalmente bello.' },
-  de: { title: 'Grwoth Interface – Kostenloses Dock & Widgets für Windows 11/10', desc: 'Ersetze die Windows-Taskleiste durch ein flüssiges Dock, platziere Widgets frei auf dem Desktop und steuere Musik über eine lebendige Insel. Kostenlos für Windows 10 und 11.', og: 'Dein Windows-Desktop, endlich schön.' },
+  de: { title: 'Grwoth Interface – Gratis Dock & Widgets für Windows 11/10', desc: 'Ersetze die Windows-Taskleiste durch ein flüssiges Dock, platziere Widgets frei auf dem Desktop und steuere Musik über eine lebendige Insel. Kostenlos für Windows 10 und 11.', og: 'Dein Windows-Desktop, endlich schön.' },
   zh: { title: 'Grwoth Interface – 免费的 Windows 11/10 程序坞与桌面小组件', desc: '用流畅的程序坞替换 Windows 任务栏，在桌面任意位置放置小组件，并在顶部岛控制音乐和音量。免费支持 Windows 10 和 11。', og: '你的 Windows 桌面，终于好看了。' },
 };
 
