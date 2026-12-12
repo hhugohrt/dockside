@@ -13,7 +13,7 @@ const FR = {
   'hero.lead': "Un dock fluide, des widgets que tu poses où tu veux et une île vivante en haut de l'écran. Grwoth Interface remplace la barre des tâches sans rien casser.",
   'store.small': 'Télécharger sur',
   'hero.see': 'Voir en direct',
-  'ss.q': 'Windows affiche une alerte ?',
+  'ss.q': '<b>Windows affiche une alerte ?</b> <u>Clique ici pour comprendre pourquoi</u>',
   'ss.a': "C'est normal : l'app est nouvelle et pas encore signée, donc Windows ne la connaît pas. Sur l'écran bleu, clique sur <b>Informations complémentaires</b> puis <b>Exécuter quand même</b>. Si ton navigateur bloque le téléchargement, choisis <b>Conserver</b>. La signature arrive bientôt.",
   'q6': 'Comment vous contacter ?',
   'a6': 'Écris-nous à <a href="mailto:hello@grwoth.io">hello@grwoth.io</a> : une question, un bug, une idée, on lit tout.',

@@ -447,3 +447,10 @@ section.reviews { max-width: 1120px; margin: 0 auto; padding: clamp(100px, 13vw,
 /* ---------- Contact ---------- */
 footer a.mail, .faq a { color: var(--fg); text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.25); transition: border-color .2s ease; }
 footer a.mail:hover, .faq a:hover { border-color: var(--fg); }
+
+.ss-note summary { color: var(--fg); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); }
+.ss-note summary b { font-weight: 700; }
+.ss-note summary u { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255,255,255,.35); color: var(--mute); }
+.ss-note summary:hover u { color: var(--fg); text-decoration-color: var(--fg); }
+.ss-note summary svg.chev { width: 13px; height: 13px; stroke-width: 2.2; transition: transform .2s ease; }
+.ss-note[open] summary svg.chev { transform: rotate(180deg); }
