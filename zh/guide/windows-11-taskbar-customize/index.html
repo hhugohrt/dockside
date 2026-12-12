@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>如何自定义 Windows 11 任务栏（2026 指南）</title>
+<meta name="description" content="图标居中或靠左、自动隐藏任务栏、在桌面添加程序坞和小组件：一步步教你自定义 Windows 11 和 Windows 10 任务栏。">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://grwoth.io/zh/guide/windows-11-taskbar-customize/">
+<link rel="alternate" hreflang="en" href="https://grwoth.io/guide/customize-windows-11-taskbar/">
+<link rel="alternate" hreflang="fr" href="https://grwoth.io/fr/guide/personnaliser-barre-des-taches-windows-11/">
+<link rel="alternate" hreflang="es" href="https://grwoth.io/es/guia/personalizar-barra-de-tareas-windows-11/">
+<link rel="alternate" hreflang="it" href="https://grwoth.io/it/guida/personalizzare-barra-delle-applicazioni-windows-11/">
+<link rel="alternate" hreflang="de" href="https://grwoth.io/de/anleitung/windows-11-taskleiste-anpassen/">
+<link rel="alternate" hreflang="zh-Hans" href="https://grwoth.io/zh/guide/windows-11-taskbar-customize/">
+<link rel="alternate" hreflang="x-default" href="https://grwoth.io/guide/customize-windows-11-taskbar/">
+<link rel="icon" href="/favicon.png">
+<meta name="theme-color" content="#0a0a0c">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Grwoth Interface">
+<meta property="og:url" content="https://grwoth.io/zh/guide/windows-11-taskbar-customize/">
+<meta property="og:title" content="如何自定义 Windows 11 任务栏（2026 指南）">
+<meta property="og:description" content="图标居中或靠左、自动隐藏任务栏、在桌面添加程序坞和小组件：一步步教你自定义 Windows 11 和 Windows 10 任务栏。">
+<meta property="og:image" content="https://grwoth.io/og/zh.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="如何自定义 Windows 11 任务栏（2026 指南）">
+<meta name="twitter:description" content="图标居中或靠左、自动隐藏任务栏、在桌面添加程序坞和小组件：一步步教你自定义 Windows 11 和 Windows 10 任务栏。">
+<meta name="twitter:image" content="https://grwoth.io/og/zh.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=1797104604">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://grwoth.io/zh/guide/windows-11-taskbar-customize/#article","headline":"如何自定义 Windows 11 任务栏（2026 指南）","description":"图标居中或靠左、自动隐藏任务栏、在桌面添加程序坞和小组件：一步步教你自定义 Windows 11 和 Windows 10 任务栏。","inLanguage":"zh-Hans","datePublished":"2026-12-12","dateModified":"2026-12-12","mainEntityOfPage":"https://grwoth.io/zh/guide/windows-11-taskbar-customize/","image":"https://grwoth.io/og/zh.png","author":{"@type":"Organization","name":"Grwoth","url":"https://grwoth.io/"},"publisher":{"@type":"Organization","name":"Grwoth","logo":{"@type":"ImageObject","url":"https://grwoth.io/g-white.png"}},"about":{"@type":"SoftwareApplication","name":"Grwoth Interface","operatingSystem":"Windows 10, Windows 11","applicationCategory":"DesktopEnhancementApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Grwoth Interface","item":"https://grwoth.io/zh/"},{"@type":"ListItem","position":2,"name":"如何自定义 Windows 11 任务栏（2026 指南）","item":"https://grwoth.io/zh/guide/windows-11-taskbar-customize/"}]}]}</script>
+</head>
+<body class="guide-page">
+<header class="nav">
+  <a class="brand" href="/zh/"><img src="/g-white.png" alt="" width="20" height="20"><span>Grwoth</span></a>
+  <nav class="nav-pill" aria-label="Main">
+    <a href="/zh/#features" data-i18n="nav.features">功能</a>
+    <a href="/zh/#demo" data-i18n="nav.demo">预览</a>
+    <a href="/zh/#install" data-i18n="nav.install">安装</a>
+    <a href="/zh/#reviews" data-i18n="nav.reviews">评价</a>
+    <a href="/zh/#faq" data-i18n="nav.faq">常见问题</a>
+  </nav>
+  <div class="nav-end">
+    <details class="lang-menu"><summary aria-label="Language">中文<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="lang-list"><a href="/guide/customize-windows-11-taskbar/" hreflang="en" lang="en" data-setlang="en">English</a><a href="/fr/guide/personnaliser-barre-des-taches-windows-11/" hreflang="fr" lang="fr" data-setlang="fr">Français</a><a href="/es/guia/personalizar-barra-de-tareas-windows-11/" hreflang="es" lang="es" data-setlang="es">Español</a><a href="/it/guida/personalizzare-barra-delle-applicazioni-windows-11/" hreflang="it" lang="it" data-setlang="it">Italiano</a><a href="/de/anleitung/windows-11-taskleiste-anpassen/" hreflang="de" lang="de" data-setlang="de">Deutsch</a><a href="/zh/guide/windows-11-taskbar-customize/" hreflang="zh-Hans" lang="zh-Hans" data-setlang="zh" aria-current="true">中文</a></div></details>
+    <a class="btn-white" href="#" data-dl data-i18n="nav.cta">下载</a>
+  </div>
+</header>
+<main id="top">
+  <article class="article">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/zh/">Grwoth Interface</a><span>›</span><span>指南</span></nav>
+    <p class="kicker">指南</p>
+    <h1>如何自定义 <em>Windows 11 任务栏</em></h1>
+    <p class="article-lead">Windows 自带能改的设置、它做不到的事，以及如何用程序坞和桌面小组件更进一步。同样适用于 Windows 10。</p>
+    <p class="article-meta">更新于 2026年12月12日 · 阅读约 4 分钟</p>
+    
+<h2>1. Windows 自带的设置</h2>
+<p>打开<b>设置 › 个性化 › 任务栏</b>（或右键单击任务栏 › <b>任务栏设置</b>）。在这里你可以：</p>
+<ul>
+<li><b>把图标移到左侧：</b>任务栏行为 › 任务栏对齐方式 › 靠左。</li>
+<li><b>自动隐藏任务栏：</b>任务栏行为 › 自动隐藏任务栏。</li>
+<li><b>去掉不用的按钮：</b>在任务栏项中关闭搜索、任务视图或小组件。</li>
+<li><b>固定或取消固定应用：</b>右键单击应用 › 固定到任务栏 / 从任务栏取消固定。</li>
+<li><b>更改颜色：</b>设置 › 个性化 › 颜色，选择深色模式，并在任务栏上显示主题色。</li>
+</ul>
+<p>在 <b>Windows 10</b> 中，同样的选项位于设置 › 个性化 › 任务栏，另外还有“使用小任务栏按钮”。</p>
+
+<h2>2. Windows 做不到的事</h2>
+<ul>
+<li>鼠标悬停时图标没有放大效果。</li>
+<li>几乎无法调整图标大小和间距。</li>
+<li>小组件只能待在侧边面板里，不能随意放在桌面上。</li>
+<li>没有单独的应用音量，也不能一眼看到音乐控制。</li>
+<li>没有与壁纸匹配的图标主题。</li>
+</ul>
+
+<h2>3. 用程序坞和小组件更进一步</h2>
+<p><a href="/zh/">Grwoth Interface</a> 是一款免费应用：用流畅的程序坞替换任务栏，把小组件直接放到桌面上，并在屏幕顶部加入会动的顶部岛。</p>
+<ol>
+<li><b>下载</b> Grwoth Interface 并运行安装程序。如果 Windows 显示“Windows 已保护你的电脑”，点击<b>更多信息</b>，再点击<b>仍要运行</b>。</li>
+<li>在欢迎界面<b>选择语言、城市和壁纸</b>。</li>
+<li><b>任务栏里的应用已经在程序坞中了。</b>鼠标悬停即可放大，拖动可排序，右键查看选项。</li>
+<li>按 <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>W</kbd> <b>添加小组件</b>：天气、日历、时钟、便笺、提醒事项、计时器、照片……</li>
+<li>在设置中<b>打造你的风格</b>：图标大小和放大效果、图标主题（黑、灰、绿、蓝、粉、金或与壁纸匹配）、壁纸。</li>
+</ol>
+
+<h2>4. 恢复原样</h2>
+<p>想要回到经典任务栏？右键单击程序坞，取消勾选“隐藏 Windows 任务栏”；或在设置 › 应用中卸载：Windows 任务栏会自动恢复。</p>
+
+    <div class="article-cta">
+      <a class="store" href="https://github.com/hhugohrt/dockside/releases/latest/download/Grwoth-Interface-Setup.exe" data-dl>
+        <svg class="win" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2h9.5v9.5H2zM12.5 2H22v9.5h-9.5zM2 12.5h9.5V22H2zM12.5 12.5H22V22h-9.5z"/></svg>
+        <span class="store-txt"><small>下载适用于</small><b>Windows</b></span>
+      </a>
+      <p>免费下载 Grwoth Interface · 版本 1.7.1 · Windows 10 和 11 · 123 MB · 一键安装</p>
+      <a class="back" href="/zh/">← 返回首页</a>
+    </div>
+  </article>
+</main>
+<footer>
+  <nav class="foot-links" aria-label="Links">
+    <a href="/zh/guide/windows-11-taskbar-customize/" data-i18n="foot.guide">指南：自定义 Windows 11 任务栏</a>
+    <a href="/zh/#faq" data-i18n="nav.faq">常见问题</a>
+    <a href="https://github.com/hhugohrt/dockside/releases" data-i18n="foot.rel">所有版本</a>
+  </nav>
+  <nav class="foot-langs" aria-label="Languages"><a href="/guide/customize-windows-11-taskbar/" hreflang="en" lang="en" data-setlang="en">English</a><a href="/fr/guide/personnaliser-barre-des-taches-windows-11/" hreflang="fr" lang="fr" data-setlang="fr">Français</a><a href="/es/guia/personalizar-barra-de-tareas-windows-11/" hreflang="es" lang="es" data-setlang="es">Español</a><a href="/it/guida/personalizzare-barra-delle-applicazioni-windows-11/" hreflang="it" lang="it" data-setlang="it">Italiano</a><a href="/de/anleitung/windows-11-taskleiste-anpassen/" hreflang="de" lang="de" data-setlang="de">Deutsch</a><a href="/zh/guide/windows-11-taskbar-customize/" hreflang="zh-Hans" lang="zh-Hans" data-setlang="zh" aria-current="true">中文</a></nav>
+  <span>© 2026 Grwoth Interface · <a class="mail" href="mailto:hello@grwoth.io">hello@grwoth.io</a></span>
+  <span data-i18n="foot">独立项目，与 Microsoft 和 Apple 无关。</span>
+</footer>
+<script>
+for (const a of document.querySelectorAll('[data-setlang]')) a.addEventListener('click', () => { try { localStorage.setItem('lang', a.dataset.setlang); } catch (e) {} });
+const m = document.querySelector('.lang-menu'); document.addEventListener('click', (e) => { if (m && !m.contains(e.target)) m.open = false; });
+</script>
+</body>
+</html>

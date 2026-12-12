@@ -2,67 +2,33 @@
 const DOWNLOAD_URL = 'https://github.com/hhugohrt/dockside/releases/latest/download/Grwoth-Interface-Setup.exe';
 for (const a of document.querySelectorAll('[data-dl]')) a.href = DOWNLOAD_URL;
 
-// ---------- Langue : anglais par défaut, français au choix ----------
-const FR = {
-  'nav.features': 'Fonctions', 'nav.demo': 'Aperçu', 'nav.install': 'Installer', 'nav.faq': 'Questions', 'nav.reviews': 'Avis',
-  'rev.kicker': 'Avis', 'rev.title': "Ce qu'ils <em>en pensent.</em>", 'rev.empty': "Pas encore d'avis. Sois le premier à dire ce que tu en penses.",
-  'rev.form': 'Laisser un avis', 'rev.name': 'Ton prénom', 'rev.text': "Qu'est-ce qui te plaît ? Qu'est-ce que tu changerais ?",
-  'rev.send': 'Publier mon avis', 'rev.note': "Pas besoin de compte. Ton avis s'affiche tout de suite.",
-  'rev.avg': 'sur 5', 'rev.count': 'avis', 'nav.cta': 'Télécharger',
-  'hero.title': 'Ton bureau Windows,<br><em>enfin beau.</em>',
-  'hero.lead': "Un dock fluide, des widgets que tu poses où tu veux et une île vivante en haut de l'écran. Grwoth Interface remplace la barre des tâches sans rien casser.",
-  'store.small': 'Télécharger sur',
-  'hero.see': 'Voir en direct',
-  'ss.q': '<b>Windows affiche une alerte ?</b> <u>Clique ici pour comprendre pourquoi</u>',
-  'ss.a': "C'est normal : l'app est nouvelle et pas encore signée, donc Windows ne la connaît pas. Sur l'écran bleu, clique sur <b>Informations complémentaires</b> puis <b>Exécuter quand même</b>. Si ton navigateur bloque le téléchargement, choisis <b>Conserver</b>. La signature arrive bientôt.",
-  'q6': 'Comment vous contacter ?',
-  'a6': 'Écris-nous à <a href="mailto:hello@grwoth.io">hello@grwoth.io</a> : une question, un bug, une idée, on lit tout.',
-  'hero.meta': 'Version 1.7.1 · Windows 10 et 11 · 124 Mo · Installation en un clic',
-  'demo.kicker': 'Aperçu en direct', 'demo.title': 'Essaie-le, <em>ici même.</em>', 'demo.hint': 'Passe la souris sur le dock, clique sur une icône',
-  'w.weather': 'Nuageux<br>H : 9° B : 1°', 'w.day': 'SAMEDI', 'w.cal': "Aucun événement aujourd'hui",
-  'feat.kicker': 'Fonctions', 'feat.title': 'Trois choses, <em>bien faites.</em>',
-  'f1.t': 'Le dock', 'f1.p': "Tes apps grossissent sous la souris, rebondissent à l'ouverture et un point montre celles qui tournent. Il se range quand une fenêtre passe en plein écran et revient dès que tu touches le bas.",
-  'f2.t': 'Les widgets', 'f2.p': 'Météo, calendrier, horloges du monde, bourse, rappels, notes, minuteur, photos… Glisse-les où tu veux : des guides les alignent tout seuls. Trois styles : verre, clair ou sombre.',
-  'f3.t': "L'île", 'f3.p': "Une pastille noire en haut de l'écran qui prend vie : pochette et contrôles de ta musique, minuteur, recharge… Et un mixeur pour régler le son de chaque app (musique, Discord, navigateur) séparément.",
-  'd1.t': 'Léger', 'd1.p': 'Tourne discrètement en fond.',
-  'd2.t': 'Réversible', 'd2.p': 'La désinstallation remet la barre des tâches Windows.',
-  'd3.t': 'Hors ligne', 'd3.p': 'Pas de compte. Tout reste sur ton PC.',
-  'd4.t': 'À ton goût', 'd4.p': "Une fenêtre Réglages pour le dock, les apps, les widgets et l'île.",
-  'ins.kicker': 'Installation', 'ins.title': 'Prêt en <em>une minute.</em>',
-  's1': '<b>Télécharge</b> <code>Grwoth-Interface-Setup.exe</code>.',
-  's2': "<b>Lance-le.</b> Si Windows affiche « Windows a protégé votre ordinateur », clique sur <em>Informations complémentaires</em> puis <em>Exécuter quand même</em>. C'est normal pour une nouvelle app.",
-  's3': "<b>C'est prêt.</b> Le dock apparaît en bas. Clic droit dessus pour les réglages, <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>W</kbd> pour modifier les widgets.",
-  'faq.kicker': 'Questions', 'faq.title': 'Tes questions, <em>nos réponses.</em>',
-  'q1': "C'est vraiment gratuit ?", 'a1': "Oui. Pas d'abonnement, pas de compte, pas de pub.",
-  'q2': 'Est-ce que ça marche sur mon PC ?', 'a2': "Sur Windows 10 et Windows 11, en 64 bits. Le dock et l'île s'adaptent à ton écran, 4K comprise.",
-  'q3': 'Je peux garder la barre des tâches Windows ?', 'a3': 'Oui : clic droit sur le dock, puis décoche « Cacher la barre des tâches Windows ».',
-  'q4': 'Comment je le désinstalle ?', 'a4': 'Paramètres › Applications › Grwoth Interface › Désinstaller. La barre des tâches Windows revient automatiquement.',
-  'q5': 'Pourquoi mon antivirus le signale ?', 'a5': "Grwoth Interface pilote les fenêtres et la barre des tâches de Windows, ce que certains antivirus jugent suspect par prudence. L'app ne lit rien d'autre et n'envoie rien sur Internet, à part la météo et la bourse si tu utilises ces widgets.",
-  'fin.note': 'Pour ceux qui tiennent à leur bureau.',
-  'fin.lets': 'On y va', 'fin.title': 'Change de <em>bureau.</em>',
-  'foot': 'Projet indépendant, sans lien avec Microsoft ni Apple.',
+// ---------- Langue : une vraie page par langue (/, /fr/, /es/, /it/, /de/, /zh/) ----------
+const LANG = (document.documentElement.lang || 'en').slice(0, 2);
+const LOCALE = { en: 'en-US', fr: 'fr-FR', es: 'es-ES', it: 'it-IT', de: 'de-DE', zh: 'zh-CN' }[LANG] || 'en-US';
+const UI = {
+  review: { en: ['review', 'reviews'], fr: ['avis', 'avis'], es: ['reseña', 'reseñas'], it: ['recensione', 'recensioni'], de: ['Bewertung', 'Bewertungen'], zh: ['条评价', '条评价'] },
+  sending: { en: 'Sending…', fr: 'Envoi…', es: 'Enviando…', it: 'Invio…', de: 'Wird gesendet…', zh: '发送中…' },
+  ok: { en: 'Thanks! Your review is live.', fr: 'Merci ! Ton avis est en ligne.', es: '¡Gracias! Tu reseña ya está publicada.', it: 'Grazie! La tua recensione è online.', de: 'Danke! Deine Bewertung ist online.', zh: '谢谢！你的评价已发布。' },
+  links: { en: 'Links are not allowed in reviews.', fr: 'Les liens ne sont pas autorisés dans les avis.', es: 'No se permiten enlaces en las reseñas.', it: 'I link non sono ammessi nelle recensioni.', de: 'Links sind in Bewertungen nicht erlaubt.', zh: '评价中不能包含链接。' },
+  wait: { en: 'You just posted a review. Try again in a minute.', fr: 'Tu viens de publier un avis. Réessaie dans une minute.', es: 'Acabas de publicar una reseña. Inténtalo en un minuto.', it: 'Hai appena pubblicato una recensione. Riprova tra un minuto.', de: 'Du hast gerade bewertet. Versuch es in einer Minute erneut.', zh: '你刚发布过评价，请一分钟后再试。' },
+  text: { en: 'Write a few words.', fr: 'Écris quelques mots.', es: 'Escribe unas palabras.', it: 'Scrivi qualche parola.', de: 'Schreib ein paar Worte.', zh: '请写几句话。' },
+  err: { en: 'Something went wrong. Try again.', fr: 'Un problème est survenu. Réessaie.', es: 'Algo salió mal. Inténtalo de nuevo.', it: 'Si è verificato un problema. Riprova.', de: 'Etwas ist schiefgelaufen. Versuch es erneut.', zh: '出了点问题，请重试。' },
+  net: { en: 'Connection problem. Try again.', fr: 'Problème de connexion. Réessaie.', es: 'Problema de conexión. Inténtalo de nuevo.', it: 'Problema di connessione. Riprova.', de: 'Verbindungsproblem. Versuch es erneut.', zh: '网络问题，请重试。' },
 };
-const META = {
-  en: { title: document.title, desc: document.querySelector('meta[name=description]').content },
-  fr: { title: "Grwoth Interface : un dock, des widgets et une île animée pour Windows", desc: "Grwoth Interface transforme le bureau de Windows : un dock fluide, des widgets à poser où tu veux et une île animée pour ta musique, tes minuteurs et le son de chaque app. Gratuit." },
-};
-const nodes = [...document.querySelectorAll('[data-i18n]')];
-const phs = [...document.querySelectorAll('[data-i18n-ph]')];
-for (const n of phs) n.dataset.en = n.placeholder;
-for (const n of nodes) n.dataset.en = n.innerHTML; // le texte anglais d'origine
-function setLang(l) {
-  document.documentElement.lang = l;
-  for (const n of nodes) n.innerHTML = l === 'fr' ? (FR[n.dataset.i18n] ?? n.dataset.en) : n.dataset.en;
-  for (const n of phs) n.placeholder = l === 'fr' ? (FR[n.dataset.i18nPh] ?? n.dataset.en) : n.dataset.en;
-  if (window.renderReviews) window.renderReviews();
-  document.title = META[l].title;
-  document.querySelector('meta[name=description]').content = META[l].desc;
-  try { localStorage.setItem('lang', l); } catch {}
-}
-let saved = null;
-try { saved = localStorage.getItem('lang'); } catch {}
-if (saved === 'fr') setLang('fr');
-document.querySelector('.lang').addEventListener('click', () => setLang(document.documentElement.lang === 'fr' ? 'en' : 'fr'));
+const t = (k) => UI[k][LANG] || UI[k].en;
+// Choix de langue : mémorisé ; à la première visite de l'accueil anglais, on propose la langue du navigateur
+for (const a of document.querySelectorAll('[data-setlang]')) a.addEventListener('click', () => { try { localStorage.setItem('lang', a.dataset.setlang); } catch {} });
+(() => {
+  if (LANG !== 'en' || !/^\/(index\.html)?$/.test(location.pathname)) return;
+  let saved = null;
+  try { saved = localStorage.getItem('lang'); } catch {}
+  if (saved === 'en') return;
+  const nav = (saved || (navigator.languages && navigator.languages[0]) || navigator.language || '').slice(0, 2).toLowerCase();
+  if (['fr', 'es', 'it', 'de', 'zh'].includes(nav)) location.replace('/' + nav + '/' + location.hash);
+})();
+// Menu des langues
+const langMenu = document.querySelector('.lang-menu');
+if (langMenu) document.addEventListener('click', (e) => { if (!langMenu.contains(e.target)) langMenu.open = false; });
 
 // ---------- Arène d'icônes ----------
 // Vraies icônes : PNG pour les apps du dock, logos officiels (simple-icons, CC0) pour les autres
@@ -86,7 +52,7 @@ rows.forEach(([n], r) => {
     const t = document.createElement('div');
     if (id === 'G') {
       t.className = 'tile hero-tile';
-      t.innerHTML = '<img src="g-white.png" alt="">';
+      t.innerHTML = '<img src="/g-white.png" alt="">';
     } else if (BRANDS[id]) {
       const br = BRANDS[id];
       t.className = 'tile';
@@ -94,7 +60,7 @@ rows.forEach(([n], r) => {
       t.innerHTML = `<svg viewBox="0 0 24 24"><path fill="${br.fg}" d="${br.d}"/></svg>`;
     } else {
       t.className = 'tile png';
-      t.innerHTML = `<img src="icons/${id}.png?v=1797099066" alt="">`;
+      t.innerHTML = `<img src="/icons/${id}.png?v=1797099066" alt="">`;
     }
     t.dataset.r = r; t.dataset.i = i; t.dataset.n = n;
     t.style.setProperty('--d', `${(rows.length - 1 - r) * 0.08 + Math.abs(i - (n - 1) / 2) * 0.05}s`);
@@ -228,7 +194,6 @@ for (const det of document.querySelectorAll('.faq details')) {
   const msg = document.getElementById('rev-msg');
   const sendBtn = form.querySelector('button[type="submit"]');
   const opened = Date.now();
-  const fr = () => document.documentElement.lang === 'fr';
   const starsHtml = (n) => '<span class="stars">' + '★'.repeat(n) + '<span class="off">' + '★'.repeat(5 - n) + '</span></span>';
   let reviews = [];
   window.renderReviews = () => {
@@ -237,8 +202,8 @@ for (const det of document.querySelectorAll('.faq details')) {
     sum.hidden = !reviews.length;
     if (!reviews.length) return;
     const avg = reviews.reduce((a, r) => a + r.rating, 0) / reviews.length;
-    sum.innerHTML = '<b>' + avg.toFixed(1).replace('.', fr() ? ',' : '.') + '</b>' + starsHtml(Math.round(avg)) +
-      '<span>' + reviews.length + ' ' + (fr() ? 'avis' : reviews.length > 1 ? 'reviews' : 'review') + '</span>';
+    sum.innerHTML = '<b>' + avg.toFixed(1).replace('.', ['fr', 'es', 'it', 'de'].includes(LANG) ? ',' : '.') + '</b>' + starsHtml(Math.round(avg)) +
+      '<span>' + reviews.length + ' ' + t('review')[reviews.length > 1 ? 1 : 0] + '</span>';
     for (const r of reviews) {
       const card = document.createElement('article');
       card.className = 'rev-card';
@@ -252,7 +217,7 @@ for (const det of document.querySelectorAll('.faq details')) {
       const nm = document.createElement('b');
       nm.textContent = r.name;
       const dt = document.createElement('span');
-      dt.textContent = '· ' + new Date(r.date).toLocaleDateString(fr() ? 'fr-FR' : 'en-US', { month: 'short', year: 'numeric' });
+      dt.textContent = '· ' + new Date(r.date).toLocaleDateString(LOCALE, { month: 'short', year: 'numeric' });
       who.append(av, nm, dt);
       card.append(p, who);
       grid.append(card);
@@ -268,12 +233,7 @@ for (const det of document.querySelectorAll('.faq details')) {
     s.addEventListener('mouseenter', () => paint(Number(s.dataset.v)));
   });
   form.querySelector('.stars-in').addEventListener('mouseleave', () => paint(rating));
-  const say = (cls, en, frTxt) => { msg.className = 'rev-note ' + cls; msg.textContent = fr() ? frTxt : en; };
-  const ERR = {
-    links: ['Links are not allowed in reviews.', 'Les liens ne sont pas autorisés dans les avis.'],
-    wait: ['You just posted a review. Try again in a minute.', 'Tu viens de publier un avis. Réessaie dans une minute.'],
-    text: ['Write a few words.', 'Écris quelques mots.'],
-  };
+  const say = (cls, key) => { msg.className = 'rev-note ' + cls; msg.textContent = t(key); };
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const nameEl = document.getElementById('rev-name');
@@ -282,18 +242,18 @@ for (const det of document.querySelectorAll('.faq details')) {
     const bad = !rating ? form.querySelector('.stars-in') : text.length < 3 ? textEl : null;
     if (bad) { bad.classList.remove('shake'); void bad.offsetWidth; bad.classList.add('shake'); return; }
     sendBtn.disabled = true;
-    say('', 'Sending…', 'Envoi…');
+    say('', 'sending');
     try {
       const r = await fetch(API, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ rating, name: nameEl.value.trim(), text, lang: fr() ? 'fr' : 'en', website: form.website.value, elapsed: Date.now() - opened }),
+        body: JSON.stringify({ rating, name: nameEl.value.trim(), text, lang: LANG, website: form.website.value, elapsed: Date.now() - opened }),
       });
       const j = await r.json().catch(() => ({}));
-      if (!r.ok) { const m = ERR[j.error] || ['Something went wrong. Try again.', 'Un problème est survenu. Réessaie.']; say('err', m[0], m[1]); return; }
+      if (!r.ok) { say('err', UI[j.error] ? j.error : 'err'); return; }
       if (j.review) { reviews.unshift(j.review); window.renderReviews(); }
       form.reset(); rating = 0; paint(0);
-      say('ok', 'Thanks! Your review is live.', 'Merci ! Ton avis est en ligne.');
-    } catch { say('err', 'Connection problem. Try again.', 'Problème de connexion. Réessaie.'); }
+      say('ok', 'ok');
+    } catch { say('err', 'net'); }
     finally { sendBtn.disabled = false; }
   });
 })();

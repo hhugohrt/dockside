@@ -1,0 +1,224 @@
+// Génère le site statique multilingue : node src/build.js
+// Pages : / (en), /fr/, /es/, /it/, /de/, /zh/ + un guide par langue, sitemap.xml, robots.txt, 404.html
+const fs = require('fs');
+const path = require('path');
+const { eachKey, eachPh } = require('./html.js');
+
+const ROOT = path.join(__dirname, '..');
+const SITE = 'https://grwoth.io';
+const DOWNLOAD_URL = 'https://github.com/hhugohrt/dockside/releases/latest/download/Grwoth-Interface-Setup.exe';
+const API = 'https://grwoth-avis.netlify.app/api/reviews';
+const INDEXNOW_KEY = 'b7e3f1c94a2d4e8f9c0a6d5e2f1b3c47';
+const TODAY = new Date().toISOString().slice(0, 10);
+
+const LANGS = ['en', 'fr', 'es', 'it', 'de', 'zh'];
+const HREFLANG = { en: 'en', fr: 'fr', es: 'es', it: 'it', de: 'de', zh: 'zh-Hans' };
+const OG_LOCALE = { en: 'en_US', fr: 'fr_FR', es: 'es_ES', it: 'it_IT', de: 'de_DE', zh: 'zh_CN' };
+const NAMES = { en: 'English', fr: 'Français', es: 'Español', it: 'Italiano', de: 'Deutsch', zh: '中文' };
+const home = (l) => (l === 'en' ? '/' : `/${l}/`);
+
+// Titres et descriptions pour Google, par langue
+const META = {
+  en: { title: 'Grwoth Interface – Free Dock & Desktop Widgets for Windows 11/10', desc: 'Replace the Windows taskbar with a fluid dock, place widgets anywhere on your desktop and get a live top island for music and volume. Free for Windows 10 and 11.', og: 'Your Windows desktop, finally beautiful.' },
+  fr: { title: 'Grwoth Interface – Dock et widgets gratuits pour Windows 11/10', desc: 'Remplace la barre des tâches Windows par un dock fluide, pose des widgets où tu veux sur ton bureau et pilote ta musique depuis une île animée. Gratuit, Windows 10 et 11.', og: 'Ton bureau Windows, enfin beau.' },
+  es: { title: 'Grwoth Interface – Dock y widgets gratis para Windows 11/10', desc: 'Sustituye la barra de tareas de Windows por un dock fluido, coloca widgets en tu escritorio y controla tu música desde una isla animada. Gratis para Windows 10 y 11.', og: 'Tu escritorio de Windows, por fin bonito.' },
+  it: { title: 'Grwoth Interface – Dock e widget gratis per Windows 11/10', desc: "Sostituisci la barra delle applicazioni di Windows con un dock fluido, metti widget dove vuoi sul desktop e controlla la musica da un'isola animata. Gratis per Windows 10 e 11.", og: 'Il tuo desktop Windows, finalmente bello.' },
+  de: { title: 'Grwoth Interface – Kostenloses Dock & Widgets für Windows 11/10', desc: 'Ersetze die Windows-Taskleiste durch ein flüssiges Dock, platziere Widgets frei auf dem Desktop und steuere Musik über eine lebendige Insel. Kostenlos für Windows 10 und 11.', og: 'Dein Windows-Desktop, endlich schön.' },
+  zh: { title: 'Grwoth Interface – 免费的 Windows 11/10 程序坞与桌面小组件', desc: '用流畅的程序坞替换 Windows 任务栏，在桌面任意位置放置小组件，并在顶部岛控制音乐和音量。免费支持 Windows 10 和 11。', og: '你的 Windows 桌面，终于好看了。' },
+};
+
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const strip = (s) => String(s).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+
+// Version et taille de l'app
+let VER = '1.7.1', MB = 124;
+try { VER = require(path.join(ROOT, '..', 'mac-dock', 'package.json')).version; } catch {}
+try {
+  const f = path.join(ROOT, '..', 'mac-dock', 'dist', `Grwoth-Interface-Setup-${VER}.exe`);
+  MB = Math.round(fs.statSync(f).size / 1048576);
+} catch {}
+
+const DICT = { en: {} };
+for (const l of LANGS.slice(1)) DICT[l] = require(`./i18n/${l}.js`);
+const GUIDES = require('./guides.js');
+const template = fs.readFileSync(path.join(__dirname, 'template.html'), 'utf8');
+const V = Math.floor(Date.now() / 1000);
+
+// Valeurs EN tirées du modèle (pour la FAQ en données structurées)
+const EN = {};
+eachKey(template, 'data-i18n', (k, v) => { EN[k] = v.trim(); });
+const tr = (l, k) => (l === 'en' ? EN[k] : DICT[l][k] ?? EN[k]);
+
+function fill(s, l) {
+  return s.replace(/\{\{HOME\}\}/g, home(l)).replace(/\{\{GUIDE\}\}/g, '/' + GUIDES[l].slug)
+    .replace(/\{\{VER\}\}/g, VER).replace(/\{\{MB\}\}/g, MB).replace(/\{\{LANG\}\}/g, HREFLANG[l]);
+}
+
+function langMenu(l, hrefOf) {
+  const items = LANGS.map((x) => `<a href="${hrefOf(x)}" hreflang="${HREFLANG[x]}" lang="${HREFLANG[x]}" data-setlang="${x}"${x === l ? ' aria-current="true"' : ''}>${NAMES[x]}</a>`).join('');
+  return `<details class="lang-menu"><summary aria-label="Language">${l === 'zh' ? '中文' : l.toUpperCase()}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="lang-list">${items}</div></details>`;
+}
+function langLinks(l, hrefOf) {
+  return `<nav class="foot-langs" aria-label="Languages">${LANGS.map((x) => `<a href="${hrefOf(x)}" hreflang="${HREFLANG[x]}" lang="${HREFLANG[x]}" data-setlang="${x}"${x === l ? ' aria-current="true"' : ''}>${NAMES[x]}</a>`).join('')}</nav>`;
+}
+
+function head(l, { title, desc, url, alt, type, ld, ogTitle }) {
+  const alts = LANGS.map((x) => `<link rel="alternate" hreflang="${HREFLANG[x]}" href="${SITE}${alt(x)}">`).join('\n');
+  return `<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="${SITE}${url}">
+${alts}
+<link rel="alternate" hreflang="x-default" href="${SITE}${alt('en')}">
+<link rel="icon" href="/favicon.png">
+<meta name="theme-color" content="#0a0a0c">
+<meta property="og:type" content="${type}">
+<meta property="og:site_name" content="Grwoth Interface">
+<meta property="og:url" content="${SITE}${url}">
+<meta property="og:title" content="${esc(ogTitle || title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:image" content="${SITE}/og/${l}.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="${OG_LOCALE[l]}">
+${LANGS.filter((x) => x !== l).map((x) => `<meta property="og:locale:alternate" content="${OG_LOCALE[x]}">`).join('\n')}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(ogTitle || title)}">
+<meta name="twitter:description" content="${esc(desc)}">
+<meta name="twitter:image" content="${SITE}/og/${l}.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=${V}">
+<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`;
+}
+
+function homeLd(l, reviews) {
+  const url = SITE + home(l);
+  const app = {
+    '@type': 'SoftwareApplication', '@id': SITE + '/#app', name: 'Grwoth Interface', url,
+    description: META[l].desc, applicationCategory: 'DesktopEnhancementApplication', applicationSubCategory: 'Dock, desktop widgets',
+    operatingSystem: 'Windows 10, Windows 11', softwareVersion: VER, fileSize: MB + ' MB', downloadUrl: DOWNLOAD_URL,
+    installUrl: DOWNLOAD_URL, image: `${SITE}/og/${l}.png`, screenshot: `${SITE}/og/${l}.png`, inLanguage: LANGS.map((x) => HREFLANG[x]),
+    isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR', availability: 'https://schema.org/InStock' },
+    publisher: { '@id': SITE + '/#org' },
+  };
+  if (reviews.length) {
+    const avg = reviews.reduce((a, r) => a + r.rating, 0) / reviews.length;
+    app.aggregateRating = { '@type': 'AggregateRating', ratingValue: avg.toFixed(1), ratingCount: reviews.length, bestRating: 5, worstRating: 1 };
+    app.review = reviews.slice(0, 10).map((r) => ({ '@type': 'Review', author: { '@type': 'Person', name: r.name || 'Anonymous' }, datePublished: String(r.date).slice(0, 10), reviewBody: r.text, reviewRating: { '@type': 'Rating', ratingValue: r.rating, bestRating: 5, worstRating: 1 } }));
+  }
+  const faq = [];
+  for (let i = 1; i <= 11; i++) faq.push({ '@type': 'Question', name: strip(tr(l, 'q' + i)), acceptedAnswer: { '@type': 'Answer', text: strip(fill(tr(l, 'a' + i), l)) } });
+  return { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'Organization', '@id': SITE + '/#org', name: 'Grwoth', url: SITE + '/', logo: SITE + '/g-white.png', email: 'hello@grwoth.io' },
+    { '@type': 'WebSite', '@id': SITE + '/#site', name: 'Grwoth Interface', url: SITE + '/', inLanguage: HREFLANG[l], publisher: { '@id': SITE + '/#org' } },
+    { '@type': 'WebPage', '@id': url + '#page', url, name: META[l].title, description: META[l].desc, inLanguage: HREFLANG[l], isPartOf: { '@id': SITE + '/#site' }, about: { '@id': SITE + '/#app' } },
+    app,
+    { '@type': 'FAQPage', '@id': url + '#faq', inLanguage: HREFLANG[l], mainEntity: faq },
+  ] };
+}
+
+function translate(html, l) {
+  if (l !== 'en') {
+    html = eachKey(html, 'data-i18n', (k) => DICT[l][k]);
+    html = eachPh(html, (k) => DICT[l][k]);
+  }
+  return html;
+}
+
+function write(rel, html) {
+  const f = path.join(ROOT, rel);
+  fs.mkdirSync(path.dirname(f), { recursive: true });
+  fs.writeFileSync(f, html);
+}
+
+function page(l, reviews) {
+  let h = translate(template, l);
+  h = h.replace('<!--HEAD-->', head(l, { title: META[l].title, desc: META[l].desc, url: home(l), alt: home, type: 'website', ld: homeLd(l, reviews), ogTitle: META[l].og }));
+  h = h.replace('<!--LANGMENU-->', langMenu(l, home)).replace('<!--LANGLINKS-->', langLinks(l, home));
+  h = h.replace(/href="#" data-dl/g, `href="${DOWNLOAD_URL}" data-dl`);
+  h = h.replace(/\?v=\d+/g, '?v=' + V);
+  return fill(h, l);
+}
+
+function guidePage(l) {
+  const g = GUIDES[l];
+  const url = '/' + g.slug;
+  const gHref = (x) => '/' + GUIDES[x].slug;
+  const tpl = translate(template, l);
+  const header = tpl.slice(tpl.indexOf('<header'), tpl.indexOf('</header>') + 9).replace('<!--LANGMENU-->', langMenu(l, gHref));
+  const footer = tpl.slice(tpl.indexOf('<footer'), tpl.indexOf('</footer>') + 9).replace('<!--LANGLINKS-->', langLinks(l, gHref));
+  const ld = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'Article', '@id': SITE + url + '#article', headline: g.title, description: g.desc, inLanguage: HREFLANG[l], datePublished: '2026-12-12', dateModified: TODAY,
+      mainEntityOfPage: SITE + url, image: `${SITE}/og/${l}.png`, author: { '@type': 'Organization', name: 'Grwoth', url: SITE + '/' }, publisher: { '@type': 'Organization', name: 'Grwoth', logo: { '@type': 'ImageObject', url: SITE + '/g-white.png' } },
+      about: { '@type': 'SoftwareApplication', name: 'Grwoth Interface', operatingSystem: 'Windows 10, Windows 11', applicationCategory: 'DesktopEnhancementApplication', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } } },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Grwoth Interface', item: SITE + home(l) },
+      { '@type': 'ListItem', position: 2, name: g.title, item: SITE + url } ] },
+  ] };
+  const date = new Date(TODAY).toLocaleDateString({ en: 'en-US', fr: 'fr-FR', es: 'es-ES', it: 'it-IT', de: 'de-DE', zh: 'zh-CN' }[l], { day: 'numeric', month: 'long', year: 'numeric' });
+  const html = `<!DOCTYPE html>
+<html lang="${HREFLANG[l]}">
+<head>
+${head(l, { title: g.title, desc: g.desc, url, alt: gHref, type: 'article', ld })}
+</head>
+<body class="guide-page">
+${header}
+<main id="top">
+  <article class="article">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="${home(l)}">Grwoth Interface</a><span>›</span><span>${esc(g.kicker)}</span></nav>
+    <p class="kicker">${g.kicker}</p>
+    <h1>${g.h1}</h1>
+    <p class="article-lead">${g.lead}</p>
+    <p class="article-meta">${g.updated} ${date} · ${g.read}</p>
+    ${g.body}
+    <div class="article-cta">
+      <a class="store" href="${DOWNLOAD_URL}" data-dl>
+        <svg class="win" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2h9.5v9.5H2zM12.5 2H22v9.5h-9.5zM2 12.5h9.5V22H2zM12.5 12.5H22V22h-9.5z"/></svg>
+        <span class="store-txt"><small>${tr(l, 'store.small')}</small><b>Windows</b></span>
+      </a>
+      <p>${g.cta} · ${fill(tr(l, 'hero.meta'), l)}</p>
+      <a class="back" href="${home(l)}">← ${g.back}</a>
+    </div>
+  </article>
+</main>
+${footer}
+<script>
+for (const a of document.querySelectorAll('[data-setlang]')) a.addEventListener('click', () => { try { localStorage.setItem('lang', a.dataset.setlang); } catch (e) {} });
+const m = document.querySelector('.lang-menu'); document.addEventListener('click', (e) => { if (m && !m.contains(e.target)) m.open = false; });
+</script>
+</body>
+</html>
+`;
+  return fill(html, l);
+}
+
+function sitemap() {
+  const groups = [home, (x) => '/' + GUIDES[x].slug];
+  let s = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n';
+  groups.forEach((g, gi) => {
+    for (const l of LANGS) {
+      s += `  <url>\n    <loc>${SITE}${g(l)}</loc>\n    <lastmod>${TODAY}</lastmod>\n    <changefreq>${gi ? 'monthly' : 'weekly'}</changefreq>\n    <priority>${gi ? '0.8' : (l === 'en' ? '1.0' : '0.9')}</priority>\n`;
+      for (const x of LANGS) s += `    <xhtml:link rel="alternate" hreflang="${HREFLANG[x]}" href="${SITE}${g(x)}"/>\n`;
+      s += `    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${g('en')}"/>\n  </url>\n`;
+    }
+  });
+  return s + '</urlset>\n';
+}
+
+(async () => {
+  let reviews = [];
+  try { const r = await fetch(API); if (r.ok) reviews = (await r.json()).filter((x) => x && x.rating && x.text); } catch {}
+  for (const l of LANGS) {
+    write(home(l).slice(1) + 'index.html', page(l, reviews));
+    write(GUIDES[l].slug + 'index.html', guidePage(l));
+  }
+  write('sitemap.xml', sitemap());
+  write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+  write(INDEXNOW_KEY + '.txt', INDEXNOW_KEY);
+  write('404.html', `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found · Grwoth Interface</title><meta name="robots" content="noindex"><link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/style.css?v=${V}"></head><body class="guide-page"><main class="article" style="text-align:center;padding-top:20vh"><p class="kicker">404</p><h1>Page not found.</h1><p class="article-lead">${LANGS.map((x) => `<a href="${home(x)}">${NAMES[x]}</a>`).join(' · ')}</p></main></body></html>\n`);
+  console.log(`OK · v${VER} · ${MB} MB · ${reviews.length} avis · ${LANGS.length * 2} pages`);
+})();
