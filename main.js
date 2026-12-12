@@ -10,7 +10,7 @@ const FR = {
   'hero.lead': "Un dock fluide, des widgets que tu poses où tu veux et une île vivante en haut de l'écran. Grwoth Interface remplace la barre des tâches sans rien casser.",
   'store.small': 'Télécharger sur',
   'hero.see': 'Voir en direct',
-  'hero.meta': 'Version 1.3.1 · 122 Mo · Installation en un clic',
+  'hero.meta': 'Version 1.4.0 · 116 Mo · Installation en un clic',
   'demo.kicker': 'Aperçu en direct', 'demo.title': 'Essaie-le, <em>ici même.</em>', 'demo.hint': 'Passe la souris sur le dock, clique sur une icône',
   'w.weather': 'Nuageux<br>H : 9° B : 1°', 'w.day': 'SAMEDI', 'w.cal': "Aucun événement aujourd'hui",
   'feat.kicker': 'Fonctions', 'feat.title': 'Trois choses, <em>bien faites.</em>',
