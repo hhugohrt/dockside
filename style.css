@@ -429,3 +429,8 @@ section.reviews { max-width: 1120px; margin: 0 auto; padding: clamp(100px, 13vw,
 .rev-form .shake { animation: shake 0.4s; }
 @keyframes shake { 25% { translate: -6px 0; } 75% { translate: 6px 0; } }
 .rev-note { margin: 0; text-align: center; color: var(--mute); font-size: 13px; }
+.rev-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.rev-form { position: relative; }
+.rev-note.ok { color: #30d158; }
+.rev-note.err { color: #ff6961; }
+.rev-form button[disabled] { opacity: 0.6; cursor: default; }

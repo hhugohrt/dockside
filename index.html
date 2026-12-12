@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1797101281">
+<link rel="stylesheet" href="style.css?v=1797101631">
 </head>
 <body>
 
@@ -168,8 +168,9 @@
       </div>
       <input id="rev-name" maxlength="40" autocomplete="nickname" data-i18n-ph="rev.name" placeholder="Your first name">
       <textarea id="rev-text" maxlength="600" rows="4" data-i18n-ph="rev.text" placeholder="What do you like? What would you change?"></textarea>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn-white" type="submit" data-i18n="rev.send">Publish my review</button>
-      <p class="rev-note" data-i18n="rev.note">Opens GitHub to post it (free account). Reviews appear here once checked.</p>
+      <p class="rev-note" id="rev-msg" data-i18n="rev.note">No account needed. Your review shows up right away.</p>
     </form>
   </section>
 
@@ -207,6 +208,6 @@
   <span data-i18n="foot">Independent project, not affiliated with Microsoft or Apple.</span>
 </footer>
 
-<script src="main.js?v=1797101281"></script>
+<script src="main.js?v=1797101631"></script>
 </body>
 </html>

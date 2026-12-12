@@ -7,7 +7,7 @@ const FR = {
   'nav.features': 'Fonctions', 'nav.demo': 'Aperçu', 'nav.install': 'Installer', 'nav.faq': 'Questions', 'nav.reviews': 'Avis',
   'rev.kicker': 'Avis', 'rev.title': "Ce qu'ils <em>en pensent.</em>", 'rev.empty': "Pas encore d'avis. Sois le premier à dire ce que tu en penses.",
   'rev.form': 'Laisser un avis', 'rev.name': 'Ton prénom', 'rev.text': "Qu'est-ce qui te plaît ? Qu'est-ce que tu changerais ?",
-  'rev.send': 'Publier mon avis', 'rev.note': "Ouvre GitHub pour le publier (compte gratuit). Les avis s'affichent ici une fois vérifiés.",
+  'rev.send': 'Publier mon avis', 'rev.note': "Pas besoin de compte. Ton avis s'affiche tout de suite.",
   'rev.avg': 'sur 5', 'rev.count': 'avis', 'nav.cta': 'Télécharger',
   'hero.chip': 'Gratuit · Windows 10 et 11',
   'hero.title': 'Ton bureau Windows,<br><em>enfin beau.</em>',
@@ -215,13 +215,16 @@ for (const det of document.querySelectorAll('.faq details')) {
   });
 }
 
-// ---------- Avis : de vrais avis, publiés sur GitHub et affichés une fois validés (étiquette « avis ») ----------
+// ---------- Avis : envoyés sans compte au petit serveur grwoth-avis (Netlify), affichés tout de suite ----------
 (() => {
-  const REPO = 'hhugohrt/dockside';
+  const API = 'https://grwoth-avis.netlify.app/api/reviews';
   const grid = document.getElementById('rev-grid');
   const empty = document.getElementById('rev-empty');
   const sum = document.getElementById('rev-sum');
   const form = document.getElementById('rev-form');
+  const msg = document.getElementById('rev-msg');
+  const sendBtn = form.querySelector('button[type="submit"]');
+  const opened = Date.now();
   const fr = () => document.documentElement.lang === 'fr';
   const starsHtml = (n) => '<span class="stars">' + '★'.repeat(n) + '<span class="off">' + '★'.repeat(5 - n) + '</span></span>';
   let reviews = [];
@@ -252,21 +255,8 @@ for (const det of document.querySelectorAll('.faq details')) {
       grid.append(card);
     }
   };
-  // Format d'un avis : « Rating: 4/5 », « Name: … », une ligne vide, puis le texte
-  const parse = (it) => {
-    const b = String(it.body || '');
-    const m = /Rating:\s*([1-5])\s*\/\s*5/i.exec(b) || /([1-5])\s*\/\s*5/.exec(it.title || '');
-    if (!m) return null;
-    const name = (/Name:\s*(.+)/i.exec(b) || [])[1] || (it.user && it.user.login) || 'Anonymous';
-    const text = b.replace(/Rating:.*\n?/i, '').replace(/Name:.*\n?/i, '').trim();
-    if (!text) return null;
-    return { rating: Number(m[1]), name: name.trim().slice(0, 40), text: text.slice(0, 600), date: it.created_at };
-  };
-  fetch('https://api.github.com/repos/' + REPO + '/issues?labels=avis&state=all&per_page=50')
-    .then((r) => (r.ok ? r.json() : []))
-    .then((list) => { reviews = (Array.isArray(list) ? list : []).map(parse).filter(Boolean); window.renderReviews(); })
-    .catch(() => {});
-  // Formulaire : note + prénom + texte, puis ouverture de GitHub pré-rempli
+  fetch(API).then((r) => (r.ok ? r.json() : [])).then((list) => { reviews = Array.isArray(list) ? list : []; window.renderReviews(); }).catch(() => {});
+
   let rating = 0;
   const stars = [...form.querySelectorAll('.stars-in button')];
   const paint = (n) => stars.forEach((s, i) => s.classList.toggle('on', i < n));
@@ -275,14 +265,32 @@ for (const det of document.querySelectorAll('.faq details')) {
     s.addEventListener('mouseenter', () => paint(Number(s.dataset.v)));
   });
   form.querySelector('.stars-in').addEventListener('mouseleave', () => paint(rating));
-  form.addEventListener('submit', (e) => {
+  const say = (cls, en, frTxt) => { msg.className = 'rev-note ' + cls; msg.textContent = fr() ? frTxt : en; };
+  const ERR = {
+    links: ['Links are not allowed in reviews.', 'Les liens ne sont pas autorisés dans les avis.'],
+    wait: ['You just posted a review. Try again in a few minutes.', 'Tu viens de publier un avis. Réessaie dans quelques minutes.'],
+    text: ['Write a few words.', 'Écris quelques mots.'],
+  };
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const name = document.getElementById('rev-name').value.trim();
-    const text = document.getElementById('rev-text').value.trim();
-    const bad = !rating ? form.querySelector('.stars-in') : !text ? document.getElementById('rev-text') : null;
+    const nameEl = document.getElementById('rev-name');
+    const textEl = document.getElementById('rev-text');
+    const text = textEl.value.trim();
+    const bad = !rating ? form.querySelector('.stars-in') : text.length < 3 ? textEl : null;
     if (bad) { bad.classList.remove('shake'); void bad.offsetWidth; bad.classList.add('shake'); return; }
-    const body = 'Rating: ' + rating + '/5\nName: ' + (name || 'Anonymous') + '\n\n' + text;
-    const url = 'https://github.com/' + REPO + '/issues/new?title=' + encodeURIComponent('Review ' + '★'.repeat(rating) + ' ' + rating + '/5') + '&body=' + encodeURIComponent(body);
-    window.open(url, '_blank', 'noopener');
+    sendBtn.disabled = true;
+    say('', 'Sending…', 'Envoi…');
+    try {
+      const r = await fetch(API, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ rating, name: nameEl.value.trim(), text, lang: fr() ? 'fr' : 'en', website: form.website.value, elapsed: Date.now() - opened }),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) { const m = ERR[j.error] || ['Something went wrong. Try again.', 'Un problème est survenu. Réessaie.']; say('err', m[0], m[1]); return; }
+      if (j.review) { reviews.unshift(j.review); window.renderReviews(); }
+      form.reset(); rating = 0; paint(0);
+      say('ok', 'Thanks! Your review is live.', 'Merci ! Ton avis est en ligne.');
+    } catch { say('err', 'Connection problem. Try again.', 'Problème de connexion. Réessaie.'); }
+    finally { sendBtn.disabled = false; }
   });
 })();
