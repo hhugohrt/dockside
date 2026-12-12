@@ -172,3 +172,37 @@ for (const el of document.querySelectorAll('.gcard, .details > div, .steps li, .
   el.classList.add('reveal');
   io.observe(el);
 }
+
+// ---------- FAQ : ouverture et fermeture en douceur ----------
+const FAQ_MS = 700;
+const FAQ_EASE = 'cubic-bezier(0.45, 0, 0.2, 1)';
+for (const det of document.querySelectorAll('.faq details')) {
+  const sum = det.querySelector('summary');
+  const body = det.querySelector('p');
+  let anim = null;
+  sum.addEventListener('click', (e) => {
+    e.preventDefault();
+    if (reduce) { det.open = !det.open; return; }
+    const start = det.offsetHeight;
+    if (anim) anim.cancel();
+    const opening = !det.open || det.classList.contains('closing');
+    det.classList.remove('closing');
+    if (opening) {
+      det.open = true;
+      const end = sum.offsetHeight + body.offsetHeight + parseFloat(getComputedStyle(body).marginBottom);
+      det.style.overflow = 'hidden';
+      body.animate([{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], { duration: FAQ_MS, easing: FAQ_EASE });
+      anim = det.animate({ height: [`${start}px`, `${end}px`] }, { duration: FAQ_MS, easing: FAQ_EASE });
+    } else {
+      det.classList.add('closing');
+      det.style.overflow = 'hidden';
+      body.animate([{ opacity: 1 }, { opacity: 0 }], { duration: FAQ_MS * 0.6, easing: 'ease', fill: 'forwards' });
+      anim = det.animate({ height: [`${start}px`, `${sum.offsetHeight}px`] }, { duration: FAQ_MS, easing: FAQ_EASE });
+    }
+    anim.onfinish = () => {
+      if (det.classList.contains('closing')) { det.open = false; det.classList.remove('closing'); for (const a of body.getAnimations()) a.cancel(); }
+      det.style.overflow = '';
+      anim = null;
+    };
+  });
+}

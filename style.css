@@ -340,7 +340,7 @@ section.features, section.install, section.faq { max-width: 1120px; margin: 0 au
 .faq details { border-bottom: 1px solid var(--line); }
 .faq summary { cursor: pointer; list-style: none; padding: 22px 0; font-size: 19px; font-weight: 600; letter-spacing: -0.02em; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: ""; flex: none; width: 10px; height: 10px; border-right: 2px solid var(--mute); border-bottom: 2px solid var(--mute); rotate: 45deg; translate: 0 -3px; transition: rotate 0.35s var(--ease), translate 0.35s var(--ease); }
+.faq summary::after { content: ""; flex: none; width: 10px; height: 10px; border-right: 2px solid var(--mute); border-bottom: 2px solid var(--mute); rotate: 45deg; translate: 0 -3px; transition: rotate 0.7s cubic-bezier(0.45, 0, 0.2, 1), translate 0.7s cubic-bezier(0.45, 0, 0.2, 1); }
 .faq details[open] summary::after { rotate: -135deg; translate: 0 3px; }
 .faq details p { color: var(--mute2); margin: 0 0 22px; font-size: 16px; }
 
@@ -401,3 +401,4 @@ footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10
 .tile.png img { width: 118%; height: 118%; max-width: none; filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.55)); }
 .dock i.app { background: var(--img) center / 118% no-repeat; box-shadow: none; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.3)); }
 .mx b[style] { background: var(--img) center / 118% no-repeat; border-radius: 4px; }
+.faq details.closing summary::after { rotate: 45deg; translate: 0 -3px; }
