@@ -394,3 +394,10 @@ footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* Vraies icônes */
+.tile.png { background: none; box-shadow: none; }
+.tile.png::before { display: none; }
+.tile.png img { width: 118%; height: 118%; max-width: none; filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.55)); }
+.dock i.app { background: var(--img) center / 118% no-repeat; box-shadow: none; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.3)); }
+.mx b[style] { background: var(--img) center / 118% no-repeat; border-radius: 4px; }
