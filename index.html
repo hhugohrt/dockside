@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dockside : un dock, des widgets et une île animée pour Windows</title>
+<meta name="description" content="Dockside transforme le bureau de Windows : un dock fluide avec agrandissement, des widgets à poser où tu veux et une île animée qui affiche ta musique, ton minuteur et le son de chaque app. Gratuit.">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#"><img src="icon.png" alt="" width="28" height="28"> Dockside</a>
+  <nav>
+    <a href="#fonctions">Fonctions</a>
+    <a href="#installer">Installer</a>
+    <a href="#faq">Questions</a>
+  </nav>
+  <a class="btn btn-sm" href="#telecharger" data-dl>Télécharger</a>
+</header>
+
+<main>
+  <!-- ---------- Héros ---------- -->
+  <section class="hero">
+    <p class="eyebrow">Gratuit · Windows 10 et 11</p>
+    <h1>Ton bureau Windows,<br><span class="grad">enfin beau.</span></h1>
+    <p class="lead">Un dock fluide, des widgets que tu poses où tu veux et une île animée en haut de l'écran. Dockside remplace la barre des tâches sans rien casser.</p>
+    <div class="cta" id="telecharger">
+      <a class="btn" href="#" data-dl>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 10 4.5v7H3zM11 4.4 21 3v8.5H11zM3 12.5h7v7l-7-1zM11 12.5h10V21l-10-1.4z" fill="currentColor"/></svg>
+        Télécharger pour Windows
+      </a>
+      <span class="meta">Version 1.0.0 · 122 Mo · Installation en un clic</span>
+    </div>
+
+    <!-- Démo : un faux bureau interactif -->
+    <div class="screen" aria-label="Aperçu de Dockside sur un bureau">
+      <div class="wall"></div>
+
+      <div class="island" id="island">
+        <div class="lay l-idle"></div>
+        <div class="lay l-music">
+          <div class="cover"></div>
+          <div class="wave"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="lay l-timer">
+          <svg class="ring" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" fill="none" stroke="rgba(255,159,10,.3)" stroke-width="2.5"/><circle class="ring-v" cx="10" cy="10" r="7.5" fill="none" stroke="#ff9f0a" stroke-width="2.5" stroke-linecap="round" transform="rotate(-90 10 10)"/></svg>
+          <span class="t-time">24:59</span>
+        </div>
+        <div class="lay l-mix">
+          <div class="mx"><b></b><span><i style="width:72%"></i></span></div>
+          <div class="mx"><b class="b2"></b><span><i style="width:40%"></i></span></div>
+          <div class="mx"><b class="b3"></b><span><i style="width:88%"></i></span></div>
+        </div>
+      </div>
+
+      <div class="widgets">
+        <div class="w w-weather">
+          <div class="w-city">Paris</div>
+          <div class="w-temp">8°</div>
+          <div class="w-sub">Nuageux<br>H : 9° B : 1°</div>
+        </div>
+        <div class="w w-cal">
+          <div class="w-day">SAMEDI</div>
+          <div class="w-num">12</div>
+          <div class="w-sub">Aucun événement aujourd'hui</div>
+        </div>
+        <div class="w w-stock">
+          <div class="st"><b>CAC 40</b><svg viewBox="0 0 60 18"><path d="M0 12 8 10l6 3 8-6 7 2 8-5 7 3 8-6 8 1" fill="none" stroke="#ff453a" stroke-width="1.6"/></svg><em class="dn">−0,37 %</em></div>
+          <div class="st"><b>NVDA</b><svg viewBox="0 0 60 18"><path d="M0 14 9 12l6 1 7-5 8 2 7-6 8 1 7-5 8-2" fill="none" stroke="#30d158" stroke-width="1.6"/></svg><em class="up">+1,56 %</em></div>
+        </div>
+      </div>
+
+      <div class="dock" id="dock">
+        <i style="--a:#5ac8fa;--b:#007aff"></i>
+        <i style="--a:#ffd60a;--b:#ff9f0a"></i>
+        <i style="--a:#ff6482;--b:#ff2d55"></i>
+        <i style="--a:#7cf39a;--b:#30d158"></i>
+        <i style="--a:#bf8cff;--b:#7d4dff"></i>
+        <i style="--a:#ffb27a;--b:#ff6a2b"></i>
+        <i style="--a:#9aa4b8;--b:#5b6475"></i>
+        <span class="sep"></span>
+        <i style="--a:#e9edf3;--b:#b8bfcc"></i>
+      </div>
+    </div>
+    <p class="hint">Passe la souris sur le dock, clique sur une icône</p>
+  </section>
+
+  <!-- ---------- Fonctions ---------- -->
+  <section class="features" id="fonctions">
+    <h2>Trois choses, bien faites.</h2>
+    <div class="grid">
+      <article class="card">
+        <div class="ico">
+          <svg viewBox="0 0 24 24"><rect x="3" y="15" width="18" height="6" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="6" y="17" width="3" height="2" rx=".8" fill="currentColor"/><rect x="10.5" y="17" width="3" height="2" rx=".8" fill="currentColor"/><rect x="15" y="17" width="3" height="2" rx=".8" fill="currentColor"/></svg>
+        </div>
+        <h3>Le dock</h3>
+        <p>Tes apps grossissent sous la souris, rebondissent à l'ouverture et un point montre celles qui tournent. Il se range quand une fenêtre passe en grand et revient dès que tu touches le bas de l'écran.</p>
+      </article>
+      <article class="card">
+        <div class="ico">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="3" width="8" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="13" width="18" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        </div>
+        <h3>Les widgets</h3>
+        <p>Météo, calendrier, horloges du monde, bourse, rappels, notes, minuteur, compte à rebours, photos… Glisse-les sur le bureau : des guides les alignent tout seuls. Trois styles : verre, clair ou sombre.</p>
+      </article>
+      <article class="card">
+        <div class="ico">
+          <svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="5" rx="2.5" fill="currentColor"/><path d="M4 14h16M4 18h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </div>
+        <h3>L'île</h3>
+        <p>Une pastille noire en haut de l'écran qui s'anime selon ce que tu fais : pochette et contrôles de ta musique, minuteur, recharge… Et un mixeur pour régler le son de chaque app (musique, Discord, navigateur) séparément.</p>
+      </article>
+    </div>
+
+    <div class="details">
+      <div><b>Léger</b><span>Tourne en fond, sans rien installer d'autre.</span></div>
+      <div><b>Réversible</b><span>La désinstallation remet la barre des tâches Windows.</span></div>
+      <div><b>Hors ligne</b><span>Pas de compte, tout reste sur ton PC.</span></div>
+      <div><b>Personnalisable</b><span>Taille, agrandissement, fond d'écran, widgets.</span></div>
+    </div>
+  </section>
+
+  <!-- ---------- Installation ---------- -->
+  <section class="install" id="installer">
+    <h2>Installé en une minute.</h2>
+    <ol class="steps">
+      <li><span>1</span><div><b>Télécharge</b> le fichier <code>Dockside-Setup.exe</code>.</div></li>
+      <li><span>2</span><div><b>Lance-le.</b> Si Windows affiche « Windows a protégé votre ordinateur », clique sur <em>Informations complémentaires</em> puis <em>Exécuter quand même</em>. C'est normal pour une nouvelle app.</div></li>
+      <li><span>3</span><div><b>C'est prêt.</b> Le dock apparaît en bas. Clic droit dessus pour les réglages, <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>W</kbd> pour modifier les widgets.</div></li>
+    </ol>
+  </section>
+
+  <!-- ---------- FAQ ---------- -->
+  <section class="faq" id="faq">
+    <h2>Questions</h2>
+    <details><summary>C'est vraiment gratuit ?</summary><p>Oui. Pas d'abonnement, pas de compte, pas de pub.</p></details>
+    <details><summary>Est-ce que ça marche sur mon PC ?</summary><p>Sur Windows 10 et Windows 11, en 64 bits. Le dock et l'île s'adaptent à ton écran, y compris en 4K.</p></details>
+    <details><summary>Je peux garder la barre des tâches Windows ?</summary><p>Oui : clic droit sur le dock, puis décoche « Cacher la barre des tâches Windows ».</p></details>
+    <details><summary>Comment je le désinstalle ?</summary><p>Paramètres › Applications › Dockside › Désinstaller. La barre des tâches Windows revient automatiquement.</p></details>
+    <details><summary>Pourquoi mon antivirus le signale ?</summary><p>Dockside pilote les fenêtres et la barre des tâches de Windows, ce que certains antivirus jugent suspect par prudence. L'app ne lit rien d'autre et n'envoie rien sur Internet, à part la météo et la bourse si tu utilises ces widgets.</p></details>
+  </section>
+
+  <section class="final">
+    <img src="icon.png" alt="" width="88" height="88">
+    <h2>Prêt à changer de bureau ?</h2>
+    <a class="btn" href="#" data-dl>Télécharger Dockside</a>
+  </section>
+</main>
+
+<footer>
+  <span>© 2026 Dockside</span>
+  <span>Projet indépendant, sans lien avec Microsoft ni Apple.</span>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
