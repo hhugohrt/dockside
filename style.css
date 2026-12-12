@@ -235,3 +235,8 @@ footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .card, .details > div, .steps li, .faq details { opacity: 1; transform: none; }
 }
+
+/* Logo Growth Interface */
+.hero-logo { display: block; margin: 0 auto 22px; width: clamp(84px, 11vw, 120px); height: auto; filter: drop-shadow(0 12px 40px rgba(180, 140, 255, 0.45)); animation: float 6s ease-in-out infinite; }
+@keyframes float { 50% { transform: translateY(-6px); } }
+.brand img { border-radius: 7px; }

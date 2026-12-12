@@ -1,5 +1,5 @@
 // Lien du fichier d'installation : à remplacer par l'adresse finale (ex. GitHub Releases)
-const DOWNLOAD_URL = 'https://github.com/hhugohrt/dockside/releases/latest/download/Dockside-Setup.exe';
+const DOWNLOAD_URL = 'https://github.com/hhugohrt/dockside/releases/latest/download/Growth-Interface-Setup.exe';
 
 for (const a of document.querySelectorAll('[data-dl]')) a.href = DOWNLOAD_URL;
 
