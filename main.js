@@ -4,13 +4,17 @@ for (const a of document.querySelectorAll('[data-dl]')) a.href = DOWNLOAD_URL;
 
 // ---------- Langue : anglais par défaut, français au choix ----------
 const FR = {
-  'nav.features': 'Fonctions', 'nav.demo': 'Aperçu', 'nav.install': 'Installer', 'nav.faq': 'Questions', 'nav.cta': 'Télécharger',
+  'nav.features': 'Fonctions', 'nav.demo': 'Aperçu', 'nav.install': 'Installer', 'nav.faq': 'Questions', 'nav.reviews': 'Avis',
+  'rev.kicker': 'Avis', 'rev.title': "Ce qu'ils <em>en pensent.</em>", 'rev.empty': "Pas encore d'avis. Sois le premier à dire ce que tu en penses.",
+  'rev.form': 'Laisser un avis', 'rev.name': 'Ton prénom', 'rev.text': "Qu'est-ce qui te plaît ? Qu'est-ce que tu changerais ?",
+  'rev.send': 'Publier mon avis', 'rev.note': "Ouvre GitHub pour le publier (compte gratuit). Les avis s'affichent ici une fois vérifiés.",
+  'rev.avg': 'sur 5', 'rev.count': 'avis', 'nav.cta': 'Télécharger',
   'hero.chip': 'Gratuit · Windows 10 et 11',
   'hero.title': 'Ton bureau Windows,<br><em>enfin beau.</em>',
   'hero.lead': "Un dock fluide, des widgets que tu poses où tu veux et une île vivante en haut de l'écran. Grwoth Interface remplace la barre des tâches sans rien casser.",
   'store.small': 'Télécharger sur',
   'hero.see': 'Voir en direct',
-  'hero.meta': 'Version 1.4.0 · 116 Mo · Installation en un clic',
+  'hero.meta': 'Version 1.5.0 · 116 Mo · Installation en un clic',
   'demo.kicker': 'Aperçu en direct', 'demo.title': 'Essaie-le, <em>ici même.</em>', 'demo.hint': 'Passe la souris sur le dock, clique sur une icône',
   'w.weather': 'Nuageux<br>H : 9° B : 1°', 'w.day': 'SAMEDI', 'w.cal': "Aucun événement aujourd'hui",
   'feat.kicker': 'Fonctions', 'feat.title': 'Trois choses, <em>bien faites.</em>',
@@ -40,10 +44,14 @@ const META = {
   fr: { title: "Grwoth Interface : un dock, des widgets et une île animée pour Windows", desc: "Grwoth Interface transforme le bureau de Windows : un dock fluide, des widgets à poser où tu veux et une île animée pour ta musique, tes minuteurs et le son de chaque app. Gratuit." },
 };
 const nodes = [...document.querySelectorAll('[data-i18n]')];
+const phs = [...document.querySelectorAll('[data-i18n-ph]')];
+for (const n of phs) n.dataset.en = n.placeholder;
 for (const n of nodes) n.dataset.en = n.innerHTML; // le texte anglais d'origine
 function setLang(l) {
   document.documentElement.lang = l;
   for (const n of nodes) n.innerHTML = l === 'fr' ? (FR[n.dataset.i18n] ?? n.dataset.en) : n.dataset.en;
+  for (const n of phs) n.placeholder = l === 'fr' ? (FR[n.dataset.i18nPh] ?? n.dataset.en) : n.dataset.en;
+  if (window.renderReviews) window.renderReviews();
   document.title = META[l].title;
   document.querySelector('meta[name=description]').content = META[l].desc;
   try { localStorage.setItem('lang', l); } catch {}
@@ -206,3 +214,75 @@ for (const det of document.querySelectorAll('.faq details')) {
     };
   });
 }
+
+// ---------- Avis : de vrais avis, publiés sur GitHub et affichés une fois validés (étiquette « avis ») ----------
+(() => {
+  const REPO = 'hhugohrt/dockside';
+  const grid = document.getElementById('rev-grid');
+  const empty = document.getElementById('rev-empty');
+  const sum = document.getElementById('rev-sum');
+  const form = document.getElementById('rev-form');
+  const fr = () => document.documentElement.lang === 'fr';
+  const starsHtml = (n) => '<span class="stars">' + '★'.repeat(n) + '<span class="off">' + '★'.repeat(5 - n) + '</span></span>';
+  let reviews = [];
+  window.renderReviews = () => {
+    for (const c of grid.querySelectorAll('.rev-card')) c.remove();
+    empty.hidden = reviews.length > 0;
+    sum.hidden = !reviews.length;
+    if (!reviews.length) return;
+    const avg = reviews.reduce((a, r) => a + r.rating, 0) / reviews.length;
+    sum.innerHTML = '<b>' + avg.toFixed(1).replace('.', fr() ? ',' : '.') + '</b>' + starsHtml(Math.round(avg)) +
+      '<span>' + reviews.length + ' ' + (fr() ? 'avis' : reviews.length > 1 ? 'reviews' : 'review') + '</span>';
+    for (const r of reviews) {
+      const card = document.createElement('article');
+      card.className = 'rev-card';
+      card.innerHTML = starsHtml(r.rating);
+      const p = document.createElement('p');
+      p.textContent = r.text;
+      const who = document.createElement('div');
+      who.className = 'rev-who';
+      const av = document.createElement('i');
+      av.textContent = (r.name[0] || '?').toUpperCase();
+      const nm = document.createElement('b');
+      nm.textContent = r.name;
+      const dt = document.createElement('span');
+      dt.textContent = '· ' + new Date(r.date).toLocaleDateString(fr() ? 'fr-FR' : 'en-US', { month: 'short', year: 'numeric' });
+      who.append(av, nm, dt);
+      card.append(p, who);
+      grid.append(card);
+    }
+  };
+  // Format d'un avis : « Rating: 4/5 », « Name: … », une ligne vide, puis le texte
+  const parse = (it) => {
+    const b = String(it.body || '');
+    const m = /Rating:\s*([1-5])\s*\/\s*5/i.exec(b) || /([1-5])\s*\/\s*5/.exec(it.title || '');
+    if (!m) return null;
+    const name = (/Name:\s*(.+)/i.exec(b) || [])[1] || (it.user && it.user.login) || 'Anonymous';
+    const text = b.replace(/Rating:.*\n?/i, '').replace(/Name:.*\n?/i, '').trim();
+    if (!text) return null;
+    return { rating: Number(m[1]), name: name.trim().slice(0, 40), text: text.slice(0, 600), date: it.created_at };
+  };
+  fetch('https://api.github.com/repos/' + REPO + '/issues?labels=avis&state=all&per_page=50')
+    .then((r) => (r.ok ? r.json() : []))
+    .then((list) => { reviews = (Array.isArray(list) ? list : []).map(parse).filter(Boolean); window.renderReviews(); })
+    .catch(() => {});
+  // Formulaire : note + prénom + texte, puis ouverture de GitHub pré-rempli
+  let rating = 0;
+  const stars = [...form.querySelectorAll('.stars-in button')];
+  const paint = (n) => stars.forEach((s, i) => s.classList.toggle('on', i < n));
+  stars.forEach((s) => {
+    s.addEventListener('click', () => { rating = Number(s.dataset.v); paint(rating); });
+    s.addEventListener('mouseenter', () => paint(Number(s.dataset.v)));
+  });
+  form.querySelector('.stars-in').addEventListener('mouseleave', () => paint(rating));
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('rev-name').value.trim();
+    const text = document.getElementById('rev-text').value.trim();
+    const bad = !rating ? form.querySelector('.stars-in') : !text ? document.getElementById('rev-text') : null;
+    if (bad) { bad.classList.remove('shake'); void bad.offsetWidth; bad.classList.add('shake'); return; }
+    const body = 'Rating: ' + rating + '/5\nName: ' + (name || 'Anonymous') + '\n\n' + text;
+    const url = 'https://github.com/' + REPO + '/issues/new?title=' + encodeURIComponent('Review ' + '★'.repeat(rating) + ' ' + rating + '/5') + '&body=' + encodeURIComponent(body);
+    window.open(url, '_blank', 'noopener');
+  });
+})();
