@@ -187,6 +187,7 @@ ${header}
 </main>
 ${footer}
 <script>
+(function(){var T='https://grwoth-avis.netlify.app/api/track',L=(document.documentElement.lang||'en').slice(0,2),q=new URLSearchParams(location.search);function s(t){try{var b=JSON.stringify({t:t,p:location.pathname,l:L,r:document.referrer,s:q.get('ref')||q.get('utm_source')||''});if(!(navigator.sendBeacon&&navigator.sendBeacon(T,new Blob([b],{type:'text/plain'}))))fetch(T,{method:'POST',body:b,keepalive:true,mode:'no-cors'})}catch(e){}}if(!/^(localhost|127\\.)/.test(location.hostname)){s('view');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-dl]');if(a)s('dl')},true)}})();
 for (const a of document.querySelectorAll('[data-setlang]')) a.addEventListener('click', () => { try { localStorage.setItem('lang', a.dataset.setlang); } catch (e) {} });
 const m = document.querySelector('.lang-menu'); document.addEventListener('click', (e) => { if (m && !m.contains(e.target)) m.open = false; });
 </script>
@@ -217,7 +218,7 @@ function sitemap() {
     write(GUIDES[l].slug + 'index.html', guidePage(l));
   }
   write('sitemap.xml', sitemap());
-  write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+  write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: ${SITE}/sitemap.xml\n`);
   write(INDEXNOW_KEY + '.txt', INDEXNOW_KEY);
   write('404.html', `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found · Grwoth Interface</title><meta name="robots" content="noindex"><link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/style.css?v=${V}"></head><body class="guide-page"><main class="article" style="text-align:center;padding-top:20vh"><p class="kicker">404</p><h1>Page not found.</h1><p class="article-lead">${LANGS.map((x) => `<a href="${home(x)}">${NAMES[x]}</a>`).join(' · ')}</p></main></body></html>\n`);
   console.log(`OK · v${VER} · ${MB} MB · ${reviews.length} avis · ${LANGS.length * 2} pages`);

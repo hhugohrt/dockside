@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin · Grwoth Interface</title>
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0b0b0b; --card: #191919; --card2: #202020; --line: rgba(255,255,255,.10); --grid: #303030; --axis: #474747;
+  --fg: #efefef; --mute: #9c9c9c; --blue: #338ced; --aqua: #00a888; --good: #53c556; --bad: #eb6263; --star: #ffd60a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.5 Inter, "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+button, input { font: inherit; color: inherit; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+
+/* Connexion */
+.login { min-height: 100vh; display: grid; place-items: center; padding: 20px; }
+.login form { width: 100%; max-width: 340px; display: flex; flex-direction: column; gap: 12px; text-align: center; }
+.login img { width: 44px; height: 44px; margin: 0 auto 6px; }
+.login h1 { margin: 0; font-size: 22px; letter-spacing: -.02em; }
+.login p { margin: 0 0 10px; color: var(--mute); }
+.login input { padding: 12px 14px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); outline: none; }
+.login input:focus { border-color: rgba(255,255,255,.3); }
+.btn { padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--card2); cursor: pointer; font-weight: 600; font-size: 13px; transition: background .15s; }
+.btn:hover { background: #2a2a2a; }
+.btn.primary { background: var(--fg); color: #000; border-color: transparent; }
+.btn.primary:hover { background: #fff; }
+.btn.danger:hover { background: rgba(235,98,99,.18); color: var(--bad); }
+.btn:disabled { opacity: .5; cursor: default; }
+.err { color: var(--bad); min-height: 21px; font-size: 13px; }
+
+/* Tableau de bord */
+.top { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 12px; padding: 14px 24px; background: rgba(11,11,11,.85); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+.top img { width: 22px; height: 22px; }
+.top b { font-size: 15px; }
+.top .sp { flex: 1; }
+.top .upd { color: var(--mute); font-size: 12.5px; }
+.top nav { display: flex; gap: 4px; }
+.top nav a { padding: 6px 10px; border-radius: 8px; color: var(--mute); text-decoration: none; font-size: 13px; }
+.top nav a:hover { background: var(--card2); color: var(--fg); }
+main { max-width: 1200px; margin: 0 auto; padding: 28px 24px 80px; display: flex; flex-direction: column; gap: 18px; }
+h2 { margin: 18px 0 0; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--mute); font-weight: 600; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.kpi { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+.kpi .l { color: var(--mute); font-size: 12.5px; }
+.kpi .v { font-size: 30px; font-weight: 700; letter-spacing: -.03em; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.kpi .s { font-size: 12.5px; color: var(--mute); }
+.kpi .s .up { color: var(--good); } .kpi .s .dn { color: var(--bad); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 900px) { .grid2, .grid3 { grid-template-columns: 1fr; } .top nav { display: none; } }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; min-width: 0; }
+.card h3 { margin: 0 0 2px; font-size: 15px; }
+.card .sub { color: var(--mute); font-size: 12.5px; margin: 0 0 12px; }
+.chart { position: relative; }
+.chart svg { display: block; width: 100%; height: 190px; overflow: visible; }
+.chart .tip { position: absolute; pointer-events: none; background: #2a2a2a; border: 1px solid var(--line); border-radius: 8px; padding: 6px 9px; font-size: 12px; white-space: nowrap; transform: translate(-50%, -100%); box-shadow: 0 8px 20px rgba(0,0,0,.4); }
+.chart .tip b { font-size: 14px; }
+details.data { margin-top: 8px; color: var(--mute); font-size: 12.5px; }
+details.data summary { cursor: pointer; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+td, th { padding: 7px 4px; text-align: left; border-bottom: 1px solid var(--line); font-size: 13px; }
+th { color: var(--mute); font-weight: 500; }
+td.n, th.n { text-align: right; }
+.rank { display: flex; flex-direction: column; gap: 6px; }
+.rank .row { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; font-size: 13px; position: relative; padding: 5px 8px; border-radius: 6px; overflow: hidden; }
+.rank .row i { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(51,140,237,.18); border-radius: 6px; }
+.rank .row span { position: relative; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rank .row b { position: relative; font-variant-numeric: tabular-nums; }
+.empty { color: var(--mute); font-size: 13px; padding: 10px 0; }
+.revs { display: flex; flex-direction: column; gap: 10px; }
+.rev { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; }
+.rev.hidden { opacity: .55; }
+.rev .stars { color: var(--star); letter-spacing: 1px; }
+.rev .stars .off { color: #3a3a3a; }
+.rev .meta { color: var(--mute); font-size: 12.5px; }
+.rev p { margin: 4px 0 0; white-space: pre-wrap; }
+.rev .acts { display: flex; gap: 6px; align-items: flex-start; }
+.tag { display: inline-block; padding: 1px 8px; border-radius: 99px; background: var(--card2); border: 1px solid var(--line); font-size: 11.5px; margin-left: 6px; color: var(--mute); }
+.note { color: var(--mute); font-size: 12.5px; }
+</style>
+</head>
+<body>
+
+<section class="login" id="login">
+  <form id="login-form" autocomplete="on">
+    <img src="/g-white.png" alt="">
+    <h1>Admin Grwoth</h1>
+    <p>Entre ton mot de passe.</p>
+    <input type="password" id="pw" autocomplete="current-password" placeholder="Mot de passe" required>
+    <button class="btn primary" type="submit" id="go">Entrer</button>
+    <div class="err" id="login-err"></div>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <header class="top">
+    <img src="/g-white.png" alt=""><b>Grwoth · Admin</b>
+    <nav>
+      <a href="https://github.com/hhugohrt/dockside/releases" target="_blank" rel="noopener">Releases GitHub</a>
+      <a href="https://search.google.com/search-console?resource_id=sc-domain:grwoth.io" target="_blank" rel="noopener">Search Console</a>
+      <a href="https://app.netlify.com/" target="_blank" rel="noopener">Netlify</a>
+      <a href="/" target="_blank">Site</a>
+    </nav>
+    <span class="sp"></span>
+    <span class="upd" id="upd"></span>
+    <button class="btn" id="refresh">Actualiser</button>
+    <button class="btn" id="logout">Déconnexion</button>
+  </header>
+
+  <main>
+    <h2>Vue d'ensemble</h2>
+    <div class="kpis" id="kpis"></div>
+
+    <h2>Audience du site (30 derniers jours)</h2>
+    <div class="grid2">
+      <div class="card"><h3>Visiteurs par jour</h3><p class="sub">Personnes différentes sur grwoth.io, chaque jour</p><div class="chart" id="ch-visitors"></div></div>
+      <div class="card"><h3>Clics sur « Télécharger » par jour</h3><p class="sub">Personnes différentes qui ont cliqué un bouton de téléchargement</p><div class="chart" id="ch-clicks"></div></div>
+    </div>
+
+    <h2>Téléchargements de l'app</h2>
+    <div class="grid2">
+      <div class="card"><h3>Téléchargements par jour</h3><p class="sub" id="dl-sub">Compteur GitHub relevé chaque jour</p><div class="chart" id="ch-dl"></div></div>
+      <div class="card"><h3>Par version</h3><p class="sub">Total GitHub de chaque installateur publié</p><div id="releases"></div></div>
+    </div>
+
+    <h2>D'où viennent les visiteurs (30 jours)</h2>
+    <div class="grid3">
+      <div class="card"><h3>Pays</h3><div class="rank" id="r-country"></div></div>
+      <div class="card"><h3>Sources</h3><p class="sub">Sites ou liens qui t'envoient du monde</p><div class="rank" id="r-ref"></div></div>
+      <div class="card"><h3>Langue de la page</h3><div class="rank" id="r-lang"></div></div>
+      <div class="card"><h3>Pages vues</h3><div class="rank" id="r-page"></div></div>
+      <div class="card"><h3>Appareils</h3><div class="rank" id="r-dev"></div></div>
+      <div class="card"><h3>Pays des clics « Télécharger »</h3><div class="rank" id="r-dlc"></div></div>
+    </div>
+
+    <h2>Avis</h2>
+    <div class="revs" id="revs"></div>
+    <p class="note">Les avis masqués ne s'affichent plus sur le site mais restent ici. La suppression est définitive.</p>
+  </main>
+</div>
+
+<script>
+const API = 'https://grwoth-avis.netlify.app/api';
+const $ = (id) => document.getElementById(id);
+const fmt = (n) => Number(n || 0).toLocaleString('fr-FR');
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const country = (() => { try { const d = new Intl.DisplayNames(['fr'], { type: 'region' }); return (c) => (c && c !== '??' ? d.of(c) : 'Inconnu'); } catch { return (c) => c; } })();
+const LANGS = { en: 'Anglais', fr: 'Français', es: 'Espagnol', it: 'Italien', de: 'Allemand', zh: 'Chinois' };
+let token = localStorage.getItem('grwoth-admin') || '';
+
+async function api(path, opts = {}) {
+  const r = await fetch(API + path, { ...opts, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token, ...(opts.headers || {}) } });
+  if (r.status === 401) { logout(); throw new Error('auth'); }
+  return r.json();
+}
+function logout() { token = ''; localStorage.removeItem('grwoth-admin'); $('app').hidden = true; $('login').hidden = false; $('pw').value = ''; }
+
+$('login-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  $('go').disabled = true; $('login-err').textContent = '';
+  try {
+    const r = await fetch(API + '/admin/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: $('pw').value }) });
+    const j = await r.json().catch(() => ({}));
+    if (j.token) { token = j.token; localStorage.setItem('grwoth-admin', token); $('pw').value = ''; show(); }
+    else $('login-err').textContent = j.error === 'wait' ? 'Trop d’essais. Réessaie dans 15 minutes.' : 'Mot de passe incorrect.';
+  } catch { $('login-err').textContent = 'Connexion impossible. Réessaie.'; }
+  $('go').disabled = false;
+});
+$('logout').onclick = logout;
+$('refresh').onclick = () => load();
+
+function show() { $('login').hidden = true; $('app').hidden = false; load(); }
+
+// ---------- Graphique en barres (une série, survol avec infobulle, tableau de données) ----------
+function bars(el, rows, color, label) {
+  const W = 560, H = 190, L = 34, B = 22, T = 8;
+  const max = Math.max(1, ...rows.map((r) => r.v));
+  const nice = (() => { const p = Math.pow(10, Math.floor(Math.log10(max))); for (const m of [1, 2, 2.5, 5, 10]) if (m * p >= max) return m * p; return 10 * p; })();
+  const step = (W - L) / rows.length, bw = Math.max(2, step - 2);
+  const y = (v) => H - B - (v / nice) * (H - B - T);
+  let g = '';
+  for (let i = 0; i <= 4; i++) {
+    const v = (nice / 4) * i, yy = y(v);
+    g += `<line x1="${L}" x2="${W}" y1="${yy}" y2="${yy}" stroke="${i ? 'var(--grid)' : 'var(--axis)'}" stroke-width="1"/>`;
+    g += `<text x="${L - 6}" y="${yy + 4}" text-anchor="end" font-size="11" fill="var(--mute)">${fmt(v % 1 ? v.toFixed(1) : v)}</text>`;
+  }
+  rows.forEach((r, i) => {
+    const x = L + i * step + 1, top = y(r.v), h = H - B - top;
+    if (h > 0) {
+      const rr = Math.min(4, bw / 2, h);
+      g += `<path d="M${x},${H - B} V${top + rr} Q${x},${top} ${x + rr},${top} H${x + bw - rr} Q${x + bw},${top} ${x + bw},${top + rr} V${H - B} Z" fill="${color}"/>`;
+    }
+    if (i % 5 === 0 || i === rows.length - 1) g += `<text x="${x + bw / 2}" y="${H - 6}" text-anchor="middle" font-size="11" fill="var(--mute)">${r.short}</text>`;
+    g += `<rect class="hit" data-i="${i}" x="${L + i * step}" y="${T}" width="${step}" height="${H - B - T}" fill="transparent"/>`;
+  });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(label)}">${g}</svg><div class="tip" hidden></div>
+    <details class="data"><summary>Voir les données</summary><table><tr><th>Jour</th><th class="n">${esc(label)}</th></tr>${rows.map((r) => `<tr><td>${r.long}</td><td class="n">${fmt(r.v)}</td></tr>`).join('')}</table></details>`;
+  const tip = el.querySelector('.tip'), svg = el.querySelector('svg');
+  svg.addEventListener('mousemove', (e) => {
+    const t = e.target.closest('.hit');
+    if (!t) { tip.hidden = true; return; }
+    const r = rows[+t.dataset.i], box = svg.getBoundingClientRect(), k = box.width / W;
+    tip.innerHTML = `${r.long}<br><b>${fmt(r.v)}</b> ${esc(label.toLowerCase())}`;
+    tip.style.left = (L + (+t.dataset.i + 0.5) * step) * k + 'px';
+    tip.style.top = (y(r.v) * (box.height / H) - 6) + 'px';
+    tip.hidden = false;
+  });
+  svg.addEventListener('mouseleave', () => { tip.hidden = true; });
+}
+const dayLabels = (day) => { const d = new Date(day + 'T12:00:00'); return { short: d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }), long: d.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'long' }) }; };
+
+function rank(el, obj, nameOf = (k) => k, limit = 8) {
+  const list = Object.entries(obj || {}).sort((a, b) => b[1] - a[1]);
+  if (!list.length) { el.innerHTML = '<div class="empty">Pas encore de données.</div>'; return; }
+  const max = list[0][1];
+  const top = list.slice(0, limit), rest = list.slice(limit).reduce((s, x) => s + x[1], 0);
+  if (rest) top.push(['Autres', rest]);
+  el.innerHTML = top.map(([k, v]) => `<div class="row"><i style="width:${(v / max) * 100}%"></i><span>${esc(k === 'Autres' ? k : nameOf(k))}</span><b>${fmt(v)}</b></div>`).join('');
+}
+const merge = (days, f) => { const o = {}; for (const d of days) for (const [k, v] of Object.entries(d[f] || {})) o[k] = (o[k] || 0) + v; return o; };
+const sum = (a, f) => a.reduce((s, x) => s + (x[f] || 0), 0);
+function delta(now, before) {
+  if (!before) return now ? '<span class="up">nouveau</span>' : '';
+  const p = Math.round(((now - before) / before) * 100);
+  return `<span class="${p >= 0 ? 'up' : 'dn'}">${p >= 0 ? '+' : ''}${p} %</span> vs 7 j d'avant`;
+}
+
+async function load() {
+  $('upd').textContent = 'Chargement…';
+  let d;
+  try { d = await api('/admin/stats'); } catch { $('upd').textContent = 'Erreur de chargement'; return; }
+  const tr = d.traffic, last7 = tr.slice(-7), prev7 = tr.slice(-14, -7);
+  const v7 = sum(last7, 'visitors'), v7b = sum(prev7, 'visitors'), c7 = sum(last7, 'clickers'), c7b = sum(prev7, 'clickers');
+  const v30 = sum(tr, 'visitors'), c30 = sum(tr, 'clickers');
+  const gh = d.github, latest = gh.releases[0];
+  const shown = d.reviews.filter((r) => !r.hidden);
+  const avg = shown.length ? shown.reduce((s, r) => s + r.rating, 0) / shown.length : 0;
+  const hist = d.history;
+  const dl7 = hist.length > 1 ? gh.total - (hist.find((h) => h.day >= tr[tr.length - 7].day) || hist[0]).total : null;
+
+  $('kpis').innerHTML = [
+    ['Téléchargements (total)', fmt(gh.total), gh.error ? 'GitHub indisponible, dernier relevé' : `${gh.releases.length} versions publiées`],
+    [`Téléchargements ${latest ? latest.tag : ''}`, fmt(latest ? latest.downloads : 0), latest ? 'publiée le ' + new Date(latest.date).toLocaleDateString('fr-FR') : ''],
+    ['Visiteurs (7 jours)', fmt(v7), delta(v7, v7b)],
+    ['Clics « Télécharger » (7 j)', fmt(c7), delta(c7, c7b)],
+    ['Conversion (30 j)', v30 ? Math.round((c30 / v30) * 100) + ' %' : '–', `${fmt(c30)} cliqueurs sur ${fmt(v30)} visiteurs`],
+    ['Avis', shown.length ? avg.toFixed(1).replace('.', ',') + ' ★' : '–', `${shown.length} publiés${d.reviews.length > shown.length ? ', ' + (d.reviews.length - shown.length) + ' masqués' : ''}`],
+  ].map(([l, v, s]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s || '&nbsp;'}</div></div>`).join('');
+
+  bars($('ch-visitors'), tr.map((x) => ({ ...dayLabels(x.day), v: x.visitors })), 'var(--blue)', 'Visiteurs');
+  bars($('ch-clicks'), tr.map((x) => ({ ...dayLabels(x.day), v: x.clickers })), 'var(--aqua)', 'Cliqueurs');
+
+  // Téléchargements par jour = écart entre deux relevés du compteur GitHub
+  const byDay = new Map(hist.map((h) => [h.day, h.total]));
+  let prevTot = null;
+  const dlRows = tr.map((x) => {
+    const t = byDay.get(x.day);
+    const v = t != null && prevTot != null ? Math.max(0, t - prevTot) : 0;
+    if (t != null) prevTot = t;
+    return { ...dayLabels(x.day), v };
+  });
+  bars($('ch-dl'), dlRows, 'var(--blue)', 'Téléchargements');
+  $('dl-sub').textContent = hist.length > 1 ? `Compteur GitHub relevé chaque jour${dl7 != null ? ' · ' + fmt(dl7) + ' sur 7 jours' : ''}` : `Les relevés quotidiens commencent le ${new Date((hist[0] || { day: tr[tr.length - 1].day }).day + 'T12:00').toLocaleDateString('fr-FR')} : la courbe se remplit jour après jour.`;
+
+  const maxR = Math.max(1, ...gh.releases.map((r) => r.downloads));
+  $('releases').innerHTML = gh.releases.length ? `<div class="rank">${gh.releases.map((r) => `<div class="row"><i style="width:${(r.downloads / maxR) * 100}%"></i><span>${esc(r.tag)} · ${new Date(r.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}</span><b>${fmt(r.downloads)}</b></div>`).join('')}</div>` : '<div class="empty">Aucune donnée GitHub.</div>';
+
+  rank($('r-country'), merge(tr, 'c'), country);
+  rank($('r-ref'), merge(tr, 'r'));
+  rank($('r-lang'), merge(tr, 'l'), (k) => LANGS[k] || k);
+  rank($('r-page'), merge(tr, 'p'), (k) => decodeURIComponent(k));
+  rank($('r-dev'), merge(tr, 'dev'), (k) => ({ mobile: 'Téléphone', desktop: 'Ordinateur' }[k] || k));
+  rank($('r-dlc'), merge(tr, 'dc'), country);
+
+  renderReviews(d.reviews);
+  $('upd').textContent = 'Mis à jour à ' + new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+}
+
+function renderReviews(list) {
+  if (!list.length) { $('revs').innerHTML = '<div class="empty">Aucun avis pour l’instant.</div>'; return; }
+  $('revs').innerHTML = list.map((r) => `<article class="rev${r.hidden ? ' hidden' : ''}" data-id="${esc(r.id)}">
+    <div><span class="stars">${'★'.repeat(r.rating)}<span class="off">${'★'.repeat(5 - r.rating)}</span></span>
+      <span class="meta"> · <b>${esc(r.name)}</b> · ${new Date(r.date).toLocaleString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })}</span>
+      <span class="tag">${esc(LANGS[r.lang] || r.lang || '?')}</span>${r.hidden ? '<span class="tag">masqué</span>' : ''}
+      <p>${esc(r.text)}</p></div>
+    <div class="acts"><button class="btn" data-a="${r.hidden ? 'show' : 'hide'}">${r.hidden ? 'Afficher' : 'Masquer'}</button><button class="btn danger" data-a="delete">Supprimer</button></div>
+  </article>`).join('');
+}
+$('revs').addEventListener('click', async (e) => {
+  const b = e.target.closest('button[data-a]');
+  if (!b) return;
+  const id = b.closest('.rev').dataset.id, action = b.dataset.a;
+  if (action === 'delete' && !confirm('Supprimer définitivement cet avis ?')) return;
+  b.disabled = true;
+  await api('/admin', { method: 'POST', body: JSON.stringify({ action, id }) }).catch(() => {});
+  load();
+});
+
+if (token) show();
+</script>
+</body>
+</html>
