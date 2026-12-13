@@ -116,7 +116,15 @@ td.n, th.n { text-align: right; }
   </header>
 
   <main>
-    <h2>Vue d'ensemble</h2>
+    <h2>Personnes qui ont l'app</h2>
+    <div class="kpis" id="ikpis"></div>
+    <div class="grid2">
+      <div class="card"><h3>Utilisateurs actifs par jour</h3><p class="sub">PC différents qui ont ouvert l'app ce jour-là</p><div class="chart" id="ch-active"></div></div>
+      <div class="card"><h3>Nouvelles installations par jour</h3><p class="sub">PC qui ouvrent l'app pour la première fois</p><div class="chart" id="ch-new"></div></div>
+    </div>
+    <p class="note">Compté par l'app elle-même (un signal anonyme par jour, à partir de la version 1.7.3). Chaque PC compte une seule fois, même s'il télécharge plusieurs fois. Les personnes sur une version plus ancienne n'apparaissent qu'après la mise à jour.</p>
+
+    <h2>Site et téléchargements</h2>
     <div class="kpis" id="kpis"></div>
 
     <h2>Audience du site (30 derniers jours)</h2>
@@ -139,6 +147,8 @@ td.n, th.n { text-align: right; }
       <div class="card"><h3>Pages vues</h3><div class="rank" id="r-page"></div></div>
       <div class="card"><h3>Appareils</h3><div class="rank" id="r-dev"></div></div>
       <div class="card"><h3>Pays des clics « Télécharger »</h3><div class="rank" id="r-dlc"></div></div>
+      <div class="card"><h3>Pays des nouvelles installations</h3><p class="sub">30 derniers jours</p><div class="rank" id="r-ic"></div></div>
+      <div class="card"><h3>Versions utilisées aujourd'hui</h3><div class="rank" id="r-iv"></div></div>
     </div>
 
     <h2>Avis</h2>
@@ -256,6 +266,18 @@ async function load() {
     ['Avis', shown.length ? avg.toFixed(1).replace('.', ',') + ' ★' : '–', `${shown.length} publiés${d.reviews.length > shown.length ? ', ' + (d.reviews.length - shown.length) + ' masqués' : ''}`],
   ].map(([l, v, s]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s || '&nbsp;'}</div></div>`).join('');
 
+  const ins = d.installs || { total: 0, active1: 0, active7: 0, active30: 0, days: [], versions: {}, countries: {} };
+  const new7 = ins.days.slice(-7).reduce((a, x) => a + x.n, 0);
+  $('ikpis').innerHTML = [
+    ['Personnes qui ont installé l\'app', fmt(ins.total), 'PC différents, depuis la 1.7.3'],
+    ['Actifs aujourd\'hui', fmt(ins.active1), 'ont ouvert l\'app aujourd\'hui'],
+    ['Actifs sur 7 jours', fmt(ins.active7), ''],
+    ['Actifs sur 30 jours', fmt(ins.active30), ''],
+    ['Nouvelles installations (7 j)', fmt(new7), ''],
+  ].map(([l, v, s]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s || '&nbsp;'}</div></div>`).join('');
+  bars($('ch-active'), ins.days.map((x) => ({ ...dayLabels(x.day), v: x.active })), 'var(--blue)', 'Actifs');
+  bars($('ch-new'), ins.days.map((x) => ({ ...dayLabels(x.day), v: x.n })), 'var(--aqua)', 'Installations');
+
   bars($('ch-visitors'), tr.map((x) => ({ ...dayLabels(x.day), v: x.visitors })), 'var(--blue)', 'Visiteurs');
   bars($('ch-clicks'), tr.map((x) => ({ ...dayLabels(x.day), v: x.clickers })), 'var(--aqua)', 'Cliqueurs');
 
@@ -280,6 +302,8 @@ async function load() {
   rank($('r-page'), merge(tr, 'p'), (k) => decodeURIComponent(k));
   rank($('r-dev'), merge(tr, 'dev'), (k) => ({ mobile: 'Téléphone', desktop: 'Ordinateur' }[k] || k));
   rank($('r-dlc'), merge(tr, 'dc'), country);
+  rank($('r-ic'), ins.countries, country);
+  rank($('r-iv'), ins.versions, (k) => 'v' + k);
 
   renderReviews(d.reviews);
   $('upd').textContent = 'Mis à jour à ' + new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
