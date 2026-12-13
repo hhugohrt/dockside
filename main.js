@@ -153,7 +153,7 @@ for (const el of document.querySelectorAll('.gcard, .details > div, .steps li, .
 // ---------- FAQ : ouverture et fermeture en douceur ----------
 const FAQ_MS = 700;
 const FAQ_EASE = 'cubic-bezier(0.45, 0, 0.2, 1)';
-for (const det of document.querySelectorAll('.faq details')) {
+for (const det of document.querySelectorAll('.faq details, .ss-note')) {
   const sum = det.querySelector('summary');
   const body = det.querySelector('p');
   let anim = null;
@@ -166,7 +166,7 @@ for (const det of document.querySelectorAll('.faq details')) {
     det.classList.remove('closing');
     if (opening) {
       det.open = true;
-      const end = sum.offsetHeight + body.offsetHeight + parseFloat(getComputedStyle(body).marginBottom);
+      const end = det.offsetHeight; // hauteur naturelle, une fois ouvert
       det.style.overflow = 'hidden';
       body.animate([{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], { duration: FAQ_MS, easing: FAQ_EASE });
       anim = det.animate({ height: [`${start}px`, `${end}px`] }, { duration: FAQ_MS, easing: FAQ_EASE });

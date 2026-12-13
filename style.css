@@ -511,3 +511,12 @@ section.more { max-width: 1120px; margin: 0 auto; padding: clamp(100px, 13vw, 17
 .article-cta .back { font-size: 14px; color: var(--mute2); }
 .article-cta .back:hover { color: var(--fg); }
 .article kbd { font-size: 13px; }
+
+/* Encadré « alerte Windows » : même ouverture douce que la FAQ */
+.ss-note summary svg.chev { transition: transform 0.7s cubic-bezier(0.45, 0, 0.2, 1); }
+.ss-note.closing summary svg.chev { transform: none; }
+
+/* Téléphone : pas d'icônes en perspective sous l'en-tête */
+@media (max-width: 700px) {
+  .arena { display: none; }
+}
