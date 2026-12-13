@@ -183,7 +183,8 @@ function show() { $('login').hidden = true; $('app').hidden = false; load(); }
 function bars(el, rows, color, label) {
   const W = 560, H = 190, L = 34, B = 22, T = 8;
   const max = Math.max(1, ...rows.map((r) => r.v));
-  const nice = (() => { const p = Math.pow(10, Math.floor(Math.log10(max))); for (const m of [1, 2, 2.5, 5, 10]) if (m * p >= max) return m * p; return 10 * p; })();
+  const tick = (() => { const raw = Math.max(1, max / 4), p = Math.pow(10, Math.floor(Math.log10(raw))); for (const m of [1, 2, 5, 10]) if (m * p >= raw) return m * p; })();
+  const nice = tick * 4;
   const step = (W - L) / rows.length, bw = Math.max(2, step - 2);
   const y = (v) => H - B - (v / nice) * (H - B - T);
   let g = '';
