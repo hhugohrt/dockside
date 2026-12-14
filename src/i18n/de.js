@@ -3,7 +3,7 @@ module.exports = {
  'hero.title': 'Dein Windows-Desktop,<br><em>endlich schön.</em>',
  'hero.lead': 'Ein flüssiges Dock, Widgets, die du frei platzierst, und eine lebendige Insel oben am Bildschirm. Grwoth Interface ersetzt die Taskleiste, ohne etwas kaputt zu machen.',
  'store.small': 'Herunterladen für', 'hero.see': 'Live ansehen',
- 'hero.meta': 'Version {{VER}} · Windows 10 &amp; 11 · {{MB}} MB · Installation mit einem Klick',
+ 'hero.meta': 'Version {{VER}} · Windows 10 &amp; 11 · {{MB}} MB Download · Installation mit einem Klick',
  'ss.q': '<b>Windows zeigt eine Warnung?</b> <u>Klick hier, um zu verstehen, warum</u>',
  'ss.a': 'Das ist normal: Die App ist neu und noch nicht signiert, deshalb kennt Windows sie nicht. Klick auf dem blauen Bildschirm auf <b>Weitere Informationen</b> und dann auf <b>Trotzdem ausführen</b>. Blockiert dein Browser den Download, wähle <b>Beibehalten</b>. Die Signatur kommt bald.',
  'demo.kicker': 'Live-Vorschau', 'demo.title': 'Probier es aus, <em>genau hier.</em>',

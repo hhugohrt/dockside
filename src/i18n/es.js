@@ -3,7 +3,7 @@ module.exports = {
  'hero.title': 'Tu escritorio de Windows,<br><em>por fin bonito.</em>',
  'hero.lead': 'Un dock fluido, widgets que colocas donde quieras y una isla animada en la parte superior de la pantalla. Grwoth Interface sustituye la barra de tareas sin romper nada.',
  'store.small': 'Descargar para', 'hero.see': 'Verlo en directo',
- 'hero.meta': 'Versión {{VER}} · Windows 10 y 11 · {{MB}} MB · Instalación en un clic',
+ 'hero.meta': 'Versión {{VER}} · Windows 10 y 11 · {{MB}} MB de descarga · Instalación en un clic',
  'ss.q': '<b>¿Windows muestra una alerta?</b> <u>Haz clic aquí para saber por qué</u>',
  'ss.a': 'Es normal: la app es nueva y aún no está firmada, así que Windows no la conoce. En la pantalla azul, haz clic en <b>Más información</b> y luego en <b>Ejecutar de todas formas</b>. Si tu navegador bloquea la descarga, elige <b>Conservar</b>. La firma llegará pronto.',
  'demo.kicker': 'Vista previa en directo', 'demo.title': 'Pruébalo, <em>aquí mismo.</em>',

@@ -23,7 +23,7 @@ module.exports = {
  "ss.a": "C'est normal : l'app est nouvelle et pas encore signée, donc Windows ne la connaît pas. Sur l'écran bleu, clique sur <b>Informations complémentaires</b> puis <b>Exécuter quand même</b>. Si ton navigateur bloque le téléchargement, choisis <b>Conserver</b>. La signature arrive bientôt.",
  "q6": "Comment vous contacter ?",
  "a6": "Écris-nous à <a href=\"mailto:hello@grwoth.io\">hello@grwoth.io</a> : une question, un bug, une idée, on lit tout.",
- "hero.meta": "Version {{VER}} · Windows 10 et 11 · {{MB}} Mo · Installation en un clic",
+ "hero.meta": "Version {{VER}} · Windows 10 et 11 · {{MB}} Mo à télécharger · Installation en un clic",
  "demo.kicker": "Aperçu en direct",
  "demo.title": "Essaie-le, <em>ici même.</em>",
  "demo.hint": "Passe la souris sur le dock, clique sur une icône",

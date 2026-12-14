@@ -3,7 +3,7 @@ module.exports = {
  'hero.title': '你的 Windows 桌面，<br><em>终于好看了。</em>',
  'hero.lead': '流畅的程序坞、可随意摆放的桌面小组件，以及屏幕顶部会动的顶部岛。Grwoth Interface 替换任务栏，不破坏任何东西。',
  'store.small': '下载适用于', 'hero.see': '在线体验',
- 'hero.meta': '版本 {{VER}} · Windows 10 和 11 · {{MB}} MB · 一键安装',
+ 'hero.meta': '版本 {{VER}} · Windows 10 和 11 · 下载 {{MB}} MB · 一键安装',
  'ss.q': '<b>Windows 弹出警告？</b> <u>点这里了解原因</u>',
  'ss.a': '这很正常：这款应用是新的，还没有签名，所以 Windows 还不认识它。在蓝色窗口中点击<b>更多信息</b>，然后点击<b>仍要运行</b>。如果浏览器拦截了下载，请选择<b>保留</b>。签名很快就会加上。',
  'demo.kicker': '在线预览', 'demo.title': '就在这里，<em>试一试。</em>',
