@@ -141,6 +141,10 @@ td.n, th.n { text-align: right; }
       <div class="card"><h3>Utilisateurs actifs par jour</h3><p class="sub">PC différents qui ont ouvert l'app ce jour-là</p><div class="chart" id="ch-active"></div></div>
       <div class="card"><h3>Nouvelles installations par jour</h3><p class="sub">PC qui ouvrent l'app pour la première fois</p><div class="chart" id="ch-new"></div></div>
     </div>
+    <div class="grid2">
+      <div class="card"><h3>Désinstallations par jour</h3><p class="sub" id="bye-sub">PC qui ont supprimé l'app</p><div class="chart" id="ch-bye"></div></div>
+      <div class="card"><h3>Désinstallations par version</h3><p class="sub">Version qu'ils avaient au moment de supprimer l'app</p><div id="bye-versions"></div></div>
+    </div>
     <p class="note">Compté par l'app elle-même (un signal anonyme par jour, à partir de la version 1.7.3). Chaque PC compte une seule fois, même s'il télécharge plusieurs fois. Les personnes sur une version plus ancienne n'apparaissent qu'après la mise à jour.</p>
 
     <h2>Site et téléchargements</h2>
@@ -300,15 +304,25 @@ async function load() {
 
   const ins = d.installs || { total: 0, active1: 0, active7: 0, active30: 0, days: [], versions: {}, countries: {} };
   const new7 = ins.days.slice(-7).reduce((a, x) => a + x.n, 0);
+  const un = ins.uninstalls || { total: 0, d7: 0, d30: 0, days: [], versions: {}, medianDays: null };
   $('ikpis').innerHTML = [
     ['Personnes qui ont installé l\'app', fmt(ins.total), 'PC différents, depuis la 1.7.3'],
     ['Actifs aujourd\'hui', fmt(ins.active1), 'ont ouvert l\'app aujourd\'hui'],
     ['Actifs sur 7 jours', fmt(ins.active7), ''],
     ['Actifs sur 30 jours', fmt(ins.active30), ''],
     ['Nouvelles installations (7 j)', fmt(new7), ''],
+    ['Ont supprimé l\'app', fmt(un.total), un.total ? (un.d7 ? fmt(un.d7) + ' ces 7 derniers jours' : 'aucune ces 7 derniers jours') : 'compté à partir de la 1.7.26'],
   ].map(([l, v, s]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s || '&nbsp;'}</div></div>`).join('');
   bars($('ch-active'), ins.days.map((x) => ({ ...dayLabels(x.day), v: x.active })), 'var(--blue)', 'Actifs');
   bars($('ch-new'), ins.days.map((x) => ({ ...dayLabels(x.day), v: x.n })), 'var(--aqua)', 'Installations');
+  // Désinstallations : envoyées par le désinstalleur (1.7.26 et plus), pas par les mises à jour
+  bars($('ch-bye'), (un.days.length ? un.days : ins.days.map((x) => ({ day: x.day, n: 0 }))).map((x) => ({ ...dayLabels(x.day), v: x.n })), 'var(--bad)', 'Désinstallations');
+  $('bye-sub').textContent = un.total
+    ? fmt(un.d30) + ' sur 30 jours' + (un.medianDays != null ? ' · gardée ' + fmt(un.medianDays) + ' jour' + (un.medianDays > 1 ? 's' : '') + ' en médiane avant suppression' : '')
+    : 'Compté à partir de la 1.7.26 : rien pour l\'instant.';
+  const bv = Object.entries(un.versions || {}).sort((a, b) => b[1] - a[1]);
+  const maxV = Math.max(1, ...bv.map((x) => x[1]));
+  $('bye-versions').innerHTML = bv.length ? `<div class="rank">${bv.map(([v, n]) => `<div class="row"><i style="width:${(n / maxV) * 100}%"></i><span>${esc(v === '?' ? 'inconnue' : 'v' + v)}</span><b>${fmt(n)}</b></div>`).join('')}</div>` : '<div class="empty">Aucune désinstallation pour l\'instant.</div>';
 
   bars($('ch-visitors'), tr.map((x) => ({ ...dayLabels(x.day), v: x.visitors })), 'var(--blue)', 'Visiteurs');
   bars($('ch-clicks'), tr.map((x) => ({ ...dayLabels(x.day), v: x.clickers })), 'var(--aqua)', 'Cliqueurs');
