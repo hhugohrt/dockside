@@ -82,7 +82,16 @@ td.n, th.n { text-align: right; }
 .rev .stars .off { color: #3a3a3a; }
 .rev .meta { color: var(--mute); font-size: 12.5px; }
 .rev p { margin: 4px 0 0; white-space: pre-wrap; }
-.rev .acts { display: flex; gap: 6px; align-items: flex-start; }
+.rev .acts { display: flex; gap: 6px; align-items: flex-start; flex-wrap: wrap; justify-content: flex-end; }
+.rev .reply { margin-top: 10px; padding: 10px 12px; border-left: 2px solid #4f8cff; background: rgba(79,140,255,.08); border-radius: 0 10px 10px 0; }
+.rev .reply .rh { font-size: 12px; color: #8ab4ff; font-weight: 600; }
+.rev .reply p { margin-top: 2px; }
+.reply-form { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+.reply-form[hidden] { display: none; }
+.reply-form textarea { width: 100%; font: inherit; color: var(--fg); background: var(--card2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; resize: vertical; outline: none; }
+.reply-form textarea:focus { border-color: rgba(255,255,255,.3); }
+.reply-form .rf-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.reply-form .sp { flex: 1; }
 .tag { display: inline-block; padding: 1px 8px; border-radius: 99px; background: var(--card2); border: 1px solid var(--line); font-size: 11.5px; margin-left: 6px; color: var(--mute); }
 .note { color: var(--mute); font-size: 12.5px; }
 .tabs { display: flex; gap: 6px; padding: 14px 24px 0; max-width: 1240px; margin: 0 auto; }
@@ -338,18 +347,46 @@ function renderReviews(list) {
     <div><span class="stars">${'★'.repeat(r.rating)}<span class="off">${'★'.repeat(5 - r.rating)}</span></span>
       <span class="meta"> · <b>${esc(r.name)}</b> · ${new Date(r.date).toLocaleString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })}</span>
       <span class="tag">${esc(LANGS[r.lang] || r.lang || '?')}</span>${r.hidden ? '<span class="tag">masqué</span>' : ''}
-      <p>${esc(r.text)}</p></div>
-    <div class="acts"><button class="btn" data-a="${r.hidden ? 'show' : 'hide'}">${r.hidden ? 'Afficher' : 'Masquer'}</button><button class="btn danger" data-a="delete">Supprimer</button></div>
+      <p>${esc(r.text)}</p>
+      ${r.reply && r.reply.text ? `<div class="reply"><div class="rh">Ta réponse · ${new Date(r.reply.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })}</div><p>${esc(r.reply.text)}</p></div>` : ''}
+      <form class="reply-form" hidden><textarea maxlength="1000" rows="3" placeholder="Ta réponse, visible sous l’avis sur grwoth.io">${esc((r.reply && r.reply.text) || '')}</textarea>
+        <div class="rf-row"><span class="note">Visible par tout le monde sur le site.</span><span class="sp"></span>${r.reply && r.reply.text ? '<button type="button" class="btn danger" data-a="unreply">Retirer la réponse</button>' : ''}<button type="button" class="btn" data-a="cancel">Annuler</button><button type="submit" class="btn primary">Publier</button></div></form></div>
+    <div class="acts"><button class="btn" data-a="open-reply">${r.reply && r.reply.text ? 'Modifier la réponse' : 'Répondre'}</button><button class="btn" data-a="${r.hidden ? 'show' : 'hide'}">${r.hidden ? 'Afficher' : 'Masquer'}</button><button class="btn danger" data-a="delete">Supprimer</button></div>
   </article>`).join('');
 }
 $('revs').addEventListener('click', async (e) => {
   const b = e.target.closest('button[data-a]');
   if (!b) return;
-  const id = b.closest('.rev').dataset.id, action = b.dataset.a;
+  const card = b.closest('.rev'), id = card.dataset.id, action = b.dataset.a;
+  const form = card.querySelector('.reply-form');
+  if (action === 'open-reply') { form.hidden = false; const ta = form.querySelector('textarea'); ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); return; }
+  if (action === 'cancel') { form.hidden = true; return; }
+  if (action === 'unreply') {
+    if (!confirm('Retirer ta réponse de cet avis ?')) return;
+    b.disabled = true;
+    await api('/admin', { method: 'POST', body: JSON.stringify({ action: 'reply', id, text: '' }) }).catch(() => {});
+    return load();
+  }
   if (action === 'delete' && !confirm('Supprimer définitivement cet avis ?')) return;
   b.disabled = true;
   await api('/admin', { method: 'POST', body: JSON.stringify({ action, id }) }).catch(() => {});
   load();
+});
+
+// Publier une réponse
+$('revs').addEventListener('submit', async (e) => {
+  const form = e.target.closest('.reply-form');
+  if (!form) return;
+  e.preventDefault();
+  const text = form.querySelector('textarea').value.trim();
+  if (!text) { form.querySelector('textarea').focus(); return; }
+  const btn = form.querySelector('button[type="submit"]');
+  btn.disabled = true; btn.textContent = 'Publication…';
+  try {
+    const j = await api('/admin', { method: 'POST', body: JSON.stringify({ action: 'reply', id: form.closest('.rev').dataset.id, text }) });
+    if (!j.ok) throw new Error(j.error || 'server');
+    load();
+  } catch { btn.disabled = false; btn.textContent = 'Réessayer'; }
 });
 
 if (token) show();

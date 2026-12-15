@@ -415,6 +415,16 @@ section.reviews { max-width: 1120px; margin: 0 auto; padding: clamp(100px, 13vw,
 .rev-who { display: flex; align-items: center; gap: 10px; margin-top: auto; color: var(--mute); font-size: 14px; }
 .rev-who i { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-weight: 600; color: #fff; background: linear-gradient(135deg, #7b5cff, #2b7bff); }
 .rev-who b { color: var(--fg); font-weight: 600; }
+/* Réponse de l'équipe sous un avis */
+.rev-reply { position: relative; padding: 14px 16px 15px; border-radius: 16px; background: linear-gradient(160deg, rgba(79, 140, 255, 0.12), rgba(181, 107, 255, 0.07)); border: 1px solid rgba(124, 150, 255, 0.18); }
+.rev-reply::before { content: ""; position: absolute; top: -7px; left: 22px; width: 12px; height: 12px; transform: rotate(45deg); background: rgba(40, 46, 70, 1); border-left: 1px solid rgba(124, 150, 255, 0.18); border-top: 1px solid rgba(124, 150, 255, 0.18); border-radius: 3px 0 0 0; }
+.rev-reply-head { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; font-size: 13px; color: var(--mute); }
+.rev-reply-head b, .rev-reply-head span { white-space: nowrap; }
+.rev-card:has(.rev-reply) .rev-who { margin-top: 0; }
+.rev-reply-head i { width: 22px; height: 22px; border-radius: 7px; display: grid; place-items: center; background: linear-gradient(135deg, #4f8cff, #b56bff); flex: none; }
+.rev-reply-head img { width: 12px; height: 12px; display: block; }
+.rev-reply-head b { color: var(--fg); font-weight: 600; }
+.rev-reply p { margin: 6px 0 0; color: #c7cbe0; font-size: 15px; line-height: 1.5; }
 .rev-empty { grid-column: 1 / -1; text-align: center; color: var(--mute); padding: 10px 0 6px; }
 .rev-empty p { margin: 0; font-size: 17px; }
 .rev-form { max-width: 560px; margin: 46px auto 0; padding: 30px; border-radius: 26px; background: var(--glass); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px; }

@@ -10,6 +10,7 @@ const LANG = (document.documentElement.lang || 'en').slice(0, 2);
 const LOCALE = { en: 'en-US', fr: 'fr-FR', es: 'es-ES', it: 'it-IT', de: 'de-DE', zh: 'zh-CN' }[LANG] || 'en-US';
 const UI = {
   review: { en: ['review', 'reviews'], fr: ['avis', 'avis'], es: ['reseña', 'reseñas'], it: ['recensione', 'recensioni'], de: ['Bewertung', 'Bewertungen'], zh: ['条评价', '条评价'] },
+  replyBy: { en: 'Reply from Grwoth', fr: 'Réponse de Grwoth', es: 'Respuesta de Grwoth', it: 'Risposta di Grwoth', de: 'Antwort von Grwoth', zh: 'Grwoth 回复' },
   sending: { en: 'Sending…', fr: 'Envoi…', es: 'Enviando…', it: 'Invio…', de: 'Wird gesendet…', zh: '发送中…' },
   ok: { en: 'Thanks! Your review is live.', fr: 'Merci ! Ton avis est en ligne.', es: '¡Gracias! Tu reseña ya está publicada.', it: 'Grazie! La tua recensione è online.', de: 'Danke! Deine Bewertung ist online.', zh: '谢谢！你的评价已发布。' },
   links: { en: 'Links are not allowed in reviews.', fr: 'Les liens ne sont pas autorisés dans les avis.', es: 'No se permiten enlaces en las reseñas.', it: 'I link non sono ammessi nelle recensioni.', de: 'Links sind in Bewertungen nicht erlaubt.', zh: '评价中不能包含链接。' },
@@ -223,6 +224,26 @@ for (const det of document.querySelectorAll('.faq details, .ss-note')) {
       dt.textContent = '· ' + new Date(r.date).toLocaleDateString(LOCALE, { month: 'short', year: 'numeric' });
       who.append(av, nm, dt);
       card.append(p, who);
+      // Réponse de l'équipe : sous l'avis, avec le logo Grwoth
+      if (r.reply && r.reply.text) {
+        const rp = document.createElement('div');
+        rp.className = 'rev-reply';
+        const head = document.createElement('div');
+        head.className = 'rev-reply-head';
+        const logo = document.createElement('img');
+        logo.src = '/g-white.png'; logo.alt = ''; logo.width = 14; logo.height = 14;
+        const lg = document.createElement('i');
+        lg.append(logo);
+        const by = document.createElement('b');
+        by.textContent = t('replyBy');
+        const when = document.createElement('span');
+        when.textContent = '· ' + new Date(r.reply.date).toLocaleDateString(LOCALE, { day: 'numeric', month: 'short' });
+        head.append(lg, by, when);
+        const rt = document.createElement('p');
+        rt.textContent = r.reply.text;
+        rp.append(head, rt);
+        card.append(rp);
+      }
       grid.append(card);
     }
   };
