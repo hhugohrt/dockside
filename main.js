@@ -188,16 +188,12 @@ for (const det of document.querySelectorAll('.faq details, .ss-note')) {
   });
 }
 
-// ---------- Avis : envoyés sans compte au petit serveur grwoth-avis (Netlify), affichés tout de suite ----------
+// ---------- Avis : donnés depuis l'app (un par PC), affichés ici ----------
 (() => {
   const API = 'https://grwoth-avis.netlify.app/api/reviews';
   const grid = document.getElementById('rev-grid');
   const empty = document.getElementById('rev-empty');
   const sum = document.getElementById('rev-sum');
-  const form = document.getElementById('rev-form');
-  const msg = document.getElementById('rev-msg');
-  const sendBtn = form.querySelector('button[type="submit"]');
-  const opened = Date.now();
   const starsHtml = (n) => '<span class="stars">' + '★'.repeat(n) + '<span class="off">' + '★'.repeat(5 - n) + '</span></span>';
   let reviews = [];
   window.renderReviews = () => {
@@ -249,35 +245,4 @@ for (const det of document.querySelectorAll('.faq details, .ss-note')) {
   };
   fetch(API).then((r) => (r.ok ? r.json() : [])).then((list) => { reviews = Array.isArray(list) ? list : []; window.renderReviews(); }).catch(() => {});
 
-  let rating = 0;
-  const stars = [...form.querySelectorAll('.stars-in button')];
-  const paint = (n) => stars.forEach((s, i) => s.classList.toggle('on', i < n));
-  stars.forEach((s) => {
-    s.addEventListener('click', () => { rating = Number(s.dataset.v); paint(rating); });
-    s.addEventListener('mouseenter', () => paint(Number(s.dataset.v)));
-  });
-  form.querySelector('.stars-in').addEventListener('mouseleave', () => paint(rating));
-  const say = (cls, key) => { msg.className = 'rev-note ' + cls; msg.textContent = t(key); };
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const nameEl = document.getElementById('rev-name');
-    const textEl = document.getElementById('rev-text');
-    const text = textEl.value.trim();
-    const bad = !rating ? form.querySelector('.stars-in') : text.length < 3 ? textEl : null;
-    if (bad) { bad.classList.remove('shake'); void bad.offsetWidth; bad.classList.add('shake'); return; }
-    sendBtn.disabled = true;
-    say('', 'sending');
-    try {
-      const r = await fetch(API, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ rating, name: nameEl.value.trim(), text, lang: LANG, website: form.website.value, elapsed: Date.now() - opened }),
-      });
-      const j = await r.json().catch(() => ({}));
-      if (!r.ok) { say('err', UI[j.error] ? j.error : 'err'); return; }
-      if (j.review) { reviews.unshift(j.review); window.renderReviews(); }
-      form.reset(); rating = 0; paint(0);
-      say('ok', 'ok');
-    } catch { say('err', 'net'); }
-    finally { sendBtn.disabled = false; }
-  });
 })();
