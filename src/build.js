@@ -32,7 +32,7 @@ const strip = (s) => String(s).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').re
 
 // Version et taille de l'app
 let VER = '1.7.1', MB = 124;
-try { VER = require(path.join(ROOT, '..', 'mac-dock', 'package.json')).version; } catch {}
+try { VER = process.env.SITE_VER || require(path.join(ROOT, '..', 'mac-dock', 'package.json')).version; } catch {} // SITE_VER : garder la version publiée quand une nouvelle n'est pas encore sortie
 try {
   const f = path.join(ROOT, '..', 'mac-dock', 'dist', `Grwoth-Interface-Setup-${VER}.exe`);
   MB = Math.round(fs.statSync(f).size / 1048576);

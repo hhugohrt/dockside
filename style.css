@@ -520,3 +520,8 @@ section.more { max-width: 1120px; margin: 0 auto; padding: clamp(100px, 13vw, 17
 @media (max-width: 700px) {
   .arena { display: none; }
 }
+.chip-live { display: inline-flex; align-items: center; gap: 8px; color: var(--mute2); }
+.chip-live b { color: #f5f5f7; font-weight: 600; }
+.chip-live i { width: 7px; height: 7px; border-radius: 50%; background: #30d158; box-shadow: 0 0 0 0 rgba(48, 209, 88, 0.6); animation: live 2.4s ease-out infinite; }
+@keyframes live { 0% { box-shadow: 0 0 0 0 rgba(48, 209, 88, 0.55); } 70%, 100% { box-shadow: 0 0 0 7px rgba(48, 209, 88, 0); } }
+@media (prefers-reduced-motion: reduce) { .chip-live i { animation: none; } }
