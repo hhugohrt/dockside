@@ -15,7 +15,7 @@ module.exports = {
  "rev.avg": "sur 5",
  "rev.count": "avis",
  "nav.cta": "Télécharger",
- "hero.chip": "Déjà <b>plus de 80 utilisateurs</b> en 2 jours",
+ "hero.chip": "Déjà <b>plus de 150 utilisateurs</b> en 2 jours",
  "hero.title": "Ton bureau Windows,<br><em>enfin beau.</em>",
  "hero.lead": "Un dock fluide, des widgets que tu poses où tu veux et une île vivante en haut de l'écran. Grwoth Interface remplace la barre des tâches sans rien casser.",
  "store.small": "Télécharger sur",

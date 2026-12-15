@@ -1,6 +1,6 @@
 module.exports = {
  'nav.features': 'Funktionen', 'nav.demo': 'Vorschau', 'nav.install': 'Installieren', 'nav.reviews': 'Bewertungen', 'nav.faq': 'Fragen', 'nav.cta': 'Herunterladen',
- 'hero.chip': 'Schon <b>über 80 Nutzer</b> in 2 Tagen',
+ 'hero.chip': 'Schon <b>über 150 Nutzer</b> in 2 Tagen',
  'hero.title': 'Dein Windows-Desktop,<br><em>endlich schön.</em>',
  'hero.lead': 'Ein flüssiges Dock, Widgets, die du frei platzierst, und eine lebendige Insel oben am Bildschirm. Grwoth Interface ersetzt die Taskleiste, ohne etwas kaputt zu machen.',
  'store.small': 'Herunterladen für', 'hero.see': 'Live ansehen',
