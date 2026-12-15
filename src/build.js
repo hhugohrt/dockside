@@ -139,6 +139,10 @@ function page(l, reviews) {
   let h = translate(template, l);
   h = h.replace('<!--HEAD-->', head(l, { title: META[l].title, desc: META[l].desc, url: home(l), alt: home, type: 'website', ld: homeLd(l, reviews), ogTitle: META[l].og }));
   h = h.replace('<!--LANGMENU-->', langMenu(l, home)).replace('<!--LANGLINKS-->', langLinks(l, home));
+  // Bandeau du haut : initiales des derniers utilisateurs qui ont laissé un avis (vrais utilisateurs)
+  const GRAD = ['#ff9f0a,#ff375f', '#0a84ff,#5e5ce6', '#30d158,#0a84ff'];
+  const faces = reviews.filter((r) => r.name && r.name.trim()).slice(0, 2).map((r, i) => '<b style="background:linear-gradient(135deg,' + GRAD[i % 3] + ')">' + [...r.name.trim()][0].toUpperCase().replace(/[<>&"]/g, '') + '</b>').join('');
+  h = h.replace('<!--FACES-->', faces);
   h = h.replace(/href="#" data-dl/g, `href="${DOWNLOAD_URL}" data-dl`);
   h = h.replace(/\?v=\d+/g, '?v=' + V);
   return fill(h, l);
