@@ -92,6 +92,16 @@ td.n, th.n { text-align: right; }
 .reply-form textarea:focus { border-color: rgba(255,255,255,.3); }
 .reply-form .rf-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 .reply-form .sp { flex: 1; }
+.badge { display: inline-block; min-width: 18px; padding: 0 6px; margin-left: 4px; border-radius: 99px; background: var(--bad); color: #fff; font-size: 11px; line-height: 18px; text-align: center; }
+.badge[hidden] { display: none; }
+.mfilters { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+.mfilters button { padding: 6px 12px; border-radius: 99px; border: 1px solid var(--line); background: transparent; color: var(--mute); font: 600 12.5px Inter, "Segoe UI", system-ui, sans-serif; cursor: pointer; }
+.mfilters button.on { background: var(--card2); color: var(--fg); }
+.rev.unread { border-color: rgba(51,140,237,.55); box-shadow: inset 3px 0 0 var(--blue); }
+.kind { display: inline-block; padding: 1px 9px; border-radius: 99px; font-size: 11.5px; font-weight: 600; }
+.kind.bug { background: rgba(235,98,99,.16); color: #ff8a8a; } .kind.idea { background: rgba(255,214,10,.14); color: #ffd84a; }
+.kind.partner { background: rgba(83,197,86,.15); color: #7ddc80; } .kind.other { background: var(--card2); color: var(--mute); }
+.rev .mail { color: #8ab4ff; text-decoration: none; } .rev .mail:hover { text-decoration: underline; }
 .tag { display: inline-block; padding: 1px 8px; border-radius: 99px; background: var(--card2); border: 1px solid var(--line); font-size: 11.5px; margin-left: 6px; color: var(--mute); }
 .note { color: var(--mute); font-size: 12.5px; }
 .tabs { display: flex; gap: 6px; padding: 14px 24px 0; max-width: 1240px; margin: 0 auto; }
@@ -133,7 +143,7 @@ td.n, th.n { text-align: right; }
     <button class="btn" id="logout">Déconnexion</button>
   </header>
 
-  <div class="tabs"><button class="on" data-tab="stats">Statistiques</button><button data-tab="video">Vidéo</button></div>
+  <div class="tabs"><button class="on" data-tab="stats">Statistiques</button><button data-tab="msgs">Messages <span class="badge" id="msg-badge" hidden></span></button><button data-tab="video">Vidéo</button></div>
   <main id="tab-stats">
     <h2>Personnes qui ont l'app</h2>
     <div class="kpis" id="ikpis"></div>
@@ -178,6 +188,14 @@ td.n, th.n { text-align: right; }
     <div class="revs" id="revs"></div>
     <p class="note">Les avis masqués ne s'affichent plus sur le site mais restent ici. La suppression est définitive.</p>
   </main>
+  <main id="tab-msgs" hidden>
+    <h2>Messages reçus depuis l'app</h2>
+    <div class="mfilters" id="mfilters">
+      <button class="on" data-f="all">Tous</button><button data-f="unread">Non lus</button><button data-f="bug">Bugs</button><button data-f="idea">Idées</button><button data-f="partner">Partenariats</button><button data-f="other">Autres</button>
+    </div>
+    <div class="revs" id="msgs"><div class="empty">Chargement…</div></div>
+    <p class="note">Ces messages sont privés : ils ne s'affichent nulle part sur le site. La suppression est définitive.</p>
+  </main>
   <main id="tab-video" hidden>
     <h2>Vidéos</h2>
     <div class="card vid">
@@ -221,9 +239,9 @@ $('login-form').addEventListener('submit', async (e) => {
   $('go').disabled = false;
 });
 $('logout').onclick = logout;
-$('refresh').onclick = () => load();
+$('refresh').onclick = () => { load(); loadMsgs(); };
 
-function show() { $('login').hidden = true; $('app').hidden = false; load(); }
+function show() { $('login').hidden = true; $('app').hidden = false; load(); loadMsgs(); }
 
 // ---------- Graphique en barres (une série, survol avec infobulle, tableau de données) ----------
 function bars(el, rows, color, label) {
@@ -403,14 +421,54 @@ $('revs').addEventListener('submit', async (e) => {
   } catch { btn.disabled = false; btn.textContent = 'Réessayer'; }
 });
 
-if (token) show();
 
 // Onglets
 for (const b of document.querySelectorAll('.tabs button')) b.onclick = () => {
   for (const x of document.querySelectorAll('.tabs button')) x.classList.toggle('on', x === b);
   $('tab-stats').hidden = b.dataset.tab !== 'stats';
   $('tab-video').hidden = b.dataset.tab !== 'video';
+  $('tab-msgs').hidden = b.dataset.tab !== 'msgs';
+  if (b.dataset.tab === 'msgs') loadMsgs();
 };
+
+// ---------- Messages envoyés depuis l'app (onglet « Nous écrire ») ----------
+const KINDS = { bug: 'Bug', idea: 'Idée', partner: 'Partenariat', other: 'Autre' };
+let msgs = [], mFilter = 'all';
+async function loadMsgs() {
+  let list;
+  try { list = await api('/messages'); } catch { $('msgs').innerHTML = '<div class="empty">Erreur de chargement</div>'; return; }
+  msgs = Array.isArray(list) ? list : [];
+  renderMsgs();
+}
+const mailto = (m) => 'mailto:' + encodeURIComponent(m.email).replace(/%40/g, '@') + '?subject=' + encodeURIComponent('Re: ton message à Grwoth Interface');
+function renderMsgs() {
+  const unread = msgs.filter((m) => !m.read).length;
+  $('msg-badge').hidden = !unread; $('msg-badge').textContent = unread;
+  const list = msgs.filter((m) => mFilter === 'all' || (mFilter === 'unread' ? !m.read : m.kind === mFilter));
+  if (!list.length) { $('msgs').innerHTML = '<div class="empty">' + (msgs.length ? 'Aucun message dans ce filtre.' : 'Aucun message pour l’instant.') + '</div>'; return; }
+  $('msgs').innerHTML = list.map((m) => `<article class="rev${m.read ? '' : ' unread'}" data-id="${esc(m.id)}">
+    <div><span class="kind ${esc(KINDS[m.kind] ? m.kind : 'other')}">${esc(KINDS[m.kind] || 'Autre')}</span>
+      <span class="meta"> · <b>${esc(m.name)}</b> · ${m.email ? '<a class="mail" href="' + esc(mailto(m)) + '">' + esc(m.email) + '</a>' : '<i>pas d’e-mail</i>'}
+      · ${new Date(m.date).toLocaleString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })}</span>
+      <span class="tag">${esc(LANGS[m.lang] || m.lang || '?')}</span>${m.v ? '<span class="tag">v' + esc(m.v) + '</span>' : ''}
+      <p>${esc(m.text)}</p></div>
+    <div class="acts">${m.email ? '<a class="btn" href="' + esc(mailto(m)) + '">Répondre</a>' : ''}<button class="btn" data-a="${m.read ? 'unread' : 'read'}">${m.read ? 'Marquer non lu' : 'Marquer lu'}</button><button class="btn danger" data-a="delete">Supprimer</button></div>
+  </article>`).join('');
+}
+$('mfilters').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-f]'); if (!b) return;
+  mFilter = b.dataset.f;
+  for (const x of $('mfilters').children) x.classList.toggle('on', x === b);
+  renderMsgs();
+});
+$('msgs').addEventListener('click', async (e) => {
+  const b = e.target.closest('button[data-a]'); if (!b) return;
+  const id = b.closest('.rev').dataset.id, action = b.dataset.a;
+  if (action === 'delete' && !confirm('Supprimer définitivement ce message ?')) return;
+  b.disabled = true;
+  await api('/messages', { method: 'POST', body: JSON.stringify({ action, id }) }).catch(() => {});
+  loadMsgs();
+});
 // Sur téléphone : feuille de partage (« Enregistrer la vidéo » dans Photos), sinon téléchargement classique
 $('v-save').onclick = async () => {
   const b = $('v-save'), url = '/admin/media/grwoth-promo.mp4';
@@ -423,6 +481,8 @@ $('v-save').onclick = async () => {
   } catch (e) { if (e.name !== 'AbortError') location.href = url; }
   b.disabled = false; b.textContent = 'Enregistrer sur le téléphone';
 };
+
+if (token) show();
 </script>
 </body>
 </html>
