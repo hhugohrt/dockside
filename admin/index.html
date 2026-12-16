@@ -325,6 +325,7 @@ async function load() {
   const un = ins.uninstalls || { total: 0, d7: 0, d30: 0, days: [], versions: {}, medianDays: null };
   $('ikpis').innerHTML = [
     ['Personnes qui ont installé l\'app', fmt(ins.total), 'PC différents, depuis la 1.7.3'],
+    ['Encore installé', fmt(Math.max(0, ins.total - un.total)), 'installés moins désinstallés (un peu au-dessus du réel)'],
     ['Actifs aujourd\'hui', fmt(ins.active1), 'ont ouvert l\'app aujourd\'hui'],
     ['Actifs sur 7 jours', fmt(ins.active7), ''],
     ['Actifs sur 30 jours', fmt(ins.active30), ''],
