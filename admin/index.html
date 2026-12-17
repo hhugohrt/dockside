@@ -143,7 +143,7 @@ td.n, th.n { text-align: right; }
     <button class="btn" id="logout">Déconnexion</button>
   </header>
 
-  <div class="tabs"><button class="on" data-tab="stats">Statistiques</button><button data-tab="msgs">Messages <span class="badge" id="msg-badge" hidden></span></button><button data-tab="video">Vidéo</button></div>
+  <div class="tabs"><button class="on" data-tab="stats">Statistiques</button><button data-tab="msgs">Messages <span class="badge" id="msg-badge" hidden></span></button><button data-tab="bye">Désinstallations <span class="badge" id="bye-badge" hidden></span></button><button data-tab="video">Vidéo</button></div>
   <main id="tab-stats">
     <h2>Personnes qui ont l'app</h2>
     <div class="kpis" id="ikpis"></div>
@@ -195,6 +195,18 @@ td.n, th.n { text-align: right; }
     </div>
     <div class="revs" id="msgs"><div class="empty">Chargement…</div></div>
     <p class="note">Ces messages sont privés : ils ne s'affichent nulle part sur le site. La suppression est définitive.</p>
+  </main>
+  <main id="tab-bye" hidden>
+    <h2>Pourquoi les gens suppriment l'app</h2>
+    <div class="kpis" id="bkpis"></div>
+    <div class="grid2">
+      <div class="card"><h3>Raisons</h3><p class="sub" id="bye-rsub">Plusieurs choix possibles par personne</p><div class="rank" id="r-reasons"></div></div>
+      <div class="card"><h3>Raisons par version</h3><p class="sub">Version qu'ils avaient en supprimant l'app</p><div class="rank" id="r-bver"></div></div>
+    </div>
+    <h2>Réponses</h2>
+    <div class="mfilters" id="bfilters"><button class="on" data-f="all">Toutes</button><button data-f="text">Avec un message</button></div>
+    <div class="revs" id="byes"><div class="empty">Chargement…</div></div>
+    <p class="note">La page s'ouvre quand quelqu'un désinstalle Grwoth (pas lors des mises à jour), à partir de la prochaine version publiée. Réponses anonymes : ni nom, ni e-mail.</p>
   </main>
   <main id="tab-video" hidden>
     <h2>Vidéos</h2>
@@ -429,8 +441,53 @@ for (const b of document.querySelectorAll('.tabs button')) b.onclick = () => {
   $('tab-stats').hidden = b.dataset.tab !== 'stats';
   $('tab-video').hidden = b.dataset.tab !== 'video';
   $('tab-msgs').hidden = b.dataset.tab !== 'msgs';
+  $('tab-bye').hidden = b.dataset.tab !== 'bye';
+  if (b.dataset.tab === 'bye') loadByes();
   if (b.dataset.tab === 'msgs') loadMsgs();
 };
+
+// ---------- Raisons des désinstallations (page bye.html ouverte par le désinstalleur) ----------
+const REASONS = { bugs: 'Trop de bugs', slow: 'Trop lourd, le PC rame', screens: 'Problèmes avec plusieurs écrans', games: 'Gêne en jeu / plein écran', windows: 'Préfère Windows normal', missing: 'Il manque quelque chose', look: 'Le style ne plaît pas', updates: 'Trop de mises à jour', test: 'Voulait juste tester', other: 'Autre raison' };
+let byes = [], bFilter = 'all';
+async function loadByes() {
+  let list;
+  try { list = await api('/bye-reason'); } catch { $('byes').innerHTML = '<div class="empty">Erreur de chargement</div>'; return; }
+  byes = Array.isArray(list) ? list : [];
+  const n7 = byes.filter((b) => Date.now() - Date.parse(b.t) < 7 * 864e5).length;
+  $('bye-badge').hidden = !n7; $('bye-badge').textContent = n7;
+  const withText = byes.filter((b) => b.text).length;
+  const kept = byes.filter((b) => typeof b.days === 'number').map((b) => b.days).sort((a, b) => a - b);
+  const med = kept.length ? kept[Math.floor(kept.length / 2)] : null;
+  $('bkpis').innerHTML = [
+    ['Réponses', fmt(byes.length), n7 ? fmt(n7) + ' ces 7 derniers jours' : ''],
+    ['Avec un message', fmt(withText), ''],
+    ['Gardée avant de partir', med == null ? '–' : fmt(med) + ' j', med == null ? '' : 'en médiane'],
+  ].map(([l, v, s]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s || '&nbsp;'}</div></div>`).join('');
+  const cnt = {};
+  for (const b of byes) for (const r of b.reasons || []) cnt[r] = (cnt[r] || 0) + 1;
+  rank($('r-reasons'), cnt, (k) => REASONS[k] || k, 12);
+  $('bye-rsub').textContent = byes.length ? 'Sur ' + fmt(byes.length) + ' réponse' + (byes.length > 1 ? 's' : '') + ' · plusieurs choix possibles' : 'Plusieurs choix possibles par personne';
+  const bv = {};
+  for (const b of byes) { const k = b.v ? 'v' + b.v : 'inconnue'; bv[k] = (bv[k] || 0) + 1; }
+  rank($('r-bver'), bv);
+  renderByes();
+}
+function renderByes() {
+  const list = byes.filter((b) => bFilter === 'all' || b.text);
+  if (!list.length) { $('byes').innerHTML = '<div class="empty">' + (byes.length ? 'Aucune réponse avec un message.' : 'Aucune réponse pour l’instant.') + '</div>'; return; }
+  $('byes').innerHTML = list.map((b) => `<article class="rev">
+    <div><span class="meta"><b>${new Date(b.t).toLocaleString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })}</b>${b.days != null ? ' · gardée ' + fmt(b.days) + ' j' : ''}</span>
+      ${b.v ? '<span class="tag">v' + esc(b.v) + '</span>' : ''}<span class="tag">${esc(country(b.c))}</span><span class="tag">${esc(LANGS[b.lang] || b.lang || '?')}</span>
+      <p>${(b.reasons || []).map((r) => '<span class="kind bug" style="margin:0 6px 4px 0">' + esc(REASONS[r] || r) + '</span>').join('')}</p>
+      ${b.text ? '<p>' + esc(b.text) + '</p>' : ''}</div>
+  </article>`).join('');
+}
+$('bfilters').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-f]'); if (!b) return;
+  bFilter = b.dataset.f;
+  for (const x of $('bfilters').querySelectorAll('button')) x.classList.toggle('on', x === b);
+  renderByes();
+});
 
 // ---------- Messages envoyés depuis l'app (onglet « Nous écrire ») ----------
 const KINDS = { bug: 'Bug', idea: 'Idée', partner: 'Partenariat', other: 'Autre' };
