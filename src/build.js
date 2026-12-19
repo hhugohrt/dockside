@@ -32,11 +32,14 @@ const strip = (s) => String(s).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').re
 
 // Version et taille de l'app
 let VER = '1.7.1', MB = 124;
-try { VER = process.env.SITE_VER || require(path.join(ROOT, '..', 'mac-dock', 'package.json')).version; } catch {} // SITE_VER : garder la version publiée quand une nouvelle n'est pas encore sortie
+try { VER = process.env.SITE_VER || require(path.join(ROOT, '..', 'mac-dock', 'package.json')).version; } catch {}
+// Depuis la 1.7.49, l'app publiée est la version native (grwoth-native) : sa version et son fichier priment
+try { const m = /^version = "(\d+\.\d+\.\d+)"/m.exec(fs.readFileSync(path.join(ROOT, '..', 'grwoth-native', 'Cargo.toml'), 'utf8')); if (m && !process.env.SITE_VER) VER = m[1]; } catch {} // SITE_VER : garder la version publiée quand une nouvelle n'est pas encore sortie
 try {
   const f = path.join(ROOT, '..', 'mac-dock', 'dist', `Grwoth-Interface-Setup-${VER}.exe`);
   MB = Math.round(fs.statSync(f).size / 1048576);
 } catch {}
+try { MB = Math.max(1, Math.round(fs.statSync(path.join(ROOT, '..', 'grwoth-native', 'release-' + VER, 'Grwoth-Interface-Setup.exe')).size / 1048576)); } catch {}
 
 const DICT = { en: {} };
 for (const l of LANGS.slice(1)) DICT[l] = require(`./i18n/${l}.js`);
