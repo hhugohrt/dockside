@@ -181,7 +181,7 @@ td.n, th.n { text-align: right; }
       <div class="card"><h3>Appareils</h3><div class="rank" id="r-dev"></div></div>
       <div class="card"><h3>Pays des clics « Télécharger »</h3><div class="rank" id="r-dlc"></div></div>
       <div class="card"><h3>Pays des nouvelles installations</h3><p class="sub">30 derniers jours</p><div class="rank" id="r-ic"></div></div>
-      <div class="card"><h3>Versions utilisées aujourd'hui</h3><div class="rank" id="r-iv"></div></div>
+      <div class="card"><h3>Sur quelle version sont les utilisateurs</h3><p class="sub" id="iv-sub"></p><div class="rank" id="r-iv"></div></div>
     </div>
 
     <h2>Avis</h2>
@@ -383,7 +383,19 @@ async function load() {
   rank($('r-dev'), merge(tr, 'dev'), (k) => ({ mobile: 'Téléphone', desktop: 'Ordinateur' }[k] || k));
   rank($('r-dlc'), merge(tr, 'dc'), country);
   rank($('r-ic'), ins.countries, country);
-  rank($('r-iv'), ins.versions, (k) => 'v' + k);
+  // Version actuelle de chaque PC actif sur 7 jours (repli : ceux d'aujourd'hui, le temps que le relevé se remplisse)
+  {
+    const has7 = ins.versions7 && Object.keys(ins.versions7).length;
+    const vers = has7 ? ins.versions7 : (ins.versions || {});
+    const tot = Object.values(vers).reduce((a, b) => a + b, 0);
+    const latest = ((gh.releases || [])[0] || {}).tag ? gh.releases[0].tag.replace(/^v/, '') : '';
+    const cmp = (a, b) => { const p = (x) => x.split('.').map(Number); const [x, y] = [p(a), p(b)]; for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (y[i] || 0) - (x[i] || 0); return 0; };
+    const list = Object.entries(vers).sort((a, b) => (a[0] === '?') - (b[0] === '?') || cmp(a[0], b[0]));
+    const max = Math.max(1, ...list.map((x) => x[1]));
+    const upToDate = latest && vers[latest] ? vers[latest] : 0;
+    $('iv-sub').textContent = (has7 ? 'PC ouverts ces 7 derniers jours, version qu\'ils ont maintenant' : 'PC ouverts aujourd\'hui') + (tot ? ' · ' + fmt(tot) + ' PC · ' + Math.round((upToDate / tot) * 100) + ' % à jour' + (latest ? ' (v' + latest + ')' : '') : '');
+    $('r-iv').innerHTML = list.length ? list.map(([v, n]) => `<div class="row"><i style="width:${(n / max) * 100}%${v === latest ? ';background:rgba(48,209,88,.22)' : ''}"></i><span>${esc(v === '?' ? 'inconnue' : 'v' + v)}${v === latest ? ' · dernière' : ''}</span><b>${fmt(n)} · ${Math.round((n / tot) * 100)} %</b></div>`).join('') : '<div class="empty">Pas encore de données.</div>';
+  }
 
   renderReviews(d.reviews);
   $('upd').textContent = 'Mis à jour à ' + new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
