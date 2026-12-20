@@ -203,6 +203,9 @@ td.n, th.n { text-align: right; }
       <div class="card"><h3>Raisons</h3><p class="sub" id="bye-rsub">Plusieurs choix possibles par personne</p><div class="rank" id="r-reasons"></div></div>
       <div class="card"><h3>Raisons par version</h3><p class="sub">Version qu'ils avaient en supprimant l'app</p><div class="rank" id="r-bver"></div></div>
     </div>
+    <h2>Plantages de l'app</h2>
+    <div class="revs" id="crashes"><div class="empty">Chargement…</div></div>
+    <p class="note">Envoyé anonymement par l'app au lancement qui suit un plantage (à partir de la version 1.7.56). Seulement l'endroit du code qui a planté, sans chemin ni nom. Les plus répandus en premier.</p>
     <h2>Réponses</h2>
     <div class="mfilters" id="bfilters"><button class="on" data-f="all">Toutes</button><button data-f="text">Avec un message</button></div>
     <div class="revs" id="byes"><div class="empty">Chargement…</div></div>
@@ -449,7 +452,19 @@ for (const b of document.querySelectorAll('.tabs button')) b.onclick = () => {
 // ---------- Raisons des désinstallations (page bye.html ouverte par le désinstalleur) ----------
 const REASONS = { bugs: 'Trop de bugs', slow: 'Trop lourd, le PC rame', screens: 'Problèmes avec plusieurs écrans', games: 'Gêne en jeu / plein écran', windows: 'Préfère Windows normal', missing: 'Il manque quelque chose', look: 'Le style ne plaît pas', updates: 'Trop de mises à jour', test: 'Voulait juste tester', other: 'Autre raison' };
 let byes = [], bFilter = 'all';
+async function loadCrashes() {
+  let r;
+  try { r = await api('/crash'); } catch { $('crashes').innerHTML = '<div class="empty">Erreur de chargement</div>'; return; }
+  const items = (r && r.items) || [];
+  if (!items.length) { $('crashes').innerHTML = '<div class="empty">Aucun plantage reçu</div>'; return; }
+  $('crashes').innerHTML = items.slice(0, 60).map((x) => `<article class="rev">
+    <div><span class="meta"><b>${fmt(x.pcs)} PC</b> · ${fmt(x.n)} fois · du ${esc(x.first)} au ${esc(x.last)}</span>
+      ${Object.keys(x.v || {}).sort().map((v) => '<span class="tag">v' + esc(v) + '</span>').join('')}${Object.keys(x.mode || {}).map((m) => '<span class="tag">' + esc(m) + '</span>').join('')}
+      <p style="font-family:ui-monospace,Consolas,monospace;font-size:12.5px">${esc(x.why)}</p></div>
+  </article>`).join('');
+}
 async function loadByes() {
+  loadCrashes();
   let list;
   try { list = await api('/bye-reason'); } catch { $('byes').innerHTML = '<div class="empty">Erreur de chargement</div>'; return; }
   byes = Array.isArray(list) ? list : [];
