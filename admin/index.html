@@ -385,7 +385,8 @@ async function load() {
   rank($('r-ic'), ins.countries, country);
   // Version actuelle de chaque PC actif sur 7 jours (repli : ceux d'aujourd'hui, le temps que le relevé se remplisse)
   {
-    const has7 = ins.versions7 && Object.keys(ins.versions7).length;
+    // Le relevé par PC a commencé le 20 déc. 2026 : tant qu'il couvre moins de PC que ceux ouverts aujourd'hui, comptage du jour (complet)
+    const has7 = ins.versions7 && (ins.seen7 || 0) >= (ins.active1 || 0) && Object.keys(ins.versions7).length;
     const vers = has7 ? ins.versions7 : (ins.versions || {});
     const tot = Object.values(vers).reduce((a, b) => a + b, 0);
     const latest = ((gh.releases || [])[0] || {}).tag ? gh.releases[0].tag.replace(/^v/, '') : '';
