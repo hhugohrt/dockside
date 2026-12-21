@@ -113,6 +113,60 @@ td.n, th.n { text-align: right; }
 .vid .row .btn { text-decoration: none; color: inherit; display: inline-flex; align-items: center; padding: 12px 20px; font-size: 14px; }
 .vid .row .btn.primary { color: #000; }
 .vid .meta { color: var(--mute); font-size: 12.5px; margin-top: 10px; }
+
+/* Annonces affichées dans l'app */
+.an-grid { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 12px; align-items: start; }
+@media (max-width: 980px) { .an-grid { grid-template-columns: 1fr; } }
+.an-form { display: flex; flex-direction: column; gap: 16px; }
+.an-form .f { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; }
+.an-form input[type=text], .an-form input[type=date], .an-form textarea { width: 100%; font: inherit; font-weight: 400; color: var(--fg); background: var(--card2); border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; outline: none; transition: border-color .15s; }
+.an-form textarea { resize: vertical; min-height: 92px; }
+.an-form input:focus, .an-form textarea:focus { border-color: rgba(255,255,255,.3); }
+.an-form input.bad { border-color: var(--bad); }
+.an-form .cnt { color: var(--mute); font-size: 11.5px; font-weight: 400; text-align: right; margin-top: -2px; }
+.an-form fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.an-form legend { font-size: 13px; font-weight: 600; padding: 0; margin-bottom: 8px; }
+.an-opt { display: flex; align-items: center; gap: 9px; font-size: 13px; cursor: pointer; flex-wrap: wrap; }
+.an-opt input[type=radio], .an-opt input[type=checkbox] { accent-color: var(--blue); width: 15px; height: 15px; margin: 0; cursor: pointer; }
+.an-opt .mute { color: var(--mute); }
+.an-form .an-in { width: auto !important; padding: 5px 10px !important; border-radius: 8px !important; }
+.an-sub { padding-left: 24px; }
+.an-langs { display: flex; flex-wrap: wrap; gap: 8px 16px; padding-left: 24px; }
+.an-tr { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.an-tr summary { cursor: pointer; font-size: 13px; font-weight: 600; }
+.an-tr summary .note { font-weight: 400; }
+.an-trl { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 10px 12px; margin: 12px 0; align-items: start; }
+.an-trl b { font-size: 12.5px; color: var(--mute); font-weight: 600; padding-top: 9px; }
+.an-trl .t1 { display: flex; flex-direction: column; gap: 6px; }
+.an-trl textarea { min-height: 58px; }
+.an-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.an-actions .sp { flex: 1; }
+.an-msg { font-size: 12.5px; color: var(--mute); }
+.an-msg.err { color: var(--bad); }
+.an-msg.good { color: var(--good); }
+.an-prev { position: sticky; top: 76px; }
+.an-stage { position: relative; height: 330px; border-radius: 14px; overflow: hidden; display: flex; align-items: flex-end; justify-content: flex-end; padding: 14px;
+  background: radial-gradient(60% 70% at 18% 22%, #6f8fd8 0%, transparent 70%), radial-gradient(55% 60% at 85% 30%, #d38bb0 0%, transparent 70%), radial-gradient(70% 70% at 60% 95%, #f2b27a 0%, transparent 70%), linear-gradient(135deg, #2b3f73, #6b4a7d 55%, #c07a5e); }
+.an-card { width: 360px; max-width: 100%; border-radius: 24px; padding: 16px 18px; color: #fff; position: relative; overflow: hidden;
+  background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.04) 50%, rgba(0,0,0,.10)), rgba(52,56,68,.38);
+  backdrop-filter: blur(22px) saturate(1.9) brightness(1.1); -webkit-backdrop-filter: blur(22px) saturate(1.9) brightness(1.1);
+  border: 1px solid rgba(255,255,255,.22); box-shadow: 0 10px 34px rgba(0,0,0,.32), inset 0 1.5px 0 rgba(255,255,255,.55);
+  animation: an-in .5s cubic-bezier(.2,.8,.2,1); }
+@keyframes an-in { from { opacity: 0; transform: translateY(14px); } }
+.an-card .hd { display: flex; align-items: center; gap: 12px; }
+.an-card .lo { width: 34px; height: 34px; border-radius: 50%; flex: none; display: grid; place-items: center; box-shadow: 0 0 0 2.5px rgba(255,255,255,.16);
+  background: radial-gradient(circle at 38% 30%, rgba(255,255,255,.36), rgba(255,255,255,.08) 72%); }
+.an-card .lo img { width: 15px; height: 15px; }
+.an-card .ti { font-weight: 600; font-size: 15px; line-height: 1.27; overflow-wrap: anywhere; }
+.an-card .tx { margin-top: 10px; font-size: 12.5px; line-height: 1.4; font-weight: 500; color: rgba(255,255,255,.82); white-space: pre-wrap; overflow-wrap: anywhere; }
+.an-card .bt { display: flex; gap: 8px; margin-top: 16px; }
+.an-card .bt span { flex: 1; height: 32px; border-radius: 16px; display: grid; place-items: center; font-size: 13px; font-weight: 500;
+  background: rgba(255,255,255,.15); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); }
+.an-card .bt span.main { background: rgba(255,255,255,.9); color: #181a20; font-weight: 600; box-shadow: none; }
+.an-card .x { position: absolute; top: 10px; right: 10px; width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,.18); display: grid; place-items: center; font-size: 12px; opacity: 0; transition: opacity .15s; }
+.an-card:hover .x { opacity: 1; }
+.an-plang { margin: 0 0 12px; }
+.tag.live { background: rgba(83,197,86,.15); color: #7ddc80; border-color: transparent; }
 </style>
 </head>
 <body>
@@ -143,7 +197,7 @@ td.n, th.n { text-align: right; }
     <button class="btn" id="logout">Déconnexion</button>
   </header>
 
-  <div class="tabs"><button class="on" data-tab="stats">Statistiques</button><button data-tab="msgs">Messages <span class="badge" id="msg-badge" hidden></span></button><button data-tab="bye">Désinstallations <span class="badge" id="bye-badge" hidden></span></button><button data-tab="video">Vidéo</button></div>
+  <div class="tabs"><button class="on" data-tab="stats">Statistiques</button><button data-tab="msgs">Messages <span class="badge" id="msg-badge" hidden></span></button><button data-tab="bye">Désinstallations <span class="badge" id="bye-badge" hidden></span></button><button data-tab="annonce">Annonces</button><button data-tab="video">Vidéo</button></div>
   <main id="tab-stats">
     <h2>Personnes qui ont l'app</h2>
     <div class="kpis" id="ikpis"></div>
@@ -223,6 +277,46 @@ td.n, th.n { text-align: right; }
       </div>
       <p class="meta" id="v-meta">MP4 H.264 · 25 Mo</p>
     </div>
+  </main>
+  <main id="tab-annonce" hidden>
+    <h2>En ce moment dans l'app</h2>
+    <div class="revs" id="an-current"><div class="empty">Chargement…</div></div>
+    <h2>Nouvelle annonce</h2>
+    <div class="an-grid">
+      <form class="card an-form" id="an-form" autocomplete="off" novalidate>
+        <label class="f">Titre<input type="text" id="an-title" maxlength="80" placeholder="Ex. : Grwoth 1.8 est là"></label>
+        <label class="f">Message<textarea id="an-text" maxlength="400" rows="4" placeholder="Quelques phrases (facultatif)."></textarea><span class="cnt" id="an-cnt">0 / 400</span></label>
+        <fieldset>
+          <legend>Bouton</legend>
+          <label class="an-opt"><input type="radio" name="an-btn" value="none" checked> Aucun <span class="mute">· seulement « OK »</span></label>
+          <label class="an-opt"><input type="radio" name="an-btn" value="update"> « Mettre à jour » <span class="mute">· installe la dernière version (seulement chez ceux qui ne l'ont pas)</span></label>
+          <label class="an-opt"><input type="radio" name="an-btn" value="link"> « Voir » <span class="mute">· ouvre une page de grwoth.io</span></label>
+          <div class="an-sub" id="an-url-row" hidden><input type="text" id="an-url" maxlength="200" placeholder="https://grwoth.io/fr/"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Qui la voit</legend>
+          <label class="an-opt"><input type="radio" name="an-who" value="all" checked> Tout le monde</label>
+          <label class="an-opt"><input type="radio" name="an-who" value="below"> Seulement les versions plus anciennes que <input type="text" class="an-in" id="an-below" maxlength="11" size="8" placeholder="1.7.62"></label>
+          <label class="an-opt"><input type="checkbox" id="an-lang-on"> Seulement certaines langues</label>
+          <div class="an-langs" id="an-langs" hidden></div>
+          <label class="an-opt"><input type="checkbox" id="an-until-on"> Plus affichée après le <input type="date" class="an-in" id="an-until"></label>
+        </fieldset>
+        <details class="an-tr" id="an-tr">
+          <summary>Traductions <span class="note" id="an-trs">· faites automatiquement à la publication, tu peux les corriger</span></summary>
+          <div class="an-trl" id="an-trl"></div>
+          <button type="button" class="btn" id="an-translate">Traduire depuis le français</button>
+        </details>
+        <div class="an-actions"><span class="an-msg" id="an-msg"></span><span class="sp"></span><button type="submit" class="btn primary" id="an-pub">Publier</button></div>
+      </form>
+      <div class="card an-prev">
+        <h3>Aperçu</h3><p class="sub">Comme elle apparaît en bas à droite de l'écran</p>
+        <div class="mfilters an-plang" id="an-plang"></div>
+        <div class="an-stage"><div class="an-card" id="an-card"></div></div>
+      </div>
+    </div>
+    <h2>Annonces précédentes</h2>
+    <div class="revs" id="an-hist"></div>
+    <p class="note">Une seule annonce à la fois : en publier une nouvelle remplace celle en cours. Elle arrive en moins d'une heure sur les PC, sans mise à jour, à partir de la version 1.7.61 de l'app (les versions plus anciennes ne savent pas les afficher). Chaque PC la voit une seule fois : elle part dès qu'on clique un bouton. Elle attend si un jeu ou une vidéo est en plein écran. Les PC ne t'envoient rien pour la recevoir.</p>
   </main>
 </div>
 
@@ -321,6 +415,7 @@ async function load() {
   const v7 = sum(last7, 'visitors'), v7b = sum(prev7, 'visitors'), c7 = sum(last7, 'clickers'), c7b = sum(prev7, 'clickers');
   const v30 = sum(tr, 'visitors'), c30 = sum(tr, 'clickers');
   const gh = d.github, latest = gh.releases[0];
+  if (latest && latest.tag) latestVersion = String(latest.tag).replace(/^v/, '');
   const shown = d.reviews.filter((r) => !r.hidden);
   const avg = shown.length ? shown.reduce((s, r) => s + r.rating, 0) / shown.length : 0;
   const hist = d.history;
@@ -458,6 +553,8 @@ for (const b of document.querySelectorAll('.tabs button')) b.onclick = () => {
   $('tab-video').hidden = b.dataset.tab !== 'video';
   $('tab-msgs').hidden = b.dataset.tab !== 'msgs';
   $('tab-bye').hidden = b.dataset.tab !== 'bye';
+  $('tab-annonce').hidden = b.dataset.tab !== 'annonce';
+  if (b.dataset.tab === 'annonce') loadAnnonce();
   if (b.dataset.tab === 'bye') loadByes();
   if (b.dataset.tab === 'msgs') loadMsgs();
 };
@@ -567,6 +664,204 @@ $('v-save').onclick = async () => {
   } catch (e) { if (e.name !== 'AbortError') location.href = url; }
   b.disabled = false; b.textContent = 'Enregistrer sur le téléphone';
 };
+
+// ---------- Annonces affichées dans l'app (carte en verre en bas à droite, à partir de la 1.7.61) ----------
+// Écrite en français ; les autres langues sont traduites par MyMemory (le même service gratuit que l'app), modifiables.
+const AN_LANGS = ['fr', 'en', 'es', 'it', 'de', 'zh'];
+const AN_MM = { en: 'en', es: 'es', it: 'it', de: 'de', zh: 'zh-CN' };
+const AN_URL = /^https:\/\/grwoth\.io(\/[A-Za-z0-9\-._~\/?#=&%+]*)?$/;
+// Libellés des boutons, tels que l'app les affiche dans chaque langue
+const AN_BTN = {
+  ok: { fr: 'OK', en: 'OK', es: 'Aceptar', it: 'OK', de: 'OK', zh: '确定' },
+  close: { fr: 'Fermer', en: 'Close', es: 'Cerrar', it: 'Chiudi', de: 'Schließen', zh: '关闭' },
+  link: { fr: 'Voir', en: 'View', es: 'Ver', it: 'Vedi', de: 'Ansehen', zh: '查看' },
+  update: { fr: 'Mettre à jour', en: 'Update', es: 'Actualizar', it: 'Aggiorna', de: 'Aktualisieren', zh: '更新' },
+};
+const AN_ERR = { title: 'Il manque le titre.', url: 'Le lien doit être une page de grwoth.io, par exemple https://grwoth.io/fr/', until: 'La date de fin est déjà passée.', server: 'Le serveur n’a pas encore la partie Annonces : publie d’abord grwoth-avis.' };
+let latestVersion = '', anPrevLang = 'fr', anHist = [];
+
+$('an-trl').innerHTML = AN_LANGS.slice(1).map((l) => `<b>${LANGS[l]}</b><div class="t1"><input type="text" data-l="${l}" data-k="title" maxlength="80" placeholder="Titre"><textarea data-l="${l}" data-k="text" maxlength="400" rows="2" placeholder="Message"></textarea></div>`).join('');
+$('an-langs').innerHTML = AN_LANGS.map((l) => `<label class="an-opt"><input type="checkbox" value="${l}" checked> ${LANGS[l]}</label>`).join('');
+$('an-plang').innerHTML = AN_LANGS.map((l) => `<button type="button" data-l="${l}"${l === 'fr' ? ' class="on"' : ''}>${l.toUpperCase()}</button>`).join('');
+const anRadio = (name) => (document.querySelector(`input[name="${name}"]:checked`) || {}).value;
+const anTr = () => [...$('an-trl').querySelectorAll('[data-l]')];
+function anMsg(t, kind = '') { $('an-msg').textContent = t; $('an-msg').className = 'an-msg' + (kind ? ' ' + kind : ''); }
+
+// Formulaire → annonce (même forme que ce que garde le serveur)
+function anForm() {
+  const a = { title: { fr: $('an-title').value.trim() }, text: { fr: $('an-text').value.trim() }, button: anRadio('an-btn') };
+  for (const f of anTr()) if (f.value.trim()) a[f.dataset.k][f.dataset.l] = f.value.trim();
+  if (a.button === 'link') a.url = $('an-url').value.trim();
+  if (anRadio('an-who') === 'below') a.below = $('an-below').value.trim();
+  if ($('an-lang-on').checked) a.langs = [...$('an-langs').querySelectorAll('input:checked')].map((x) => x.value);
+  if ($('an-until-on').checked && $('an-until').value) a.until = Math.floor(new Date($('an-until').value + 'T23:59:59').getTime() / 1000);
+  return a;
+}
+// Annonce → formulaire (« Reprendre » une annonce précédente)
+function anFill(a) {
+  $('an-title').value = a.title.fr || ''; $('an-text').value = (a.text && a.text.fr) || '';
+  for (const f of anTr()) { f.value = (a[f.dataset.k] && a[f.dataset.k][f.dataset.l]) || ''; delete f.dataset.auto; }
+  document.querySelector(`input[name="an-btn"][value="${a.button || 'none'}"]`).checked = true;
+  $('an-url').value = a.url || '';
+  document.querySelector(`input[name="an-who"][value="${a.below ? 'below' : 'all'}"]`).checked = true;
+  $('an-below').value = a.below || latestVersion;
+  $('an-lang-on').checked = !!(a.langs && a.langs.length);
+  for (const x of $('an-langs').querySelectorAll('input')) x.checked = !a.langs || a.langs.includes(x.value);
+  $('an-until-on').checked = false; $('an-until').value = '';
+  anSync();
+  $('an-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+// Qui la voit, en une phrase
+function anWho(a) {
+  const p = [a.below ? 'Versions plus anciennes que ' + a.below : 'Tout le monde'];
+  if (a.langs && a.langs.length) p.push(a.langs.map((l) => LANGS[l]).join(', '));
+  if (a.until) p.push('jusqu’au ' + new Date(a.until * 1000).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }));
+  return p.join(' · ');
+}
+// Aperçu : la carte de l'app dans la langue choisie (repli comme l'app : anglais, puis français)
+function anPreview() {
+  const a = anForm(), l = anPrevLang;
+  const pick = (o) => (o && (o[l] || o.en || o.fr)) || '';
+  const card = $('an-card');
+  card.innerHTML = `<span class="x">✕</span><div class="hd"><span class="lo"><img src="/g-white.png" alt=""></span><div class="ti"></div></div><div class="tx"></div><div class="bt"></div>`;
+  card.querySelector('.ti').textContent = pick(a.title) || 'Titre de l’annonce';
+  const tx = pick(a.text);
+  card.querySelector('.tx').textContent = tx;
+  card.querySelector('.tx').hidden = !tx;
+  const bt = card.querySelector('.bt');
+  const btn = (t, main) => { const s = document.createElement('span'); s.textContent = t; if (main) s.className = 'main'; bt.append(s); };
+  if (a.button === 'none') btn(AN_BTN.ok[l], true);
+  else { btn(AN_BTN.close[l]); btn(AN_BTN[a.button][l], true); }
+}
+// Champs qui dépendent des choix, compteur, aperçu
+function anSync() {
+  $('an-url-row').hidden = anRadio('an-btn') !== 'link';
+  $('an-langs').hidden = !$('an-lang-on').checked;
+  $('an-cnt').textContent = $('an-text').value.length + ' / 400';
+  anPreview();
+}
+$('an-form').addEventListener('input', (e) => {
+  // Le français a changé : les traductions automatiques ne correspondent plus, elles seront refaites
+  if (e.target.id === 'an-title' || e.target.id === 'an-text') for (const f of anTr()) if (f.dataset.auto) { f.value = ''; delete f.dataset.auto; }
+  if (e.target.dataset && e.target.dataset.l) delete e.target.dataset.auto;
+  e.target.classList.remove('bad');
+  anMsg('');
+  anSync();
+});
+$('an-form').addEventListener('change', anSync);
+$('an-below').addEventListener('focus', () => { document.querySelector('input[name="an-who"][value="below"]').checked = true; anSync(); });
+$('an-until').addEventListener('change', () => { $('an-until-on').checked = !!$('an-until').value; });
+$('an-plang').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-l]'); if (!b) return;
+  anPrevLang = b.dataset.l;
+  for (const x of $('an-plang').children) x.classList.toggle('on', x === b);
+  anPreview();
+});
+
+// MyMemory : une ligne à la fois (garde les retours à la ligne), en morceaux de moins de 500 octets
+const anDecode = (s) => new DOMParser().parseFromString(s, 'text/html').documentElement.textContent;
+async function anMM(text, to) {
+  const out = [];
+  for (const line of text.split('\n')) {
+    if (!line.trim()) { out.push(''); continue; }
+    const chunks = [];
+    let cur = '';
+    for (const s of line.match(/[^.!?…]+[.!?…]*\s*/g) || [line]) {
+      if (cur && new Blob([cur + s]).size > 450) { chunks.push(cur); cur = s; } else cur += s;
+    }
+    if (cur) chunks.push(cur);
+    const tr = [];
+    for (const c of chunks) {
+      const r = await fetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(c.trim()) + '&langpair=fr%7C' + to);
+      const j = await r.json();
+      if (Number(j.responseStatus) !== 200 || j.quotaFinished || !j.responseData) throw new Error('quota');
+      tr.push(anDecode(j.responseData.translatedText).trim());
+    }
+    out.push(tr.join(' '));
+  }
+  return out.join('\n');
+}
+// Remplit les traductions vides (ou automatiques si `redo`) ; false si le service ne répond pas
+async function anTranslate(redo) {
+  const fr = { title: $('an-title').value.trim(), text: $('an-text').value.trim() };
+  if (!fr.title) { $('an-title').classList.add('bad'); $('an-title').focus(); anMsg(AN_ERR.title, 'err'); return false; }
+  const todo = anTr().filter((f) => (!f.value.trim() || (redo && f.dataset.auto)) && fr[f.dataset.k]);
+  for (const f of anTr()) if (!fr[f.dataset.k] && f.dataset.auto) { f.value = ''; delete f.dataset.auto; }
+  if (!todo.length) { anSync(); return true; }
+  anMsg('Traduction…');
+  $('an-translate').disabled = true;
+  let ok = true;
+  await Promise.all(todo.map(async (f) => {
+    try { f.value = await anMM(fr[f.dataset.k], AN_MM[f.dataset.l]); f.dataset.auto = '1'; } catch { ok = false; }
+  }));
+  $('an-translate').disabled = false;
+  $('an-tr').open = true;
+  anMsg(ok ? '' : 'Traduction automatique indisponible pour l’instant : écris les traductions toi-même, ou publie quand même (les langues vides verront l’anglais s’il est rempli, sinon le français).', ok ? '' : 'err');
+  anSync();
+  return ok;
+}
+$('an-translate').onclick = () => anTranslate(true);
+
+$('an-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const a = anForm();
+  const bad = (id, msg) => { $(id).classList.add('bad'); $(id).focus(); anMsg(msg, 'err'); };
+  if (!a.title.fr) return bad('an-title', AN_ERR.title);
+  if (a.button === 'link' && !AN_URL.test(a.url)) return bad('an-url', AN_ERR.url);
+  if (anRadio('an-who') === 'below' && !/^\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(a.below || '')) return bad('an-below', 'Écris une version comme 1.7.62.');
+  if ($('an-lang-on').checked && !(a.langs || []).length) return anMsg('Coche au moins une langue.', 'err');
+  if ($('an-until-on').checked && !(a.until > Date.now() / 1000)) return bad('an-until', 'Choisis une date de fin à venir.');
+  $('an-pub').disabled = true;
+  const ok = await anTranslate(false);
+  const b = anForm();
+  const q = `Publier « ${b.title.fr} » ?\n\nQui la voit : ${anWho(b)}.\nElle apparaît en moins d’une heure, une seule fois par PC, et remplace l’annonce en cours.` + (ok ? '' : '\n\nAttention : certaines traductions manquent.');
+  if (!confirm(q)) { $('an-pub').disabled = false; return; }
+  anMsg('Publication…');
+  try {
+    const j = await api('/admin/annonce', { method: 'POST', body: JSON.stringify({ action: 'publish', annonce: b }) });
+    if (!j.ok) throw new Error(j.error || 'server');
+    anMsg('Publiée. Elle arrive sur les PC dans l’heure.', 'good');
+    loadAnnonce();
+  } catch (err) { if (err.message !== 'auth') anMsg(anFail(err), 'err'); }
+  $('an-pub').disabled = false;
+});
+
+function anItem(a, live) {
+  const d = (s) => new Date(s).toLocaleString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const langs = AN_LANGS.filter((l) => a.title[l]).length;
+  const state = live ? '<span class="tag live">en cours</span>' : a.removed ? '<span class="tag">retirée le ' + esc(d(a.removed)) + '</span>' : a.replaced ? '<span class="tag">remplacée le ' + esc(d(a.replaced)) + '</span>' : '';
+  const btn = { none: 'Bouton « OK »', update: 'Bouton « Mettre à jour »', link: 'Bouton « Voir » → ' + (a.url || '') }[a.button] || '';
+  return `<article class="rev" data-id="${esc(a.id)}">
+    <div><span class="meta"><b>${esc(a.title.fr)}</b> · ${esc(d(a.date))}</span>${state}<span class="tag">${langs} langue${langs > 1 ? 's' : ''}</span>
+      ${a.text && a.text.fr ? '<p>' + esc(a.text.fr) + '</p>' : ''}
+      <p class="note" style="margin-top:6px">${esc(anWho(a))} · ${esc(btn)}</p></div>
+    <div class="acts">${live ? '<button class="btn danger" data-a="an-remove">Retirer</button>' : ''}<button class="btn" data-a="an-reuse">Reprendre</button></div>
+  </article>`;
+}
+// Erreur d'appel : fonction absente du serveur (page 404 au lieu de JSON), réseau, ou refus du serveur
+const anFail = (err) => err instanceof SyntaxError ? AN_ERR.server : err instanceof TypeError ? 'Connexion impossible. Réessaie.' : AN_ERR[err.message] || 'Publication impossible (' + err.message + '). Réessaie.';
+async function loadAnnonce() {
+  if (!$('an-below').value && latestVersion) $('an-below').value = latestVersion;
+  anSync();
+  let r;
+  try { r = await api('/admin/annonce'); } catch (e) {
+    if (e.message !== 'auth') { $('an-current').innerHTML = '<div class="empty">' + esc(anFail(e)) + '</div>'; $('an-hist').innerHTML = ''; }
+    return;
+  }
+  anHist = [r.current, ...(r.history || [])].filter(Boolean);
+  $('an-current').innerHTML = r.current ? anItem(r.current, true) : '<div class="card"><div class="empty" style="padding:0">Aucune annonce en ce moment.</div></div>';
+  const old = (r.history || []).filter((h) => !r.current || h.id !== r.current.id);
+  $('an-hist').innerHTML = old.length ? old.map((h) => anItem(h, false)).join('') : '<div class="empty">Aucune pour l’instant.</div>';
+}
+document.getElementById('tab-annonce').addEventListener('click', async (e) => {
+  const b = e.target.closest('button[data-a^="an-"]'); if (!b) return;
+  const a = anHist.find((x) => x.id === b.closest('.rev').dataset.id); if (!a) return;
+  if (b.dataset.a === 'an-reuse') return anFill(a);
+  if (!confirm('Retirer cette annonce ?\n\nCeux qui l’ont déjà vue ne sont pas concernés ; les autres ne la recevront plus (dans les 15 minutes), et une carte encore affichée part dans l’heure.')) return;
+  b.disabled = true;
+  await api('/admin/annonce', { method: 'POST', body: JSON.stringify({ action: 'remove' }) }).catch(() => {});
+  loadAnnonce();
+});
 
 if (token) show();
 </script>
