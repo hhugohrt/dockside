@@ -351,3 +351,6 @@ dialog.lb[open]{animation:zoomIn .4s var(--ease)}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .reveal{opacity:1;transform:none}
 }
+/* Bouton de langue FR / EN */
+.lang-btn{background:transparent;color:inherit;border:1px solid currentColor;opacity:.75;border-radius:999px;padding:3px 9px;font:600 11px/1.4 inherit;font-family:inherit;letter-spacing:.04em;cursor:pointer;transition:opacity .2s}
+.lang-btn:hover{opacity:1}
