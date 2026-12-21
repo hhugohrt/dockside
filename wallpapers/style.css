@@ -354,3 +354,8 @@ dialog.lb[open]{animation:zoomIn .4s var(--ease)}
 /* Bouton de langue FR / EN */
 .lang-btn{background:transparent;color:inherit;border:1px solid currentColor;opacity:.75;border-radius:999px;padding:3px 9px;font:600 11px/1.4 inherit;font-family:inherit;letter-spacing:.04em;cursor:pointer;transition:opacity .2s}
 .lang-btn:hover{opacity:1}
+/* Écran sur fond noir : pied et contour gris sidéral, sans bloc blanc */
+.hero .studio .neck,.p-hero .studio .neck{background:linear-gradient(90deg,#1c1c1e,#2c2c2f 18%,#36363a 50%,#2a2a2d 82%,#1a1a1c)}
+.hero .studio .neck::after,.p-hero .studio .neck::after{background:linear-gradient(#2a2a2d,#141416)}
+.hero .studio .foot,.p-hero .studio .foot{background:linear-gradient(#3a3a3d,#1c1c1e);box-shadow:0 14px 24px -8px rgba(0,0,0,.8)}
+.p-hero .studio .panel{box-shadow:0 0 0 1px #4a4a4e,0 0 0 2px #2a2a2d,0 40px 90px -30px rgba(0,0,0,.8)}
