@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grwoth Wallpapers — Fonds d'écran pour Mac et PC</title>
+<meta name="description" content="Des fonds d'écran originaux pour Mac et PC, en haute définition, sans filigrane. Achat unique, à vous pour toujours.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Barre du haut -->
+<header class="nav on-dark at-top" id="nav">
+  <div class="nav-in">
+    <a href="#" class="brand" aria-label="Accueil"><span class="logo-dot" aria-hidden="true"></span><span class="brand-name">Grwoth Wallpapers</span></a>
+    <nav class="links" aria-label="Navigation principale">
+      <a href="#collections">Collections</a>
+      <a href="#comparer">Avant / après</a>
+      <a href="#galerie">Galerie</a>
+      <a href="#formules">Formules</a>
+      <a href="#aide">Aide</a>
+    </nav>
+    <div class="nav-right">
+      <button class="bag" id="cartBtn" aria-label="Ouvrir le panier">
+        <svg width="17" height="19" viewBox="0 0 15 17" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M1.5 5.5h12l-.8 10H2.3l-.8-10Z"/><path d="M4.8 5.5V4a2.7 2.7 0 0 1 5.4 0v1.5"/></svg>
+        <span class="n" id="cartCount">0</span></button>
+      <a href="#formules" class="pill sm">Acheter</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Accroche -->
+  <section class="hero center" id="hero">
+    <div class="aura" aria-hidden="true"></div>
+    <div class="wrap" style="position:relative">
+      <div class="tagline grad brand-name">Grwoth Wallpapers</div>
+      <h1>Un bureau qui vous ressemble.</h1>
+      <p class="price-line">Des fonds d'écran originaux pour Mac et PC. À partir de <span data-price="pack"></span>.</p>
+      <div class="ctas">
+        <a href="#formules" class="pill">Acheter</a>
+        <button class="more" id="tryFull">Essayer en plein écran</button>
+      </div>
+    </div>
+    <div class="wrap-wide" style="position:relative">
+      <div class="stage">
+        <div class="studio">
+          <div class="panel"><div class="layers" id="heroLayers"><img alt=""><img alt="" style="opacity:0"></div></div>
+          <div class="neck"></div><div class="foot"></div>
+        </div>
+        <div class="mbp">
+          <div class="lid"><img id="heroLaptop" alt=""></div>
+          <div class="base"></div>
+        </div>
+      </div>
+      <div class="player">
+        <img id="plThumb" alt="">
+        <div class="info"><b id="plName"></b><span id="plMeta"></span><div class="bar"><i id="plBar"></i></div></div>
+        <div class="ctrl">
+          <button id="plPrev" aria-label="Fond d'écran précédent"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h2v14H7zM20 5v14L10 12z"/></svg></button>
+          <button id="plPlay" aria-label="Mettre en pause"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" id="plIcon"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+          <button id="plNext" aria-label="Fond d'écran suivant"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15 5h2v14h-2zM4 5v14l10-7z"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Collections -->
+  <section class="bg-light" id="collections">
+    <div class="wrap-wide">
+      <div class="center reveal">
+        <h2>Deux packs.<br>Une ambiance chacun.</h2>
+      </div>
+      <div class="tiles" id="tiles"></div>
+    </div>
+  </section>
+
+  <!-- Avant / après -->
+  <section id="comparer">
+    <div class="wrap center reveal">
+      <h2>Faites glisser.<br>Voyez la différence.</h2>
+      <p class="sub">D'un côté, un fond par défaut. De l'autre, <span class="brand-name">Grwoth Wallpapers</span>.</p>
+    </div>
+    <div class="wrap-wide">
+      <div class="compare reveal" id="compare" style="--pos:50%" role="slider" aria-label="Comparer avant et après" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
+        <div class="side before"><div class="wp" style="background:transparent" id="cmpBefore"></div></div>
+        <div class="side after"><img id="cmpImg" alt=""></div>
+        <span class="lbl l">Par défaut</span><span class="lbl r">Avec <span class="brand-name">Grwoth Wallpapers</span></span>
+        <div class="handle"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg></span></div>
+      </div>
+      <div class="swatches" id="cmpChips" role="group" aria-label="Choisir le fond d'écran à comparer"></div>
+    </div>
+  </section>
+
+  <!-- Galerie -->
+  <section class="bg-black dark" id="galerie">
+    <div class="wrap-wide">
+      <div class="gal-head reveal">
+        <h2>Chaque fond d'écran.<br>En grand.</h2>
+        <div class="filters" id="tabs" role="group" aria-label="Filtrer par collection"></div>
+      </div>
+    </div>
+    <div class="rail" id="rail"></div>
+    <div class="wrap-wide">
+      <div class="paddles"><button id="railPrev" aria-label="Précédent"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button id="railNext" aria-label="Suivant"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
+    </div>
+  </section>
+
+  <!-- Pourquoi -->
+  <section class="bg-light">
+    <div class="wrap-wide">
+      <div class="reveal"><h2>Pourquoi <span class="brand-name">Grwoth Wallpapers</span>.</h2></div>
+      <div class="bento">
+        <div class="b big reveal">
+          <span class="k">La collection</span>
+          <div class="num grad" id="statCount"></div>
+          <h3>fonds d'écran originaux.</h3>
+          <p>En 6K (6144 × 3456), au format PNG sans perte.</p>
+          <div class="fan" aria-hidden="true"><img data-wall="rubis" alt=""><img data-wall="minuit" alt=""><img data-wall="jade" alt=""></div>
+        </div>
+        <div class="b reveal">
+          <div class="glyph"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></div>
+          <h3>Zéro filigrane.</h3><p>Pas de logo, pas de pub, pas de compte à créer.</p>
+        </div>
+        <div class="b dark reveal">
+          <div class="glyph"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg></div>
+          <h3>Payé une fois.</h3><p>Vous achetez, c'est à vous. Jamais d'abonnement.</p>
+        </div>
+        <div class="b reveal">
+          <div class="glyph"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></div>
+          <h3>Essayez avant.</h3><p>Affichez n'importe quel fond en plein écran pour juger du rendu. <button class="more" data-full="emeraude" style="font-size:inherit">Essayer</button></p>
+        </div>
+        <div class="b reveal">
+          <div class="glyph"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2M20 4v5h-5"/></svg></div>
+          <h3>Nouveautés offertes.</h3><p>Une collection s'agrandit ? Vous recevez la suite.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Formules -->
+  <section id="formules">
+    <div class="wrap center reveal">
+      <h2>Quelle formule<br>vous convient ?</h2>
+    </div>
+    <div class="wrap">
+      <div class="plans reveal">
+        <div class="plan">
+          <div class="pic"><img data-wall="emeraude" alt=""></div>
+          <div class="new"></div>
+          <h3>Un pack</h3>
+          <p class="tag">Une ambiance, cinq fonds d'écran assortis.</p>
+          <div class="price"><span data-price="pack"></span> le pack</div>
+          <div class="acts"><a href="#collections" class="pill">Choisir</a><a href="#collections" class="more">Voir les packs</a></div>
+          <ul>
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>5 fonds d'écran</li>
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>PNG 6K, sans filigrane</li>
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Ajouts à la collection offerts</li>
+            <li class="no"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 12h12"/></svg>Un seul pack au choix</li>
+          </ul>
+        </div>
+        <div class="plan">
+          <div class="pic stack"><img data-wall="rubis" alt=""><img data-wall="saphir" alt=""><img data-wall="amethyste" alt=""></div>
+          <div class="new">Le meilleur choix</div>
+          <h3>Tous les packs</h3>
+          <p class="tag">Les deux packs réunis, pour moins cher.</p>
+          <div class="price"><span data-price="pass"></span> une fois <span style="color:var(--gray);font-weight:400">· au lieu de <span id="passCompare"></span></span></div>
+          <div class="acts"><button class="pill" data-add="pass">Acheter</button></div>
+          <ul>
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span><span id="passTotal"></span> fonds d'écran</span></li>
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>PNG 6K, sans filigrane</li>
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Ajouts aux collections offerts</li>
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Les 2 packs : Cristal et Velours</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Étapes -->
+  <section class="bg-light">
+    <div class="wrap center reveal"><h2>De l'achat à votre bureau.<br>En deux minutes.</h2></div>
+    <div class="wrap">
+      <div class="steps">
+        <div class="step reveal"><svg class="ico" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="12" width="40" height="30" rx="5"/><path d="M8 20h40M20 30h16"/></svg><h3>Choisissez.</h3><p>Un pack, ou tous les packs d'un coup.</p></div>
+        <div class="step reveal"><svg class="ico" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M28 10v26M18 27l10 10 10-10"/><path d="M10 40v4a4 4 0 0 0 4 4h28a4 4 0 0 0 4-4v-4"/></svg><h3>Téléchargez.</h3><p>Vos fichiers sont disponibles aussitôt sur Whop.</p></div>
+        <div class="step reveal"><svg class="ico" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="10" width="44" height="28" rx="3"/><path d="M20 46h16M28 38v8"/><path d="m16 30 8-8 6 6 4-4 6 6"/></svg><h3>Profitez.</h3><p>Définissez l'image comme fond d'écran.</p>
+          <div class="os"><b>Mac</b> : Réglages Système › Fond d'écran<br><b>Windows</b> : clic droit sur le bureau › Personnaliser</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Aide -->
+  <section id="aide">
+    <div class="wrap center reveal"><h2>Questions fréquentes.</h2></div>
+    <div class="wrap">
+      <div class="faq" id="faqList"></div>
+      <div class="help"><a href="#" class="more" data-compte>Retrouver mes téléchargements</a><a href="#" class="more" data-soon>Contacter l'assistance</a></div>
+    </div>
+  </section>
+
+  <!-- Fin -->
+  <section class="final dark">
+    <img data-wall="amethyste" alt="">
+    <div class="in">
+      <h2>La prochaine collection<br>arrive bientôt.</h2>
+      <p class="sub" style="color:rgba(255,255,255,.8)">Laissez votre e-mail pour la découvrir en premier.</p>
+      <form id="newsForm">
+        <label for="newsMail" style="position:absolute;left:-9999px">Votre e-mail</label>
+        <input type="email" id="newsMail" placeholder="Adresse e-mail" required>
+        <button class="pill" type="submit">Me prévenir</button>
+      </form>
+      <small>Un e-mail par nouvelle collection. Rien d'autre.</small>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="notes">
+      <p>Les prix indiqués sont TTC. Paiement unique, sans abonnement.</p>
+      <p>Les écrans présentés sur cette page sont des illustrations.</p>
+    </div>
+    <div class="crumb"><span class="logo-dot" aria-hidden="true"></span>›<span class="brand-name">Grwoth Wallpapers</span></div>
+    <div class="cols">
+      <div><h4>Collections</h4><ul id="footPacks"></ul></div>
+      <div><h4>Acheter</h4><ul><li><a href="#formules">Formules</a></li><li><a href="pack.html?p=tous">Tous les packs</a></li><li><a href="#" data-compte>Mes téléchargements</a></li></ul></div>
+      <div><h4>Aide</h4><ul><li><a href="#aide">Questions fréquentes</a></li><li><a href="#" data-soon>Contacter l'assistance</a></li><li><a href="#" data-soon>Remboursements</a></li></ul></div>
+      <div><h4>À propos</h4><ul><li><a href="#" data-soon>Conditions de vente</a></li><li><a href="#" data-soon>Confidentialité</a></li><li><a href="#" data-soon>Mentions légales</a></li></ul></div>
+    </div>
+    <div class="legal"><span>Copyright © 2026 <span class="brand-name">Grwoth Wallpapers</span>. Tous droits réservés.</span><span>France</span></div>
+  </div>
+</footer>
+
+<!-- Panier -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Panier" aria-hidden="true">
+  <div class="wrap">
+    <div class="drawer-head"><h3>Panier</h3><button class="icon-btn" id="closeCart" aria-label="Fermer le panier"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="drawer-body" id="cartBody"></div>
+    <div class="drawer-foot" id="cartFoot"></div>
+  </div>
+</aside>
+
+<!-- Agrandissement -->
+<dialog class="lb" id="lb" aria-label="Aperçu du fond d'écran">
+  <img id="lbImg" alt="">
+  <div class="lb-bar">
+    <div><h3 id="lbTitle"></h3><span id="lbSub"></span></div>
+    <div class="lb-actions">
+      <button class="icon-btn" id="lbPrev" aria-label="Fond d'écran précédent"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+      <button class="icon-btn" id="lbNext" aria-label="Fond d'écran suivant"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+      <button class="icon-btn" id="lbFull" aria-label="Plein écran"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      <button class="pill sm" id="lbAdd">Ajouter le pack</button>
+      <button class="icon-btn" id="lbClose" aria-label="Fermer"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Plein écran -->
+<div class="full" id="full" aria-hidden="true">
+  <img id="fullImg" alt="">
+  <div class="hud">
+    <span id="fullName"></span>
+    <button id="fullPrev" aria-label="Précédent"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+    <button id="fullNext" aria-label="Suivant"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+    <button id="fullClose" aria-label="Quitter le plein écran"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script>
+
+/* ---------- Bureau simulé : barre de menus + dock ---------- */
+const DESK_HTML = (() => {
+  const u = n => `calc(${n}*var(--u))`;
+  const ic = p => `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+  const right = [
+    ic('<path d="m7 10 5 5 5-5"/>'),
+    ic('<path d="M2 9a15 15 0 0 1 20 0"/><path d="M5.5 12.5a10 10 0 0 1 13 0"/><path d="M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r=".6" fill="#fff"/>'),
+    ic('<path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="#fff"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M18.5 6.5a7.5 7.5 0 0 1 0 11"/>'),
+    ic('<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5.5 5.5"/>'),
+    ic('<rect x="3" y="5" width="18" height="6" rx="3"/><circle cx="17.5" cy="8" r="1.4" fill="#fff"/><rect x="3" y="13" width="18" height="6" rx="3"/><circle cx="6.5" cy="16" r="1.4" fill="#fff"/>'),
+    ic('<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="#fff"/>')
+  ].join("");
+  const mb = `<div class="mb"><span class="g">G</span><span class="bold">Bureau</span><span>Fichier</span><span>Édition</span><span>Affichage</span><span>Fenêtre</span><span>Aide</span><span class="right">${right}<span class="clk"></span></span></div><div class="notch"></div>`;
+  const xs = [...Array(16)].map((_, k) => 46 + 56 * k).concat([966, 1022, 1078, 1158]); // positions des icônes dans images/dock.png
+  const running = [1, 3, 11, 14, 15, 16, 17, 18];
+  let dock = xs.map(x => `<i style="left:${u(x - 36)};background-position:${u(-x)} ${u(-40)}"></i>`).join("");
+  dock += [945, 1137].map(x => `<s style="left:${u(x - 36)}"></s>`).join("");
+  dock += running.map(k => `<b style="left:${u(xs[k] + 17 - 36)}"></b>`).join("");
+  const AFFICHER_BUREAU = false; // mettre true pour remettre la barre de menus et le dock sur les aperçus
+  return AFFICHER_BUREAU ? `<div class="desk" aria-hidden="true">${mb}<div class="dock">${dock}</div></div>` : "";
+})();
+function addDesk(img){ const wp = document.createElement("div"); wp.className = "wp"; img.replaceWith(wp); wp.append(img); wp.insertAdjacentHTML("beforeend", DESK_HTML); return wp; }
+function setImg(img, id){ img.src = src(id); img.classList.remove("fade-in"); void img.offsetWidth; img.classList.add("fade-in"); }
+
+/* ---------- Textes ---------- */
+document.querySelectorAll(".brand-name").forEach(e => e.textContent = CONFIG.boutique);
+document.querySelectorAll('[data-price="pack"]').forEach(e => e.textContent = fmt(CONFIG.prixPack));
+document.querySelectorAll('[data-price="pass"]').forEach(e => e.textContent = fmt(CONFIG.prixPass));
+$("#statCount").textContent = TOTAL;
+$("#passTotal").textContent = TOTAL;
+$("#passCompare").textContent = fmt(CONFIG.prixPack * PACKS.length);
+document.querySelectorAll("img[data-wall]").forEach(i => i.src = src(i.dataset.wall));
+WALLS.forEach(w => { const i = new Image(); i.src = src(w.id); }); // préchargement
+
+/* ---------- Accroche ---------- */
+const heroLayers = [...document.querySelectorAll("#heroLayers img")];
+$("#heroLayers").insertAdjacentHTML("beforeend", DESK_HTML);
+const heroLaptop = $("#heroLaptop"); addDesk(heroLaptop);
+let heroIdx = 0, front = 0, heroTimer, playing = !reduce;
+function showWall(i, first){
+  heroIdx = (i + WALLS.length) % WALLS.length; const w = WALLS[heroIdx], p = packById(w.pack);
+  if (first) heroLayers[0].src = src(w.id);
+  else { const back = heroLayers[1 - front]; const swap = () => { back.style.opacity = 1; heroLayers[front].style.opacity = 0; front = 1 - front; };
+    back.onload = swap; back.src = src(w.id); if (back.complete) { back.onload = null; swap(); } }
+  first ? (heroLaptop.src = src(w.id)) : setImg(heroLaptop, w.id); // même fond sur les deux écrans
+  setTheme(w);
+  $("#plThumb").src = src(w.id); $("#plName").textContent = w.name; $("#plMeta").textContent = `Pack ${p.name}`;
+  const bar = $("#plBar"); bar.classList.remove("run"); void bar.offsetWidth; if (playing) bar.classList.add("run");
+  restartHero();
+}
+function restartHero(){ clearTimeout(heroTimer); if (playing) heroTimer = setTimeout(() => showWall(heroIdx + 1), CONFIG.defilement * 1000); }
+document.documentElement.style.setProperty("--dur", CONFIG.defilement + "s");
+$("#plPrev").onclick = () => showWall(heroIdx - 1);
+$("#plNext").onclick = () => showWall(heroIdx + 1);
+$("#plPlay").onclick = () => { playing = !playing;
+  $("#plIcon").innerHTML = playing ? '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>' : '<path d="M7 5v14l12-7z"/>';
+  $("#plPlay").setAttribute("aria-label", playing ? "Mettre en pause" : "Lecture");
+  const bar = $("#plBar"); bar.classList.remove("run"); if (playing) { void bar.offsetWidth; bar.classList.add("run"); } restartHero(); };
+
+/* ---------- Barres claires / sombres selon la section ---------- */
+const darkZones = [...document.querySelectorAll(".hero,.bg-black,.final")];
+function navTheme(){
+  const y = $("#nav").getBoundingClientRect().bottom + 1; let dark = false;
+  darkZones.forEach(z => { const r = z.getBoundingClientRect(); if (r.top <= y && r.bottom > y) dark = true; });
+  $("#nav").classList.toggle("on-dark", dark);
+  $("#nav").classList.toggle("at-top", scrollY < 8);
+}
+addEventListener("scroll", navTheme, {passive:true}); navTheme();
+
+/* ---------- Collections ---------- */
+PACKS.forEach(p => {
+  const el = document.createElement("article"); el.className = "tile reveal";
+  el.innerHTML = `<div class="new">${p.nouveau ? "Nouveau" : ""}</div><h3>${p.name}</h3><p>${p.desc}</p>
+    <div class="from">${plural(p.count)} · ${fmt(CONFIG.prixPack)}</div>
+    <div class="acts"><button class="pill sm" data-add="${p.id}">Acheter</button><a class="more" href="pack.html?p=${p.id}">En savoir plus</a></div>
+    <div class="shot" role="button" tabindex="0" aria-label="Voir ${p.name} en grand"></div>
+    <div class="swatch" role="group" aria-label="Fonds d'écran de ${p.name}">${p.items.map((w, k) => `<button style="background:${dot(w)}" aria-label="${w.name}" title="${w.name}" aria-pressed="${k === 0}"></button>`).join("")}</div>`;
+  const shot = el.querySelector(".shot"); const imgs = p.items.map((w, k) => { const i = pic(w.id, w.name); i.style.opacity = k ? 0 : 1; shot.append(i); return i; });
+  // les pastilles sous l'image, comme les couleurs d'un produit
+  el.append(el.querySelector(".swatch")); el.querySelector(".swatch").style.margin = "18px 0 24px";
+  const sw = [...el.querySelectorAll(".swatch button")]; let cur = 0;
+  const go = k => { imgs[cur].style.opacity = 0; cur = k; imgs[cur].style.opacity = 1; sw.forEach((b, j) => b.setAttribute("aria-pressed", j === k)); };
+  sw.forEach((b, k) => { b.onclick = () => go(k); b.onmouseenter = () => go(k); });
+  const open = () => openLb(p.items[cur].id);
+  shot.onclick = open; shot.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } };
+  $("#tiles").append(el);
+  $("#footPacks").insertAdjacentHTML("beforeend", `<li><a href="#collections">${p.name}</a></li>`);
+});
+
+/* ---------- Avant / après ---------- */
+const cmp = $("#compare"); const cmpImg = $("#cmpImg"); addDesk(cmpImg);
+$("#cmpBefore").insertAdjacentHTML("beforeend", DESK_HTML);
+function setCmp(id){ setImg(cmpImg, id); [...$("#cmpChips").children].forEach(c => c.setAttribute("aria-pressed", c.dataset.id === id)); }
+WALLS.forEach((w, k) => { const b = document.createElement("button"); b.dataset.id = w.id; b.setAttribute("aria-pressed", k === 0);
+  b.innerHTML = `<i style="background:${dot(w)}"></i>${w.name}`; b.onclick = () => setCmp(w.id); $("#cmpChips").append(b); });
+cmpImg.src = src(WALLS[0].id);
+function setPos(pct){ pct = Math.max(0, Math.min(100, pct)); cmp.style.setProperty("--pos", pct + "%"); cmp.setAttribute("aria-valuenow", Math.round(pct)); }
+let dragging = false;
+const posFrom = e => { const r = cmp.getBoundingClientRect(); setPos((e.clientX - r.left) / r.width * 100); };
+cmp.addEventListener("pointerdown", e => { dragging = true; cmp.setPointerCapture(e.pointerId); posFrom(e); });
+cmp.addEventListener("pointermove", e => { if (dragging) posFrom(e); });
+cmp.addEventListener("pointerup", () => dragging = false);
+cmp.addEventListener("keydown", e => { const v = parseFloat(cmp.style.getPropertyValue("--pos")) || 50; if (e.key === "ArrowLeft") setPos(v - 5); if (e.key === "ArrowRight") setPos(v + 5); });
+new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting && !reduce) { o.disconnect(); let t = 0; const a = setInterval(() => { t += .05; setPos(50 + Math.sin(t * 2.2) * 22 * Math.max(0, 1 - t / 3)); if (t > 3) { clearInterval(a); setPos(50); } }, 30); } }), {threshold:.6}).observe(cmp);
+
+/* ---------- Galerie (carrousel) ---------- */
+const rail = $("#rail");
+WALLS.forEach(w => {
+  const p = packById(w.pack); const b = document.createElement("button"); b.className = "card"; b.dataset.pack = w.pack;
+  b.setAttribute("aria-label", `Voir ${w.name} en grand`);
+  b.innerHTML = `<div class="img"></div><div class="cap"><b>${w.name}</b><span>Pack ${p.name}</span></div>`;
+  b.querySelector(".img").append(pic(w.id, w.name));
+  b.onclick = () => openLb(w.id); rail.append(b);
+});
+function paddles(){ $("#railPrev").disabled = rail.scrollLeft < 10; $("#railNext").disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 10; }
+const step = () => (rail.querySelector(".card:not([hidden])")?.offsetWidth || 600) + 20;
+$("#railPrev").onclick = () => rail.scrollBy({left:-step()}); $("#railNext").onclick = () => rail.scrollBy({left:step()});
+rail.addEventListener("scroll", paddles, {passive:true}); addEventListener("resize", paddles); paddles();
+[{id:"all", name:"Tout"}, ...PACKS].forEach((t, k) => {
+  const b = document.createElement("button"); b.textContent = t.name; b.setAttribute("aria-pressed", k === 0);
+  b.onclick = () => { [...$("#tabs").children].forEach(c => c.setAttribute("aria-pressed", c === b));
+    rail.querySelectorAll(".card").forEach(s => s.hidden = !(t.id === "all" || s.dataset.pack === t.id)); rail.scrollTo({left:0}); setTimeout(paddles, 50); };
+  $("#tabs").append(b);
+});
+
+/* ---------- FAQ ---------- */
+FAQ.forEach(([q, a]) => $("#faqList").insertAdjacentHTML("beforeend", `<details><summary>${q}<span class="pm"></span></summary><p class="ans">${a}</p></details>`));
+
+/* ---------- Agrandissement ---------- */
+const lb = $("#lb"); let lbIdx = 0; addDesk($("#lbImg"));
+function openLb(id){
+  lbIdx = WALLS.findIndex(w => w.id === id); const w = WALLS[lbIdx], p = packById(w.pack);
+  $("#lbImg").src = src(w.id); $("#lbImg").alt = w.name;
+  $("#lbTitle").textContent = w.name;
+  $("#lbSub").textContent = `Pack ${p.name} · ${plural(p.count)} · ${fmt(CONFIG.prixPack)}`;
+  $("#lbAdd").dataset.add = p.id; syncButtons(); if (!lb.open) lb.showModal();
+}
+function stepLb(d){ openLb(WALLS[(lbIdx + d + WALLS.length) % WALLS.length].id); }
+$("#lbPrev").onclick = () => stepLb(-1); $("#lbNext").onclick = () => stepLb(1); $("#lbClose").onclick = () => lb.close();
+$("#lbFull").onclick = () => { lb.close(); openFull(WALLS[lbIdx].id); };
+lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
+lb.addEventListener("keydown", e => { if (e.key === "ArrowRight") stepLb(1); if (e.key === "ArrowLeft") stepLb(-1); });
+
+/* ---------- Plein écran ---------- */
+const full = $("#full"); addDesk($("#fullImg")); let fullIdx = 0, hudT;
+function showFull(i){ fullIdx = (i + WALLS.length) % WALLS.length; const w = WALLS[fullIdx]; $("#fullImg").src = src(w.id); $("#fullName").textContent = `${w.name} · Pack ${packById(w.pack).name}`; }
+function wakeHud(){ full.classList.add("show-hud"); clearTimeout(hudT); hudT = setTimeout(() => full.classList.remove("show-hud"), 2200); }
+function openFull(id){ showFull(WALLS.findIndex(w => w.id === id)); full.classList.add("open"); full.setAttribute("aria-hidden", "false"); wakeHud();
+  if (full.requestFullscreen) full.requestFullscreen().catch(() => {}); }
+function closeFull(){ full.classList.remove("open"); full.setAttribute("aria-hidden", "true"); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); }
+document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && full.classList.contains("open")) closeFull(); });
+full.addEventListener("mousemove", wakeHud);
+full.addEventListener("click", e => { if (!e.target.closest(".hud")) showFull(fullIdx + 1); wakeHud(); });
+$("#fullPrev").onclick = () => showFull(fullIdx - 1); $("#fullNext").onclick = () => showFull(fullIdx + 1); $("#fullClose").onclick = closeFull;
+$("#tryFull").onclick = () => openFull(WALLS[heroIdx].id);
+document.addEventListener("click", e => { const b = e.target.closest("[data-full]"); if (b) openFull(b.dataset.full); });
+
+/* ---------- Panier ---------- */
+let cart = [];
+function inCart(id){ return cart.includes(id) || (id !== "pass" && cart.includes("pass")); }
+function add(id){
+  if (inCart(id)) { openCart(); return; }
+  if (id === "pass") { cart = ["pass"]; toast("Tous les packs ajoutés au panier."); }
+  else if (cart.length) { cart = ["pass"]; toast(`Les deux packs ensemble : « Tous les packs » à ${fmt(CONFIG.prixPass)}, c'est moins cher.`); }
+  else { cart = [id]; toast(`Pack ${packById(id).name} ajouté au panier.`); }
+  render(); const cc = $("#cartCount"); cc.classList.remove("bump"); void cc.offsetWidth; cc.classList.add("bump");
+}
+function priceOf(id){ return id === "pass" ? CONFIG.prixPass : CONFIG.prixPack; }
+function render(){
+  const cc = $("#cartCount"); cc.textContent = cart.length; cc.classList.toggle("show", cart.length > 0);
+  const body = $("#cartBody"), foot = $("#cartFoot"); body.innerHTML = "";
+  if (!cart.length) {
+    body.innerHTML = `<div class="empty"><p>Votre panier est vide.</p><a href="#collections" class="more" id="seePacks">Voir les collections</a></div>`; foot.innerHTML = ""; $("#seePacks").onclick = closeCart;
+  } else {
+    cart.forEach(id => {
+      const isPass = id === "pass", p = packById(id); const row = document.createElement("div"); row.className = "line-item";
+      row.append(pic(isPass ? "amethyste" : p.items[0].id));
+      row.insertAdjacentHTML("beforeend", `<div class="t"><b>${isPass ? "Tous les packs" : "Pack " + p.name}</b><span>${isPass ? plural(TOTAL) + " · " + PACKS.map(x => x.name).join(" + ") : p.items.map(w => w.name).join(", ")}</span></div><div style="text-align:right"><div style="font-weight:600">${fmt(priceOf(id))}</div><button class="rm">Supprimer</button></div>`);
+      row.querySelector(".rm").onclick = () => { cart = cart.filter(x => x !== id); render(); }; body.append(row);
+    });
+    const sum = cart.reduce((a, id) => a + priceOf(id), 0);
+    if (!cart.includes("pass") && sum >= CONFIG.prixPass * .45) {
+      const diff = CONFIG.prixPass - sum;
+      body.insertAdjacentHTML("beforeend", `<div class="upsell"><span>${diff > 0 ? `Pour ${fmt(diff)} de plus, obtenez <b>tous</b> les packs.` : `« Tous les packs » coûte moins cher : <b>tout</b> pour ${fmt(CONFIG.prixPass)}.`}</span><button class="pill sm" data-add="pass">Tout prendre</button></div>`);
+    }
+    foot.innerHTML = `<div class="total"><span>Total</span><span>${fmt(sum)}</span></div><button class="pill" style="width:100%" id="checkout">Payer</button><p class="hint">Paiement unique et sécurisé avec Whop · téléchargement immédiat après l'achat.</p>`;
+    $("#checkout").onclick = () => buy(cart[0]);
+  }
+  syncButtons();
+}
+function syncButtons(){ document.querySelectorAll("[data-add]").forEach(b => { const on = inCart(b.dataset.add);
+  if (b.dataset.label === undefined) b.dataset.label = b.innerHTML;
+  b.classList.toggle("added", on); b.innerHTML = on ? "Dans le panier" : b.dataset.label; }); }
+document.addEventListener("click", e => { const b = e.target.closest("[data-add]"); if (b) { e.preventDefault(); add(b.dataset.add); }
+  const s = e.target.closest("[data-soon]"); if (s) { e.preventDefault(); toast("Page à venir."); }
+  const c = e.target.closest("[data-compte]"); if (c) { e.preventDefault(); window.open(CONFIG.compteWhop, "_blank", "noopener"); } });
+function openCart(){ $("#drawer").classList.add("open"); $("#scrim").classList.add("open"); $("#drawer").setAttribute("aria-hidden", "false"); if (lb.open) lb.close(); setTimeout(() => $("#closeCart").focus(), 50); }
+function closeCart(){ $("#drawer").classList.remove("open"); $("#scrim").classList.remove("open"); $("#drawer").setAttribute("aria-hidden", "true"); }
+$("#cartBtn").onclick = openCart; $("#closeCart").onclick = closeCart; $("#scrim").onclick = closeCart;
+document.addEventListener("keydown", e => { if (e.key === "Escape") { closeCart(); if (full.classList.contains("open")) closeFull(); }
+  if (full.classList.contains("open")) { if (e.key === "ArrowRight") showFull(fullIdx + 1); if (e.key === "ArrowLeft") showFull(fullIdx - 1); } });
+
+/* ---------- Lancement ---------- */
+showWall(0, true); render();
+function tick(){
+  const d = new Date(); let day = new Intl.DateTimeFormat("fr-FR", {weekday:"short", day:"numeric", month:"short"}).format(d);
+  day = day.charAt(0).toUpperCase() + day.slice(1);
+  const t = d.toLocaleTimeString("fr-FR", {hour:"2-digit", minute:"2-digit"});
+  document.querySelectorAll(".clk").forEach(c => c.textContent = `${day} ${t}`);
+}
+tick(); setInterval(tick, 20000);
+let tt; function toast(m){ const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 2600); }
+$("#newsForm").addEventListener("submit", e => { e.preventDefault(); toast("Merci ! (aperçu : l'inscription n'est pas encore branchée)"); e.target.reset(); });
+const ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); ro.unobserve(e.target); } }), {threshold:.12});
+document.querySelectorAll(".reveal").forEach(el => ro.observe(el));
+</script>
+</body>
+</html>

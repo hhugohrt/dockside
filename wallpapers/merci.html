@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merci — Grwoth Wallpapers</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .thanks{min-height:100vh;background:#000;color:#f5f5f7;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;padding:80px 22px}
+  .thanks .aura{position:absolute;inset:0;background:radial-gradient(40% 45% at 50% 60%,rgba(41,151,255,.35),transparent 70%);filter:blur(40px)}
+  .thanks .in{position:relative;max-width:640px}
+  .check{width:72px;height:72px;margin:0 auto 26px;border-radius:50%;background:var(--blue);display:grid;place-items:center;animation:pop .6s var(--ease)}
+  @keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+  .thanks h1{font-size:clamp(44px,7vw,80px);letter-spacing:-.035em;color:#f5f5f7}
+  .thanks p{color:#a1a1a6;font-size:clamp(18px,2vw,21px);margin:16px 0 0}
+  .steps-t{display:grid;gap:12px;text-align:left;margin:36px auto 0;max-width:460px}
+  .steps-t div{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:14px 16px;font-size:16px;color:#d2d2d7}
+  .steps-t b{flex:none;width:26px;height:26px;border-radius:50%;background:#f5f5f7;color:#000;display:grid;place-items:center;font-size:13px}
+  .thanks .ctas{margin-top:32px}
+</style>
+</head>
+<body>
+<main class="thanks">
+  <div class="aura" aria-hidden="true"></div>
+  <div class="in">
+    <div class="check" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div>
+    <h1>Merci pour votre achat.</h1>
+    <p>Vos fonds d'écran en 6K sont prêts à être téléchargés.</p>
+    <div class="steps-t">
+      <div><b>1</b><span>Ouvrez votre compte <strong>Whop</strong> avec l'e-mail utilisé pour le paiement.</span></div>
+      <div><b>2</b><span>Dans vos achats, téléchargez les fichiers PNG de votre pack.</span></div>
+      <div><b>3</b><span>Définissez l'image comme fond d'écran. C'est tout.</span></div>
+    </div>
+    <div class="ctas">
+      <a class="pill" id="compte" href="#" target="_blank" rel="noopener">Ouvrir mes téléchargements</a>
+      <a class="more" style="color:var(--link-dark)" href="index.html">Retour à la boutique</a>
+    </div>
+  </div>
+</main>
+<script src="data.js"></script>
+<script>
+  document.title = "Merci — " + CONFIG.boutique;
+  document.getElementById("compte").href = CONFIG.compteWhop;
+</script>
+</body>
+</html>
