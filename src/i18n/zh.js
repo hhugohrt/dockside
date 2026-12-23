@@ -1,6 +1,6 @@
 module.exports = {
  'nav.features': '功能', 'nav.demo': '预览', 'nav.install': '安装', 'nav.reviews': '评价', 'nav.faq': '常见问题', 'nav.cta': '下载',
- 'hero.chip': '已有 <b>3000 多位用户</b>',
+ 'hero.chip': '已有 <b>5700 多位用户</b>',
  'hero.title': '你的 Windows 桌面，<br><em>终于好看了。</em>',
  'hero.lead': '流畅的程序坞、可随意摆放的桌面小组件，以及屏幕顶部会动的顶部岛。Grwoth Interface 替换任务栏，不破坏任何东西。',
  'store.small': '下载适用于', 'hero.see': '在线体验',
