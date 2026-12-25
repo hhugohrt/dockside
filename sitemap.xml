@@ -156,4 +156,82 @@
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://grwoth.io/zh/guide/windows-11-taskbar-customize/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://grwoth.io/guide/customize-windows-11-taskbar/"/>
   </url>
+  <url>
+    <loc>https://grwoth.io/reviews/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://grwoth.io/reviews/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://grwoth.io/fr/avis/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://grwoth.io/es/resenas/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://grwoth.io/it/recensioni/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://grwoth.io/de/bewertungen/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://grwoth.io/zh/reviews/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://grwoth.io/reviews/"/>
+  </url>
+  <url>
+    <loc>https://grwoth.io/fr/avis/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://grwoth.io/reviews/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://grwoth.io/fr/avis/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://grwoth.io/es/resenas/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://grwoth.io/it/recensioni/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://grwoth.io/de/bewertungen/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://grwoth.io/zh/reviews/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://grwoth.io/reviews/"/>
+  </url>
+  <url>
+    <loc>https://grwoth.io/es/resenas/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://grwoth.io/reviews/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://grwoth.io/fr/avis/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://grwoth.io/es/resenas/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://grwoth.io/it/recensioni/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://grwoth.io/de/bewertungen/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://grwoth.io/zh/reviews/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://grwoth.io/reviews/"/>
+  </url>
+  <url>
+    <loc>https://grwoth.io/it/recensioni/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://grwoth.io/reviews/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://grwoth.io/fr/avis/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://grwoth.io/es/resenas/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://grwoth.io/it/recensioni/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://grwoth.io/de/bewertungen/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://grwoth.io/zh/reviews/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://grwoth.io/reviews/"/>
+  </url>
+  <url>
+    <loc>https://grwoth.io/de/bewertungen/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://grwoth.io/reviews/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://grwoth.io/fr/avis/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://grwoth.io/es/resenas/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://grwoth.io/it/recensioni/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://grwoth.io/de/bewertungen/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://grwoth.io/zh/reviews/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://grwoth.io/reviews/"/>
+  </url>
+  <url>
+    <loc>https://grwoth.io/zh/reviews/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://grwoth.io/reviews/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://grwoth.io/fr/avis/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://grwoth.io/es/resenas/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://grwoth.io/it/recensioni/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://grwoth.io/de/bewertungen/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://grwoth.io/zh/reviews/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://grwoth.io/reviews/"/>
+  </url>
 </urlset>

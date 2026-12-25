@@ -44,7 +44,10 @@ try { MB = Math.max(1, Math.round(fs.statSync(path.join(ROOT, '..', 'grwoth-nati
 const DICT = { en: {} };
 for (const l of LANGS.slice(1)) DICT[l] = require(`./i18n/${l}.js`);
 const GUIDES = require('./guides.js');
+const AVIS = require('./avis.js');
 const template = fs.readFileSync(path.join(__dirname, 'template.html'), 'utf8');
+// Mesure d'audience sans cookie, pour les pages sans main.js
+const TRACK = `(function(){var T='https://grwoth-avis.netlify.app/api/track',L=(document.documentElement.lang||'en').slice(0,2),q=new URLSearchParams(location.search);function s(t){try{var b=JSON.stringify({t:t,p:location.pathname,l:L,r:document.referrer,s:q.get('ref')||q.get('utm_source')||''});if(!(navigator.sendBeacon&&navigator.sendBeacon(T,new Blob([b],{type:'text/plain'}))))fetch(T,{method:'POST',body:b,keepalive:true,mode:'no-cors'})}catch(e){}}if(!/^(localhost|127\\.)/.test(location.hostname)){s('view');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-dl]');if(a)s('dl')},true)}})();`;
 const V = Math.floor(Date.now() / 1000);
 
 // Valeurs EN tirées du modèle (pour la FAQ en données structurées)
@@ -65,7 +68,7 @@ function langLinks(l, hrefOf) {
   return `<nav class="foot-langs" aria-label="Languages">${LANGS.map((x) => `<a href="${hrefOf(x)}" hreflang="${HREFLANG[x]}" lang="${HREFLANG[x]}" data-setlang="${x}"${x === l ? ' aria-current="true"' : ''}>${NAMES[x]}</a>`).join('')}</nav>`;
 }
 
-function head(l, { title, desc, url, alt, type, ld, ogTitle }) {
+function head(l, { title, desc, url, alt, type, ld, ogTitle, img = l }) {
   const alts = LANGS.map((x) => `<link rel="alternate" hreflang="${HREFLANG[x]}" href="${SITE}${alt(x)}">`).join('\n');
   return `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -82,7 +85,7 @@ ${alts}
 <meta property="og:url" content="${SITE}${url}">
 <meta property="og:title" content="${esc(ogTitle || title)}">
 <meta property="og:description" content="${esc(desc)}">
-<meta property="og:image" content="${SITE}/og/${l}.png">
+<meta property="og:image" content="${SITE}/og/${img}.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="${OG_LOCALE[l]}">
@@ -90,7 +93,7 @@ ${LANGS.filter((x) => x !== l).map((x) => `<meta property="og:locale:alternate" 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(ogTitle || title)}">
 <meta name="twitter:description" content="${esc(desc)}">
-<meta name="twitter:image" content="${SITE}/og/${l}.png">
+<meta name="twitter:image" content="${SITE}/og/${img}.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -194,7 +197,7 @@ ${header}
 </main>
 ${footer}
 <script>
-(function(){var T='https://grwoth-avis.netlify.app/api/track',L=(document.documentElement.lang||'en').slice(0,2),q=new URLSearchParams(location.search);function s(t){try{var b=JSON.stringify({t:t,p:location.pathname,l:L,r:document.referrer,s:q.get('ref')||q.get('utm_source')||''});if(!(navigator.sendBeacon&&navigator.sendBeacon(T,new Blob([b],{type:'text/plain'}))))fetch(T,{method:'POST',body:b,keepalive:true,mode:'no-cors'})}catch(e){}}if(!/^(localhost|127\\.)/.test(location.hostname)){s('view');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-dl]');if(a)s('dl')},true)}})();
+${TRACK}
 for (const a of document.querySelectorAll('[data-setlang]')) a.addEventListener('click', () => { try { localStorage.setItem('lang', a.dataset.setlang); } catch (e) {} });
 const m = document.querySelector('.lang-menu'); document.addEventListener('click', (e) => { if (m && !m.contains(e.target)) m.open = false; });
 </script>
@@ -204,8 +207,45 @@ const m = document.querySelector('.lang-menu'); document.addEventListener('click
   return fill(html, l);
 }
 
+function avisPage(l, reviews) {
+  const a = AVIS.T[l];
+  const url = '/' + a.slug;
+  const aHref = (x) => '/' + AVIS.T[x].slug;
+  const tpl = translate(template, l);
+  const cut = (x) => tpl.slice(tpl.indexOf('<' + x), tpl.indexOf('</' + x + '>') + x.length + 3);
+  const store = `<a class="store" href="${DOWNLOAD_URL}" data-dl>
+      <svg class="win" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2h9.5v9.5H2zM12.5 2H22v9.5h-9.5zM2 12.5h9.5V22H2zM12.5 12.5H22V22h-9.5z"/></svg>
+      <span class="store-txt"><small>${tr(l, 'store.small')}</small><b>Windows</b></span>
+    </a>`;
+  const ld = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'WebPage', '@id': SITE + url + '#page', url: SITE + url, name: a.title, description: a.desc, inLanguage: HREFLANG[l], about: { '@id': SITE + '/#app' } },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Grwoth Interface', item: SITE + home(l) },
+      { '@type': 'ListItem', position: 2, name: strip(tr(l, 'nav.reviews')), item: SITE + url } ] },
+  ] };
+  const html = `<!DOCTYPE html>
+<html lang="${HREFLANG[l]}">
+<head>
+${head(l, { title: a.title, desc: a.desc, url, alt: aHref, type: 'website', ld, ogTitle: a.og, img: 'avis-' + l })}
+</head>
+<body class="guide-page">
+${cut('header').replace('<!--LANGMENU-->', langMenu(l, aHref)).replace(/href="#" data-dl/g, `href="${DOWNLOAD_URL}" data-dl`)}
+${AVIS.main(l, reviews, { store, home: home(l) })}
+${cut('footer').replace('<!--LANGLINKS-->', langLinks(l, aHref))}
+<script>
+${TRACK}
+for (const a of document.querySelectorAll('[data-setlang]')) a.addEventListener('click', () => { try { localStorage.setItem('lang', a.dataset.setlang); } catch (e) {} });
+const m = document.querySelector('.lang-menu'); document.addEventListener('click', (e) => { if (m && !m.contains(e.target)) m.open = false; });
+</script>
+<script src="/avis.js?v=${V}"></script>
+</body>
+</html>
+`;
+  return fill(html, l);
+}
+
 function sitemap() {
-  const groups = [home, (x) => '/' + GUIDES[x].slug];
+  const groups = [home, (x) => '/' + GUIDES[x].slug, (x) => '/' + AVIS.T[x].slug];
   let s = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n';
   groups.forEach((g, gi) => {
     for (const l of LANGS) {
@@ -223,10 +263,13 @@ function sitemap() {
   for (const l of LANGS) {
     write(home(l).slice(1) + 'index.html', page(l, reviews));
     write(GUIDES[l].slug + 'index.html', guidePage(l));
+    write(AVIS.T[l].slug + 'index.html', avisPage(l, reviews));
   }
+  // Adresse courte à partager : grwoth.io/avis
+  write('avis/index.html', avisPage('fr', reviews));
   write('sitemap.xml', sitemap());
   write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: ${SITE}/sitemap.xml\n`);
   write(INDEXNOW_KEY + '.txt', INDEXNOW_KEY);
   write('404.html', `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found · Grwoth Interface</title><meta name="robots" content="noindex"><link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/style.css?v=${V}"></head><body class="guide-page"><main class="article" style="text-align:center;padding-top:20vh"><p class="kicker">404</p><h1>Page not found.</h1><p class="article-lead">${LANGS.map((x) => `<a href="${home(x)}">${NAMES[x]}</a>`).join(' · ')}</p></main></body></html>\n`);
-  console.log(`OK · v${VER} · ${MB} MB · ${reviews.length} avis · ${LANGS.length * 2} pages`);
+  console.log(`OK · v${VER} · ${MB} MB · ${reviews.length} avis · ${LANGS.length * 3 + 1} pages`);
 })();
