@@ -33,13 +33,13 @@ en: {
 <ol>
 <li><b>Download</b> Grwoth Interface and open the installer. If Windows shows “Windows protected your PC”, click <b>More info</b> then <b>Run anyway</b>.</li>
 <li><b>Pick your language, city and wallpaper</b> on the welcome screen.</li>
-<li><b>Your taskbar apps are already in the dock.</b> Hover them to magnify, drag to reorder, right-click for options.</li>
+<li><b>The apps you have open are in the dock.</b> Hover them to magnify, right-click › “Pin to Dock” to keep them, drag to reorder.</li>
 <li><b>Add widgets</b> with <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>W</kbd>: weather, calendar, clocks, notes, reminders, timer, photos…</li>
-<li><b>Make it yours</b> in Settings: icon size and magnification, icon themes (black, grey, green, blue, pink, gold or matched to your wallpaper), wallpapers.</li>
+<li><b>Make it yours</b> in Settings: icon size and magnification, icon themes (eight colors, or matched to your wallpaper), wallpapers.</li>
 </ol>
 
 <h2>4. Going back</h2>
-<p>Want the classic taskbar back? Right-click the dock and untick “Hide the Windows taskbar”, or uninstall the app from Settings › Apps: the Windows taskbar comes back automatically.</p>
+<p>Want the classic taskbar back? Right-click the desktop › “Back to normal Windows”, or uninstall the app from Settings › Apps: the Windows taskbar comes back automatically.</p>
 `},
 fr: {
  slug: 'fr/guide/personnaliser-barre-des-taches-windows-11/',
@@ -74,13 +74,13 @@ fr: {
 <ol>
 <li><b>Télécharge</b> Grwoth Interface et lance l’installateur. Si Windows affiche « Windows a protégé votre ordinateur », clique sur <b>Informations complémentaires</b> puis <b>Exécuter quand même</b>.</li>
 <li><b>Choisis ta langue, ta ville et ton fond d’écran</b> sur l’écran d’accueil.</li>
-<li><b>Les apps de ta barre des tâches sont déjà dans le dock.</b> Survole-les pour les agrandir, glisse pour les ranger, clic droit pour les options.</li>
+<li><b>Les apps que tu as ouvertes sont dans le dock.</b> Survole-les pour les agrandir, clic droit › « Épingler au Dock » pour les garder, glisse pour les ranger.</li>
 <li><b>Ajoute des widgets</b> avec <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>W</kbd> : météo, calendrier, horloges, notes, rappels, minuteur, photos…</li>
-<li><b>Fais-le à ton goût</b> dans les Réglages : taille et agrandissement des icônes, thèmes d’icônes (noir, gris, vert, bleu, rose, or ou accordé au fond d’écran), fonds d’écran.</li>
+<li><b>Fais-le à ton goût</b> dans les Réglages : taille et agrandissement des icônes, thèmes d’icônes (huit couleurs, ou accordé au fond d’écran), fonds d’écran.</li>
 </ol>
 
 <h2>4. Revenir en arrière</h2>
-<p>Envie de retrouver la barre classique ? Clic droit sur le dock et décoche « Cacher la barre des tâches Windows », ou désinstalle l’app depuis Paramètres › Applications : la barre des tâches Windows revient automatiquement.</p>
+<p>Envie de retrouver la barre classique ? Clic droit sur le bureau › « Revenir à Windows normal », ou désinstalle l’app depuis Paramètres › Applications : la barre des tâches Windows revient automatiquement.</p>
 `},
 es: {
  slug: 'es/guia/personalizar-barra-de-tareas-windows-11/',
@@ -115,13 +115,13 @@ es: {
 <ol>
 <li><b>Descarga</b> Grwoth Interface y abre el instalador. Si Windows muestra «Windows protegió su PC», haz clic en <b>Más información</b> y luego en <b>Ejecutar de todas formas</b>.</li>
 <li><b>Elige tu idioma, tu ciudad y tu fondo de pantalla</b> en la pantalla de bienvenida.</li>
-<li><b>Las apps de tu barra de tareas ya están en el dock.</b> Pasa el ratón para ampliarlas, arrastra para ordenarlas, clic derecho para las opciones.</li>
+<li><b>Las apps que tienes abiertas están en el dock.</b> Pasa el ratón para ampliarlas, clic derecho › «Anclar al Dock» para dejarlas fijas, arrastra para ordenarlas.</li>
 <li><b>Añade widgets</b> con <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>W</kbd>: tiempo, calendario, relojes, notas, recordatorios, temporizador, fotos…</li>
-<li><b>Hazlo a tu gusto</b> en Ajustes: tamaño y ampliación de los iconos, temas de iconos (negro, gris, verde, azul, rosa, oro o a juego con el fondo), fondos de pantalla.</li>
+<li><b>Hazlo a tu gusto</b> en Ajustes: tamaño y ampliación de los iconos, temas de iconos (ocho colores, o a juego con el fondo), fondos de pantalla.</li>
 </ol>
 
 <h2>4. Volver atrás</h2>
-<p>¿Quieres recuperar la barra clásica? Clic derecho en el dock y desmarca «Ocultar la barra de tareas de Windows», o desinstala la app desde Configuración › Aplicaciones: la barra de tareas de Windows vuelve automáticamente.</p>
+<p>¿Quieres recuperar la barra clásica? Clic derecho en el escritorio › «Volver a Windows normal», o desinstala la app desde Configuración › Aplicaciones: la barra de tareas de Windows vuelve automáticamente.</p>
 `},
 it: {
  slug: 'it/guida/personalizzare-barra-delle-applicazioni-windows-11/',
@@ -156,13 +156,13 @@ it: {
 <ol>
 <li><b>Scarica</b> Grwoth Interface e apri il programma di installazione. Se Windows mostra «PC protetto da Windows», clicca su <b>Ulteriori informazioni</b> e poi su <b>Esegui comunque</b>.</li>
 <li><b>Scegli lingua, città e sfondo</b> nella schermata di benvenuto.</li>
-<li><b>Le app della barra delle applicazioni sono già nel dock.</b> Passaci sopra per ingrandirle, trascinale per riordinarle, clic destro per le opzioni.</li>
+<li><b>Le app che hai aperto sono nel dock.</b> Passaci sopra per ingrandirle, clic destro › «Aggiungi al Dock» per tenerle, trascinale per riordinarle.</li>
 <li><b>Aggiungi widget</b> con <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>W</kbd>: meteo, calendario, orologi, note, promemoria, timer, foto…</li>
-<li><b>Rendilo tuo</b> nelle Impostazioni: dimensione e ingrandimento delle icone, temi delle icone (nero, grigio, verde, blu, rosa, oro o abbinato allo sfondo), sfondi.</li>
+<li><b>Rendilo tuo</b> nelle Impostazioni: dimensione e ingrandimento delle icone, temi delle icone (otto colori, o abbinati allo sfondo), sfondi.</li>
 </ol>
 
 <h2>4. Tornare indietro</h2>
-<p>Rivuoi la barra classica? Clic destro sul dock e togli la spunta a «Nascondi la barra delle applicazioni di Windows», oppure disinstalla l’app da Impostazioni › App: la barra delle applicazioni di Windows torna automaticamente.</p>
+<p>Rivuoi la barra classica? Clic destro sul desktop › «Torna a Windows normale», oppure disinstalla l’app da Impostazioni › App: la barra delle applicazioni di Windows torna automaticamente.</p>
 `},
 de: {
  slug: 'de/anleitung/windows-11-taskleiste-anpassen/',
@@ -197,13 +197,13 @@ de: {
 <ol>
 <li><b>Lade</b> Grwoth Interface herunter und öffne das Setup. Zeigt Windows „Der Computer wurde durch Windows geschützt“, klick auf <b>Weitere Informationen</b> und dann <b>Trotzdem ausführen</b>.</li>
 <li><b>Wähle Sprache, Stadt und Hintergrund</b> auf dem Willkommensbildschirm.</li>
-<li><b>Deine Taskleisten-Apps sind schon im Dock.</b> Fahr darüber zum Vergrößern, zieh sie zum Sortieren, Rechtsklick für Optionen.</li>
+<li><b>Deine offenen Apps sind im Dock.</b> Fahr darüber zum Vergrößern, Rechtsklick › „Im Dock anheften“ zum Behalten, zieh sie zum Sortieren.</li>
 <li><b>Füge Widgets hinzu</b> mit <kbd>Strg</kbd> <kbd>Alt</kbd> <kbd>W</kbd>: Wetter, Kalender, Uhren, Notizen, Erinnerungen, Timer, Fotos…</li>
-<li><b>Mach es zu deinem</b> in den Einstellungen: Symbolgröße und Vergrößerung, Symbol-Designs (schwarz, grau, grün, blau, rosa, gold oder passend zum Hintergrund), Hintergrundbilder.</li>
+<li><b>Mach es zu deinem</b> in den Einstellungen: Symbolgröße und Vergrößerung, Symbol-Designs (acht Farben, oder passend zum Hintergrund), Hintergrundbilder.</li>
 </ol>
 
 <h2>4. Zurück zum Original</h2>
-<p>Du willst die klassische Taskleiste zurück? Rechtsklick aufs Dock und „Windows-Taskleiste ausblenden“ abwählen, oder die App unter Einstellungen › Apps deinstallieren: Die Windows-Taskleiste kommt automatisch zurück.</p>
+<p>Du willst die klassische Taskleiste zurück? Rechtsklick auf den Desktop › „Zurück zu normalem Windows“, oder die App unter Einstellungen › Apps deinstallieren: Die Windows-Taskleiste kommt automatisch zurück.</p>
 `},
 zh: {
  slug: 'zh/guide/windows-11-taskbar-customize/',
@@ -238,12 +238,12 @@ zh: {
 <ol>
 <li><b>下载</b> Grwoth Interface 并运行安装程序。如果 Windows 显示“Windows 已保护你的电脑”，点击<b>更多信息</b>，再点击<b>仍要运行</b>。</li>
 <li>在欢迎界面<b>选择语言、城市和壁纸</b>。</li>
-<li><b>任务栏里的应用已经在程序坞中了。</b>鼠标悬停即可放大，拖动可排序，右键查看选项。</li>
+<li><b>已打开的应用会显示在程序坞中。</b>鼠标悬停即可放大，右键 ›“固定到程序坞”可保留，拖动可排序。</li>
 <li>按 <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>W</kbd> <b>添加小组件</b>：天气、日历、时钟、便笺、提醒事项、计时器、照片……</li>
-<li>在设置中<b>打造你的风格</b>：图标大小和放大效果、图标主题（黑、灰、绿、蓝、粉、金或与壁纸匹配）、壁纸。</li>
+<li>在设置中<b>打造你的风格</b>：图标大小和放大效果、图标主题（八种颜色，或与壁纸匹配）、壁纸。</li>
 </ol>
 
 <h2>4. 恢复原样</h2>
-<p>想要回到经典任务栏？右键单击程序坞，取消勾选“隐藏 Windows 任务栏”；或在设置 › 应用中卸载：Windows 任务栏会自动恢复。</p>
+<p>想要回到经典任务栏？右键单击桌面 ›“恢复普通 Windows”；或在设置 › 应用中卸载：Windows 任务栏会自动恢复。</p>
 `},
 };

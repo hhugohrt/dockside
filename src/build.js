@@ -126,7 +126,7 @@ function homeLd(l, reviews) {
     app.review = reviews.slice(0, 10).map((r) => ({ '@type': 'Review', author: { '@type': 'Person', name: r.name || 'Anonymous' }, datePublished: String(r.date).slice(0, 10), reviewBody: r.text, reviewRating: { '@type': 'Rating', ratingValue: r.rating, bestRating: 5, worstRating: 1 } }));
   }
   const faq = [];
-  for (let i = 1; i <= 11; i++) faq.push({ '@type': 'Question', name: strip(tr(l, 'q' + i)), acceptedAnswer: { '@type': 'Answer', text: strip(fill(tr(l, 'a' + i), l)) } });
+  for (const i of [1, 2, 3, 12, 4, 5, 7, 8, 9, 10, 11, 6]) faq.push({ '@type': 'Question', name: strip(tr(l, 'q' + i)), acceptedAnswer: { '@type': 'Answer', text: strip(fill(tr(l, 'a' + i), l)) } });
   return { '@context': 'https://schema.org', '@graph': [
     { '@type': 'Organization', '@id': SITE + '/#org', name: 'Grwoth', url: SITE + '/', logo: SITE + '/g-white.png', email: 'hello@grwoth.io' },
     { '@type': 'WebSite', '@id': SITE + '/#site', name: 'Grwoth Interface', url: SITE + '/', inLanguage: HREFLANG[l], publisher: { '@id': SITE + '/#org' } },
