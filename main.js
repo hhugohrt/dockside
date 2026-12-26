@@ -306,27 +306,24 @@ for (const det of document.querySelectorAll('.faq details, .ss-note')) {
   view.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') step(-1); else if (e.key === 'ArrowRight') step(1); });
 })();
 
-// ---------- Écran de veille : changer de morceau, ouvrir les paroles ----------
+// ---------- Écran de veille : ouvrir et fermer les paroles ----------
 (() => {
   const box = document.getElementById('vl'), lyr = document.getElementById('vl-lyr');
-  const songs = [...document.querySelectorAll('.vl-songs button')], pics = [...box.querySelectorAll('img')];
-  let song = songs[0].dataset.song, words = false;
-  const load = (i) => { if (i.dataset.src) { i.srcset = i.dataset.set; i.src = i.dataset.src; delete i.dataset.src; } };
-  async function show() {
-    const k = song + '-' + (words ? 'paroles' : 'musique'), next = pics.find((i) => i.dataset.k === k);
-    songs.forEach((b) => b.setAttribute('aria-pressed', b.dataset.song === song));
-    lyr.setAttribute('aria-pressed', words);
-    load(next);
+  const [music, lyrics] = box.querySelectorAll('img');
+  let words = false;
+  const load = () => { if (lyrics.dataset.src) { lyrics.srcset = lyrics.dataset.set; lyrics.src = lyrics.dataset.src; delete lyrics.dataset.src; } };
+  async function flip() {
+    const want = words = !words;
+    lyr.setAttribute('aria-pressed', want);
+    load();
     // On attend l'image : jamais de fondu vers du vide
-    await next.decode().catch(() => {});
-    if (k !== song + '-' + (words ? 'paroles' : 'musique')) return;
-    pics.forEach((i) => { const on = i === next; i.classList.toggle('on', on); if (on) i.removeAttribute('aria-hidden'); else i.setAttribute('aria-hidden', 'true'); });
+    await (want ? lyrics : music).decode().catch(() => {});
+    if (want !== words) return;
+    for (const [i, on] of [[music, !want], [lyrics, want]]) { i.classList.toggle('on', on); if (on) i.removeAttribute('aria-hidden'); else i.setAttribute('aria-hidden', 'true'); }
   }
-  songs.forEach((b) => b.addEventListener('click', () => { song = b.dataset.song; show(); }));
-  const flip = () => { words = !words; show(); };
   lyr.addEventListener('click', flip);
   box.addEventListener('click', flip);
-  new IntersectionObserver((s, o) => { if (s.some((x) => x.isIntersecting)) { o.disconnect(); pics.forEach(load); } }, { rootMargin: '500px 0px' }).observe(box);
+  new IntersectionObserver((s, o) => { if (s.some((x) => x.isIntersecting)) { o.disconnect(); load(); } }, { rootMargin: '500px 0px' }).observe(box);
 })();
 
 // ---------- Avis : donnés depuis l'app (un par PC), affichés ici ----------

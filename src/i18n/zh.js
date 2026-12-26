@@ -39,7 +39,7 @@ module.exports = {
  'vl.title': '你的音乐，<em>铺满屏幕。</em>',
  'vl.lead': '歌曲封面铺满整个屏幕。点击“歌词”，歌词会在旁边同步滚动。按 Windows + D 打开。',
  'vl.lyr': '歌词',
- 'vl.note': '演示歌曲，专为本页面创作。照片：Todd Turner 和 Meghna R，来自 Unsplash。',
+ 'vl.note': '演示歌曲，专为本页面创作。照片：Meghna R，来自 Unsplash。',
  'rev.only': '评价需在 Grwoth Interface 应用内提交，每台电脑一次。',
  'faq.kicker': '常见问题', 'faq.title': '你的问题，<em>我们来答。</em>',
  'q1': '真的免费吗？', 'a1': '是的。无订阅、无账号、无广告。',

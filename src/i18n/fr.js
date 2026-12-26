@@ -16,7 +16,7 @@ module.exports = {
  "vl.title": "Ta musique, <em>en grand.</em>",
  "vl.lead": "La pochette du morceau remplit l'écran. Clique sur « Paroles » et elles défilent à côté, en rythme. Pour l'ouvrir : Windows + D.",
  "vl.lyr": "Paroles",
- "vl.note": "Morceaux de démonstration, écrits pour cette page. Photos : Todd Turner et Meghna R sur Unsplash.",
+ "vl.note": "Morceau de démonstration, écrit pour cette page. Photo : Meghna R sur Unsplash.",
  "rev.only": "Les avis se donnent depuis l'app Grwoth Interface, un par PC.",
  "rev.avg": "sur 5",
  "rev.count": "avis",

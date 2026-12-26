@@ -158,16 +158,13 @@ const desks = (l) => DESKS.map(([w, h], i) => `<button type="button" class="desk
 // Écran de veille : vraies captures de l'app (morceaux et paroles inventés), une série par langue, dans veille/
 const VEILLE_ALT = { en: 'Grwoth Interface screensaver with music', fr: "Écran de veille de Grwoth Interface avec la musique", es: 'Salvapantallas de Grwoth Interface con música', it: 'Salvaschermo di Grwoth Interface con la musica', de: 'Bildschirmschoner von Grwoth Interface mit Musik', zh: 'Grwoth Interface 音乐屏保' };
 const VEILLE_LYR = { en: 'Lyrics', fr: 'Paroles', es: 'Letra', it: 'Testo', de: 'Songtext', zh: '歌词' };
-const VEILLE_SONGS = [['vague', { fr: 'Grande marée' }, 'High Tide'], ['silhouette', { fr: 'Contre-jour' }, 'Backlight']];
 const veille = (l) => {
-  const img = (s, m, first) => {
-    const f = '/veille/' + s + '-' + m + '-' + l, set = f + '-s.webp 1100w, ' + f + '.webp 1920w';
-    const alt = VEILLE_ALT[l] + (m === 'paroles' ? ' – ' + VEILLE_LYR[l] : '');
-    // Les trois autres ne se chargent qu'en approchant (main.js)
-    return '<img' + (first ? ' class="on" src="' + f + '-s.webp" srcset="' + set + '" loading="lazy"' : ' data-src="' + f + '-s.webp" data-set="' + set + '" aria-hidden="true"') + ' data-k="' + s + '-' + m + '" sizes="(max-width: 1160px) 100vw, 1120px" width="1920" height="1080" decoding="async" draggable="false" alt="' + alt + '">';
+  const img = (m) => {
+    const f = '/veille/silhouette-' + m + '-' + l, set = f + '-s.webp 1100w, ' + f + '.webp 1920w', words = m === 'paroles';
+    // Celle des paroles ne se charge qu'en approchant (main.js)
+    return '<img' + (words ? ' data-src="' + f + '-s.webp" data-set="' + set + '" aria-hidden="true"' : ' class="on" src="' + f + '-s.webp" srcset="' + set + '" loading="lazy"') + ' data-k="' + m + '" sizes="(max-width: 1160px) 100vw, 1120px" width="1920" height="1080" decoding="async" draggable="false" alt="' + VEILLE_ALT[l] + (words ? ' – ' + VEILLE_LYR[l] : '') + '">';
   };
-  const songs = VEILLE_SONGS.map(([s, t, en], i) => '<button type="button" data-song="' + s + '" aria-pressed="' + (i === 0) + '" aria-label="' + (t[l] || en) + '"><img src="/veille/' + s + '.webp" width="160" height="160" loading="lazy" alt=""></button>').join('');
-  return '<div class="vl-screen" id="vl">' + VEILLE_SONGS.map(([s], i) => img(s, 'musique', i === 0) + img(s, 'paroles', false)).join('') + '</div><div class="vl-bar"><div class="vl-songs">' + songs + '</div><button type="button" class="vl-lyr" id="vl-lyr" aria-pressed="false">' + VEILLE_LYR[l] + '</button></div>';
+  return '<div class="vl-screen" id="vl">' + img('musique') + img('paroles') + '</div><div class="vl-bar"><button type="button" class="vl-lyr" id="vl-lyr" aria-pressed="false">' + VEILLE_LYR[l] + '</button></div>';
 };
 
 function page(l, reviews) {

@@ -39,7 +39,7 @@ module.exports = {
  'vl.title': 'Deine Musik, <em>ganz groß.</em>',
  'vl.lead': 'Das Cover deines Songs füllt den Bildschirm. Klick auf „Songtext“ und er läuft daneben im Takt mit. Öffnen mit Windows + D.',
  'vl.lyr': 'Songtext',
- 'vl.note': 'Demo-Songs, für diese Seite geschrieben. Fotos: Todd Turner und Meghna R auf Unsplash.',
+ 'vl.note': 'Demo-Song, für diese Seite geschrieben. Foto: Meghna R auf Unsplash.',
  'rev.only': 'Bewertungen werden in der App Grwoth Interface abgegeben, eine pro PC.',
  'faq.kicker': 'Fragen', 'faq.title': 'Deine Fragen, <em>beantwortet.</em>',
  'q1': 'Ist es wirklich kostenlos?', 'a1': 'Ja. Kein Abo, kein Konto, keine Werbung.',

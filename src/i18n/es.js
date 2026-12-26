@@ -39,7 +39,7 @@ module.exports = {
  'vl.title': 'Tu música, <em>a lo grande.</em>',
  'vl.lead': 'La carátula de la canción llena la pantalla. Haz clic en «Letra» y avanza al lado, al ritmo. Ábrelo con Windows + D.',
  'vl.lyr': 'Letra',
- 'vl.note': 'Canciones de demostración, escritas para esta página. Fotos: Todd Turner y Meghna R en Unsplash.',
+ 'vl.note': 'Canción de demostración, escrita para esta página. Foto: Meghna R en Unsplash.',
  'rev.only': 'Las reseñas se dejan desde la app Grwoth Interface, una por PC.',
  'faq.kicker': 'Preguntas', 'faq.title': 'Tus preguntas, <em>respondidas.</em>',
  'q1': '¿De verdad es gratis?', 'a1': 'Sí. Sin suscripción, sin cuenta y sin anuncios.',
