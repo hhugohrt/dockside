@@ -562,7 +562,7 @@ section.send .lead { margin: 18px auto 0; text-align: center; text-wrap: balance
   position: absolute; inset: 0; user-select: none; -webkit-user-select: none;
 }
 .sd-in img { display: block; }
-.sd-glow { position: absolute; left: -4%; right: -4%; top: 2%; bottom: -6%; background: radial-gradient(56% 60% at 38% 54%, rgba(214, 74, 128, 0.4), transparent 74%), radial-gradient(34% 56% at 84% 60%, rgba(66, 104, 255, 0.5), transparent 74%); filter: blur(calc(var(--u) * 26)); }
+.sd-glow { position: absolute; left: -4%; right: -4%; top: 2%; bottom: -6%; background: radial-gradient(56% 60% at 38% 54%, rgba(64, 128, 138, 0.42), transparent 74%), radial-gradient(34% 56% at 84% 60%, rgba(226, 58, 66, 0.4), transparent 74%); filter: blur(calc(var(--u) * 26)); }
 
 /* L'écran du PC */
 .sd-pc { position: absolute; left: calc(var(--u) * 40); top: 0; width: calc(var(--u) * 860); height: calc(var(--u) * 506); padding: calc(var(--u) * 8); border-radius: calc(var(--u) * 24); background: linear-gradient(180deg, #17171a, #0a0a0c); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.13), inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 calc(var(--u) * 40) calc(var(--u) * 90) rgba(0, 0, 0, 0.6); }
@@ -574,7 +574,7 @@ section.send .lead { margin: 18px auto 0; text-align: center; text-wrap: balance
 .sd-bar img { width: calc(var(--u) * 13); height: auto; }
 .sd-bar b { display: flex; align-items: center; gap: calc(var(--u) * 9); margin-left: auto; font-weight: 500; font-variant-numeric: tabular-nums; }
 .sd-bar svg { width: calc(var(--u) * 15); height: calc(var(--u) * 15); }
-.sd-dock { position: absolute; left: 50%; bottom: calc(var(--u) * 10); translate: -50% 0; display: flex; gap: calc(var(--u) * 9); padding: calc(var(--u) * 7); border-radius: calc(var(--u) * 18); background: rgba(38, 20, 58, 0.5); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16); }
+.sd-dock { position: absolute; left: 50%; bottom: calc(var(--u) * 10); translate: -50% 0; display: flex; gap: calc(var(--u) * 9); padding: calc(var(--u) * 7); border-radius: calc(var(--u) * 18); background: rgba(14, 24, 28, 0.55); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16); }
 .sd-dock i { width: calc(var(--u) * 36); height: calc(var(--u) * 36); background: center / 116% no-repeat; }
 
 /* La photo : posée sur le bureau, puis au bout du curseur */
@@ -654,13 +654,13 @@ section.send .lead { margin: 18px auto 0; text-align: center; text-wrap: balance
 .sd-scr { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: calc(var(--u) * 33); background: #0b0b10; }
 .sd-scr::after { content: ""; position: absolute; left: 50%; top: calc(var(--u) * 10); width: calc(var(--u) * 11); height: calc(var(--u) * 11); margin-left: calc(var(--u) * -5.5); border-radius: 50%; background: #000; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07); }
 .sd-lock, .sd-cam, .sd-page { position: absolute; inset: 0; opacity: 0; transition: opacity 0.2s ease, transform 0.6s var(--ease); }
-.sd-lock { background: radial-gradient(90% 60% at 20% 100%, #2b3a8f, transparent 70%), radial-gradient(80% 50% at 90% 10%, #7a2b6b, transparent 70%), #0b0b14; transform: scale(1.06); }
+.sd-lock { background: linear-gradient(180deg, rgba(0, 0, 0, 0.38), transparent 46%), url(/envoi/mer-tel.webp) center / cover, #0b0b14; transform: scale(1.06); }
 .sd-lock b { position: absolute; left: 0; right: 0; top: calc(var(--u) * 76); text-align: center; font-size: calc(var(--u) * 60); font-weight: 300; letter-spacing: -0.04em; line-height: 1; color: rgba(255, 255, 255, 0.94); font-variant-numeric: tabular-nums; }
 .sd-lock::after { content: ""; position: absolute; left: 50%; bottom: calc(var(--u) * 9); width: calc(var(--u) * 84); height: calc(var(--u) * 4); margin-left: calc(var(--u) * -42); border-radius: 9px; background: rgba(255, 255, 255, 0.6); }
 .sd:is([data-p="1"], [data-p="2"]) .sd-lock, .sd:is([data-p="3"], [data-p="4"]) .sd-cam, .sd:is([data-p="5"], [data-p="6"]) .sd-page { opacity: 1; transform: none; transition: opacity 0.35s ease 0.14s, transform 0.7s var(--ease) 0.14s; }
 .sd-cam { overflow: hidden; background: #000; transform: scale(1.05); }
 /* Ce que voit l'appareil photo : l'écran du PC, un peu de biais, qui se stabilise */
-.sd-view { position: absolute; left: calc(var(--u) * -110); top: calc(var(--u) * 24); width: calc(var(--u) * 470); height: calc(var(--u) * 400); background: linear-gradient(180deg, #000 0 58%, transparent 58%), url(/envoi/dunes.webp) 40% 30% / cover; transform: perspective(calc(var(--u) * 900)) rotate(-9deg) rotateY(14deg) scale(0.86) translateY(calc(var(--u) * 24)); filter: blur(calc(var(--u) * 2)); transition: transform 1.5s cubic-bezier(0.3, 0, 0.2, 1), filter 0.7s ease 0.6s; }
+.sd-view { position: absolute; left: calc(var(--u) * -110); top: calc(var(--u) * 24); width: calc(var(--u) * 470); height: calc(var(--u) * 400); background: linear-gradient(180deg, #000 0 58%, transparent 58%), url(/envoi/mer.webp) 30% 60% / cover; transform: perspective(calc(var(--u) * 900)) rotate(-9deg) rotateY(14deg) scale(0.86) translateY(calc(var(--u) * 24)); filter: blur(calc(var(--u) * 2)); transition: transform 1.5s cubic-bezier(0.3, 0, 0.2, 1), filter 0.7s ease 0.6s; }
 .sd-view > i { position: absolute; inset: 58% 0 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.35), transparent 40%); }
 .sd-view .sd-qr { position: absolute; left: calc(var(--u) * 160); top: calc(var(--u) * 58); width: calc(var(--u) * 148); height: calc(var(--u) * 148); padding: calc(var(--u) * 10); border-radius: calc(var(--u) * 13); }
 .sd:is([data-p="3"], [data-p="4"]) .sd-view { transform: perspective(calc(var(--u) * 900)) rotate(-3deg) rotateY(0deg) scale(1); filter: none; }

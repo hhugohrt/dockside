@@ -58,7 +58,7 @@ module.exports = {
  'sd2.p': "Aparece un código QR. Apúntale con la cámara del móvil.",
  'sd3.t': "Guarda",
  'sd3.p': "Tus archivos se abren en el navegador del móvil. Quédate con los que quieras.",
- 'sd.note': "El PC y el móvil deben estar en la misma red. El envío se detiene solo tras 15 minutos sin visitas. El código QR de esta demo abre grwoth.io. Foto: Todd Turner en Unsplash.",
+ 'sd.note': "El PC y el móvil deben estar en la misma red. El envío se detiene solo tras 15 minutos sin visitas. El código QR de esta demo abre grwoth.io. Fotos: Todd Turner y Meghna R en Unsplash.",
  'vl.kicker': 'Salvapantallas',
  'vl.title': 'Tu música, <em>a lo grande.</em>',
  'vl.lead': 'La carátula de la canción llena la pantalla. Haz clic en «Letra» y avanza al lado, al ritmo. Ábrelo con Windows + D.',

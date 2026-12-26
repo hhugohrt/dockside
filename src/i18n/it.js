@@ -58,7 +58,7 @@ module.exports = {
  'sd2.p': "Appare un codice QR. Inquadralo con la fotocamera del telefono.",
  'sd3.t': "Salva",
  'sd3.p': "I tuoi file si aprono nel browser del telefono. Tieni quelli che vuoi.",
- 'sd.note': "Il PC e il telefono devono essere sulla stessa rete. L’invio si ferma da solo dopo 15 minuti senza visite. Il codice QR di questa demo apre grwoth.io. Foto: Todd Turner su Unsplash.",
+ 'sd.note': "Il PC e il telefono devono essere sulla stessa rete. L’invio si ferma da solo dopo 15 minuti senza visite. Il codice QR di questa demo apre grwoth.io. Foto: Todd Turner e Meghna R su Unsplash.",
  'vl.kicker': 'Salvaschermo',
  'vl.title': 'La tua musica, <em>in grande.</em>',
  'vl.lead': 'La copertina del brano riempie lo schermo. Clicca su «Testo» e scorre accanto, a tempo. Aprilo con Windows + D.',

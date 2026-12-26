@@ -58,7 +58,7 @@ module.exports = {
  'sd2.p': "Ein QR-Code erscheint. Richte die Kamera deines Handys darauf.",
  'sd3.t': "Speichern",
  'sd3.p': "Deine Dateien öffnen sich im Browser des Handys. Behalte, was du willst.",
- 'sd.note': "PC und Handy müssen im selben Netzwerk sein. Das Teilen endet nach 15 Minuten ohne Aufruf von selbst. Der QR-Code dieser Demo öffnet grwoth.io. Foto: Todd Turner auf Unsplash.",
+ 'sd.note': "PC und Handy müssen im selben Netzwerk sein. Das Teilen endet nach 15 Minuten ohne Aufruf von selbst. Der QR-Code dieser Demo öffnet grwoth.io. Fotos: Todd Turner und Meghna R auf Unsplash.",
  'vl.kicker': 'Bildschirmschoner',
  'vl.title': 'Deine Musik, <em>ganz groß.</em>',
  'vl.lead': 'Das Cover deines Songs füllt den Bildschirm. Klick auf „Songtext“ und er läuft daneben im Takt mit. Öffnen mit Windows + D.',

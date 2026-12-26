@@ -35,7 +35,7 @@ module.exports = {
  'sd2.p': "Un QR code s’affiche. Vise-le avec l’appareil photo de ton téléphone.",
  'sd3.t': "Enregistre",
  'sd3.p': "Tes fichiers s’ouvrent dans le navigateur du téléphone. Garde ceux que tu veux.",
- 'sd.note': "Le PC et le téléphone doivent être sur le même réseau. L’envoi s’arrête tout seul après 15 minutes sans visite. Le QR code de cette démo ouvre grwoth.io. Photo : Todd Turner, Unsplash.",
+ 'sd.note': "Le PC et le téléphone doivent être sur le même réseau. L’envoi s’arrête tout seul après 15 minutes sans visite. Le QR code de cette démo ouvre grwoth.io. Photos : Todd Turner et Meghna R, Unsplash.",
  "vl.kicker": "Écran de veille",
  "vl.title": "Ta musique, <em>en grand.</em>",
  "vl.lead": "La pochette du morceau remplit l'écran. Clique sur « Paroles » et elles défilent à côté, en rythme. Pour l'ouvrir : Windows + D.",

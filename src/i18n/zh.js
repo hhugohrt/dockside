@@ -58,7 +58,7 @@ module.exports = {
  'sd2.p': "二维码随即出现，用手机相机对准它。",
  'sd3.t': "保存",
  'sd3.p': "文件会在手机浏览器中打开，留下你想要的。",
- 'sd.note': "电脑和手机需在同一网络中。15 分钟无人访问，分享会自动停止。此演示中的二维码会打开 grwoth.io。照片：Todd Turner，来自 Unsplash。",
+ 'sd.note': "电脑和手机需在同一网络中。15 分钟无人访问，分享会自动停止。此演示中的二维码会打开 grwoth.io。照片：Todd Turner 与 Meghna R，来自 Unsplash。",
  'vl.kicker': '屏保',
  'vl.title': '你的音乐，<em>铺满屏幕。</em>',
  'vl.lead': '歌曲封面铺满整个屏幕。点击“歌词”，歌词会在旁边同步滚动。按 Windows + D 打开。',
