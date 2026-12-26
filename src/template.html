@@ -32,13 +32,14 @@
     <div class="cta">
       <a class="store" href="#" data-dl>
         <svg class="win" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2h9.5v9.5H2zM12.5 2H22v9.5h-9.5zM2 12.5h9.5V22H2zM12.5 12.5H22V22h-9.5z"/></svg>
-        <span class="store-txt"><small data-i18n="store.small">Download on</small><b>Windows</b></span>
+        <span class="store-txt"><small data-i18n="store.small">Free download for</small><b>Windows</b></span>
       </a>
       <a class="pill-glass" href="{{HOME}}#demo"><span data-i18n="hero.see">See it live</span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 2.6 2.9 9.9c-.8.3-.7 1.4.1 1.6l7.3 2.2 2.2 7.3c.2.8 1.3.9 1.6.1l7.3-18.5c.3-.7-.4-1.3-1-1Z"/></svg>
       </a>
     </div>
-    <p class="meta" data-i18n="hero.meta">Version {{VER}} · Windows 10 &amp; 11 · {{MB}} MB download · One-click install</p>
+    <p class="meta" data-i18n="hero.meta"><b>Free</b> · Windows 10 &amp; 11 · {{MB}} MB · One-click install · Version {{VER}}</p>
+    <!--PHTIP-->
     <details class="ss-note">
       <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 3.5 6v5.6c0 5 3.6 8.9 8.5 9.9 4.9-1 8.5-4.9 8.5-9.9V6z"/><path d="M12 8v4.5M12 16h.01" stroke-linecap="round"/></svg><span data-i18n="ss.q"><b>Windows shows a warning?</b> <u>Click here to see why</u></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
       <p data-i18n="ss.a">That's normal for a recent app that isn't signed yet: Windows doesn't know it. On the blue screen, click <b>More info</b> then <b>Run anyway</b>. If your browser hesitates, choose <b>Keep</b>. If it mentions a virus, don't force it: <a href="{{SECURITY}}">read our Security page</a>.</p>
@@ -46,6 +47,14 @@
 
     <!-- Icon arena, in perspective with reflection -->
     <div class="arena" id="arena" aria-hidden="true"><div class="stage" id="stage"></div></div>
+  </section>
+
+  <!-- ---------- Avant / après (images : avant/, page : src/avant.js) ---------- -->
+  <section class="avant" id="avant">
+    <p class="kicker" data-i18n="ba.kicker">Before and after</p>
+    <h2 data-i18n="ba.title">Same PC, <em>only better.</em></h2>
+    <!--AVANT-->
+    <p class="ba-note" data-i18n="ba.note">Drag the bar. Same wallpaper on both sides: only Grwoth changes.</p>
   </section>
 
   <!-- ---------- Live preview ---------- -->
@@ -81,17 +90,17 @@
     <h2 data-i18n="feat.title">Three things, <em>done right.</em></h2>
     <div class="grid">
       <article class="gcard" style="--ring: linear-gradient(140deg, #ff5f8f, #ff8a5c 55%, #ffb36b)">
-        <div class="gico"><svg viewBox="0 0 24 24"><rect x="3" y="14.5" width="18" height="6.5" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="5.8" y="16.7" width="3" height="2.2" rx=".8"/><rect x="10.5" y="16.7" width="3" height="2.2" rx=".8"/><rect x="15.2" y="16.7" width="3" height="2.2" rx=".8"/><path d="M12 3v8m-3.5-3.5L12 11l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <!--VIS:dock-->
         <h3 data-i18n="f1.t">The Dock</h3>
-        <p data-i18n="f1.p">Apps grow under your cursor, bounce when they launch, and a dot shows what's running. It steps aside for fullscreen windows and comes back when you touch the bottom edge.</p>
+        <p data-i18n="f1.p">Apps grow under your cursor, their name shows above, and a dot marks what's running. It steps aside for fullscreen windows and comes back when you touch the bottom edge.</p>
       </article>
       <article class="gcard" style="--ring: linear-gradient(140deg, #f1f6ff, #3d8bff 50%, #33d6ff)">
-        <div class="gico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="13" y="3" width="8" height="8" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="3" y="13" width="18" height="8" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></div>
+        <!--VIS:widgets-->
         <h3 data-i18n="f2.t">Widgets</h3>
         <p data-i18n="f2.p">More than twenty: weather, music, calendar, photos, notes, stocks, timers, shortcuts… Drag them anywhere and smart guides line them up. Three styles: glass, light or dark.</p>
       </article>
       <article class="gcard" style="--ring: linear-gradient(140deg, #3f4cff, #b56bff 55%, #f4c7ff)">
-        <div class="gico"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="5" rx="2.5"/><path d="M4 14h16M4 18h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+        <!--VIS:ile-->
         <h3 data-i18n="f3.t">The Island</h3>
         <p data-i18n="f3.p">A black pill at the top of your screen that comes alive: album art and controls, timers, charging… plus a mixer to set the volume of each app — music, Discord, your browser — on its own.</p>
       </article>
@@ -132,7 +141,7 @@
   <section class="more" id="more">
     <p class="kicker" data-i18n="more.kicker">And also</p>
     <h2 data-i18n="more.title">Everything you need, <em>built in.</em></h2>
-    <div class="more-grid">
+    <div class="more-grid" id="more-grid">
       <article><b data-i18n="m3.t">Start menu</b><p data-i18n="m3.p">A glass Start menu with search. It opens with the Windows key.</p></article>
       <article><b data-i18n="m7.t">File manager</b><p data-i18n="m7.p">Browse your folders in a clean window, search in them and see the free space on each drive.</p></article>
       <article><b data-i18n="m8.t">Several screens</b><p data-i18n="m8.p">A dock on every screen, and widgets you drag from one to another.</p></article>
@@ -146,6 +155,7 @@
       <article><b data-i18n="m5.t">Starts with Windows</b><p data-i18n="m5.p">Turn on your PC and the dock is already there. Nothing to launch.</p></article>
       <article><b data-i18n="m6.t">Six languages</b><p data-i18n="m6.p">English, French, Spanish, Italian, German and Chinese.</p></article>
     </div>
+    <button type="button" class="avis-more more-all" id="more-all" aria-expanded="false" aria-controls="more-grid"><span data-i18n="more.all">See all 12</span><span data-i18n="more.less">Show less</span></button>
   </section>
 
   <!-- ---------- Install ---------- -->
@@ -202,7 +212,7 @@
         <h2 data-i18n="fin.title">Change your <em>desktop.</em></h2>
         <a class="store" href="#" data-dl>
           <svg class="win" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2h9.5v9.5H2zM12.5 2H22v9.5h-9.5zM2 12.5h9.5V22H2zM12.5 12.5H22V22h-9.5z"/></svg>
-          <span class="store-txt"><small data-i18n="store.small">Download on</small><b>Windows</b></span>
+          <span class="store-txt"><small data-i18n="store.small">Free download for</small><b>Windows</b></span>
         </a>
       </div>
     </div>

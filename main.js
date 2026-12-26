@@ -100,13 +100,72 @@ hero.addEventListener('mouseleave', () => stage.style.setProperty('--ry', '0deg'
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// Dock : la formule de l'app (dock.rs) — base 46, agrandissement 1,55, portée 3,1 icônes, ancré sous la souris
+function gDock(dock, width, sees = () => true, tips = () => true) {
+  const plate = dock.querySelector('.es-plate'), tip = dock.querySelector('.es-tip');
+  const items = [...dock.children].filter((n) => n !== plate && n !== tip).map((el) => ({ el, sep: el.classList.contains('es-sep'), g: el.hidden ? 0 : 1 }));
+  let mx = null, over = false, amp = 0, frame = 0, at = 0;
+  const curve = (d, reach) => (d >= reach ? 0 : (Math.cos((Math.PI * d) / reach) + 1) / 2);
+  const layout = () => {
+    const w = width(), on = items.filter((i) => !i.el.hidden && sees(i));
+    const seps = on.filter((i) => i.sep).length;
+    const b = Math.min(46, Math.floor((w - 24) / (on.length - seps + seps * 0.3 + (on.length - 1) * 0.22 + 0.34)));
+    const big = Math.round(b * 1.55), pad = Math.round(b * 0.17), padV = Math.round(b * 0.25), gap = Math.round(b * 0.22), sw = Math.round(b * 0.3), reach = b * 3.1;
+    let x = 0;
+    for (const i of on) { i.rx = x; i.rw = (i.sep ? sw : b) * i.g; x += i.rw + gap * i.g; }
+    const restW = x - gap, rest0 = w / 2 - restW / 2;
+    let y = 0;
+    for (const i of on) {
+      i.s = i.sep ? i.rw : i.rw + (mx === null ? 0 : (big - b) * curve(Math.abs(mx - (rest0 + i.rx + b / 2)), reach) * amp * i.g);
+      i.at = y; y += i.s + gap * i.g;
+    }
+    const total = y - gap;
+    let o = w / 2 - total / 2;
+    if (mx !== null && amp > 0.001) { // le point sous la souris reste sous la souris
+      const u = mx - rest0;
+      let m = u;
+      if (u >= restW) m = total + (u - restW);
+      else if (u > 0) { const i = on.find((k) => u >= k.rx && u < k.rx + k.rw + gap * k.g) || on[on.length - 1]; m = i.at + Math.min(1, (u - i.rx) / (i.rw + gap * i.g)) * (i.s + gap * i.g); }
+      o = mx - m;
+    }
+    let hit = null;
+    for (const i of on) {
+      i.el.style.setProperty('--x', (o + i.at + (i.sep ? i.rw / 2 : 0)).toFixed(2));
+      if (i.sep) { i.el.style.setProperty('--g', i.g.toFixed(3)); continue; }
+      i.el.style.setProperty('--s', (i.s / 46).toFixed(4));
+      if (over && mx !== null && mx >= o + i.at - gap / 2 && mx < o + i.at + i.s + gap / 2) hit = i;
+    }
+    plate.style.setProperty('--px', (o - pad).toFixed(2));
+    plate.style.setProperty('--pw', (total + pad * 2).toFixed(2));
+    plate.style.setProperty('--ph', b + padV * 2);
+    tip.classList.toggle('on', !!hit && amp > 0.5 && tips());
+    if (hit) {
+      if (tip.textContent !== hit.el.dataset.n) tip.textContent = hit.el.dataset.n;
+      tip.style.setProperty('--x', (o + hit.at + hit.s / 2).toFixed(2));
+      tip.style.setProperty('--y', (16 + hit.s + 12).toFixed(2));
+    }
+  };
+  const step = (now) => {
+    const dt = Math.min(50, now - at || 16);
+    at = now;
+    amp += ((over ? 1 : 0) - amp) * (1 - Math.exp(-dt / (over ? 70 : 120)));
+    let busy = Math.abs((over ? 1 : 0) - amp) > 0.002;
+    if (!busy) amp = over ? 1 : 0;
+    for (const i of items) if (!i.el.hidden && i.g < 1) { i.g = Math.min(1, i.g + (1 - i.g) * (1 - Math.exp(-dt / 90)) + 0.002); busy = true; }
+    layout();
+    frame = busy ? requestAnimationFrame(step) : 0;
+  };
+  const wake = () => { if (!frame) { at = performance.now(); frame = requestAnimationFrame(step); } };
+  return { items, layout, wake, to(x) { over = x !== null; if (over) mx = x; wake(); }, set(x) { mx = x; over = true; amp = 1; layout(); } };
+}
+
 // ---------- Fenêtre d'essai : un vrai bureau Grwoth (src/essai.js), mêmes mesures et mêmes courbes que l'app ----------
 {
   const es = document.getElementById('es');
   const all = (s) => [...es.querySelectorAll(s)];
   const small = matchMedia('(max-width: 700px)');
   const W = () => (small.matches ? 480 : 1280);
-  const text = (k, v) => { for (const n of all(`[data-es="${k}"]`)) if (n.textContent !== v) n.textContent = v; };
+  const text = (k, v, any) => { for (const n of any ? document.querySelectorAll(`[data-es="${k}"]`) : all(`[data-es="${k}"]`)) if (n.textContent !== v) n.textContent = v; };
   const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
   let used = 0; // dernière action de la personne : la démonstration automatique s'arrête un moment
 
@@ -117,8 +176,8 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const d = new Date(), hm = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
     text('hm', hm);
     text('bar', small.matches ? hm : date({ weekday: 'short', day: 'numeric', month: 'short' }) + ' ' + hm);
-    text('day', date({ weekday: 'long' }));
-    text('num', String(d.getDate()));
+    text('day', date({ weekday: 'long' }), 1);
+    text('num', String(d.getDate()), 1);
     text('long', date({ weekday: 'long', day: 'numeric', month: 'long' }));
     es.style.setProperty('--sec', (d.getSeconds() + 1) / 60);
   };
@@ -202,70 +261,17 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const lock = (on) => { es.toggleAttribute('data-lock', on); veil.inert = !on; };
   veil.addEventListener('click', (e) => { if (!e.target.closest('button, input')) lock(false); });
 
-  // Dock : la formule de l'app (dock.rs) — base 46, agrandissement 1,55, portée 3,1 icônes, ancré sous la souris
-  const dock = document.getElementById('es-dock'), plate = dock.querySelector('.es-plate'), tip = dock.querySelector('.es-tip');
-  const items = [...dock.children].filter((n) => n !== plate && n !== tip).map((el) => ({ el, sep: el.classList.contains('es-sep'), g: el.hidden ? 0 : 1 }));
-  let mx = null, over = false, amp = 0, frame = 0, at = 0, base = 46;
-  const curve = (d, reach) => (d >= reach ? 0 : (Math.cos((Math.PI * d) / reach) + 1) / 2);
-  const layout = () => {
-    const w = W(), on = items.filter((i) => !i.el.hidden && !(small.matches && i.el.classList.contains('more') && !i.el.classList.contains('shown')));
-    const seps = on.filter((i) => i.sep).length;
-    const b = base = Math.min(46, Math.floor((w - 24) / (on.length - seps + seps * 0.3 + (on.length - 1) * 0.22 + 0.34)));
-    const big = Math.round(b * 1.55), pad = Math.round(b * 0.17), padV = Math.round(b * 0.25), gap = Math.round(b * 0.22), sw = Math.round(b * 0.3), reach = b * 3.1;
-    let x = 0;
-    for (const i of on) { i.rx = x; i.rw = (i.sep ? sw : b) * i.g; x += i.rw + gap * i.g; }
-    const restW = x - gap, rest0 = w / 2 - restW / 2;
-    let y = 0;
-    for (const i of on) {
-      i.s = i.sep ? i.rw : i.rw + (mx === null ? 0 : (big - b) * curve(Math.abs(mx - (rest0 + i.rx + b / 2)), reach) * amp * i.g);
-      i.at = y; y += i.s + gap * i.g;
-    }
-    const total = y - gap;
-    let o = w / 2 - total / 2;
-    if (mx !== null && amp > 0.001) { // le point sous la souris reste sous la souris
-      const u = mx - rest0;
-      let m = u;
-      if (u >= restW) m = total + (u - restW);
-      else if (u > 0) { const i = on.find((k) => u >= k.rx && u < k.rx + k.rw + gap * k.g) || on[on.length - 1]; m = i.at + Math.min(1, (u - i.rx) / (i.rw + gap * i.g)) * (i.s + gap * i.g); }
-      o = mx - m;
-    }
-    let hit = null;
-    for (const i of on) {
-      i.el.style.setProperty('--x', (o + i.at + (i.sep ? i.rw / 2 : 0)).toFixed(2));
-      if (i.sep) { i.el.style.setProperty('--g', i.g.toFixed(3)); continue; }
-      i.el.style.setProperty('--s', (i.s / 46).toFixed(4));
-      if (over && mx !== null && mx >= o + i.at - gap / 2 && mx < o + i.at + i.s + gap / 2) hit = i;
-    }
-    plate.style.setProperty('--px', (o - pad).toFixed(2));
-    plate.style.setProperty('--pw', (total + pad * 2).toFixed(2));
-    plate.style.setProperty('--ph', b + padV * 2);
-    tip.classList.toggle('on', !!hit && amp > 0.5 && !es.hasAttribute('data-start'));
-    if (hit) {
-      if (tip.textContent !== hit.el.dataset.n) tip.textContent = hit.el.dataset.n;
-      tip.style.setProperty('--x', (o + hit.at + hit.s / 2).toFixed(2));
-      tip.style.setProperty('--y', (16 + hit.s + 12).toFixed(2));
-    }
-  };
-  const step = (now) => {
-    const dt = Math.min(50, now - at || 16);
-    at = now;
-    amp += ((over ? 1 : 0) - amp) * (1 - Math.exp(-dt / (over ? 70 : 120)));
-    let busy = Math.abs((over ? 1 : 0) - amp) > 0.002;
-    if (!busy) amp = over ? 1 : 0;
-    for (const i of items) if (!i.el.hidden && i.g < 1) { i.g = Math.min(1, i.g + (1 - i.g) * (1 - Math.exp(-dt / 90)) + 0.002); busy = true; }
-    layout();
-    frame = busy ? requestAnimationFrame(step) : 0;
-  };
-  const wake = () => { if (!frame) { at = performance.now(); frame = requestAnimationFrame(step); } };
+  // Dock : gDock (plus haut), avec la vraie souris
+  const dock = document.getElementById('es-dock');
+  const dk = gDock(dock, W, (i) => !(small.matches && i.el.classList.contains('more') && !i.el.classList.contains('shown')), () => !es.hasAttribute('data-start'));
+  const { items, layout, wake } = dk;
   const track = (e) => {
     if (e.pointerType === 'touch' || reduce) return;
     const r = es.getBoundingClientRect();
-    mx = ((e.clientX - r.left) / r.width) * W();
-    over = true;
-    wake();
+    dk.to(((e.clientX - r.left) / r.width) * W());
   };
   dock.addEventListener('pointermove', track);
-  dock.addEventListener('pointerleave', () => { over = false; wake(); });
+  dock.addEventListener('pointerleave', () => dk.to(null));
   function running(id) { // point blanc ; une appli pas épinglée arrive au bout du dock, comme dans l'app
     const i = items.find((k) => k.el.dataset.app === id);
     if (!i) return;
@@ -333,11 +339,89 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   }, 3400);
 }
 
+// ---------- Fonctions en images : le dock, les widgets et l'île bougent quand on les voit ----------
+{
+  const vis = (el, run, stop) => new IntersectionObserver((s) => (s[s.length - 1].isIntersecting ? run() : stop()), { threshold: 0.35 }).observe(el);
+  // Dock : une souris passe sur les icônes, avec la vraie formule d'agrandissement
+  const gd = document.getElementById('gv-dock'), cur = gd.querySelector('.gv-cur'), dk = gDock(gd.querySelector('.es-dock'), () => 500);
+  dk.layout();
+  const place = (x, y, o) => { cur.style.setProperty('--x', x.toFixed(1)); cur.style.setProperty('--y', y.toFixed(1)); cur.style.opacity = o; };
+  const PATH = [[0, 425, 160], [0.12, 392, 262], [0.34, 148, 262], [0.44, 148, 262], [0.6, 268, 262], [0.74, 268, 262], [0.88, 425, 160], [1, 425, 160]]; // [moment, x, y]
+  const ease = (k) => k * k * (3 - 2 * k);
+  let raf = 0, t0 = 0;
+  const tick = (now) => {
+    const f = ((now - t0) / 6800) % 1, n = PATH.findIndex((p) => p[0] >= f) || 1, a = PATH[n - 1], b = PATH[n], k = ease((f - a[0]) / (b[0] - a[0]));
+    const x = a[1] + (b[1] - a[1]) * k, y = a[2] + (b[2] - a[2]) * k;
+    place(x, y, 1);
+    dk.to(y > 212 ? x : null);
+    raf = requestAnimationFrame(tick);
+  };
+  if (reduce) { dk.set(268); place(268, 262, 1); } else vis(gd, () => { if (!raf) { t0 = performance.now(); raf = requestAnimationFrame(tick); } }, () => { cancelAnimationFrame(raf); raf = 0; dk.to(null); });
+  // Widgets : la scène est en CSS, on l'arrête hors de l'écran
+  const gw = document.getElementById('gv-widgets');
+  if (!reduce) vis(gw, () => gw.classList.add('go'), () => gw.classList.remove('go'));
+  // Île : rangée, musique, son, musique
+  const gi = document.getElementById('gv-ile'), LOOP = ['c', 'x', 'm', 'x'];
+  let step = 0, beat = 0;
+  if (reduce) gi.dataset.i = 'x';
+  else vis(gi, () => { if (!beat) { gi.dataset.i = LOOP[(step = 1)]; beat = setInterval(() => { gi.dataset.i = LOOP[(step = (step + 1) % 4)]; }, 2300); } }, () => { clearInterval(beat); beat = 0; gi.dataset.i = 'c'; });
+}
+
+// ---------- Avant / après : la barre suit le doigt, la souris ou les flèches du clavier ----------
+{
+  const ba = document.getElementById('ba'), input = ba.querySelector('input');
+  let p = 50, goal = 50, raf = 0;
+  const draw = () => { ba.style.setProperty('--p', p.toFixed(2) + '%'); ba.classList.toggle('no-l', p < 14); ba.classList.toggle('no-r', p > 86); };
+  const run = () => { p += (goal - p) * 0.28; if (Math.abs(goal - p) < 0.05) p = goal; draw(); raf = p === goal ? 0 : requestAnimationFrame(run); };
+  const to = (v) => { goal = v; if (reduce) { p = v; draw(); } else if (!raf) raf = requestAnimationFrame(run); };
+  input.addEventListener('input', () => { ba.classList.add('used'); to(+input.value); });
+  draw();
+  // Première apparition : la barre part de la droite et découvre Grwoth
+  if (!reduce) {
+    p = goal = 92; draw();
+    const seen = new IntersectionObserver((s) => {
+      if (!s[s.length - 1].isIntersecting) return;
+      seen.disconnect();
+      setTimeout(() => {
+        const t0 = performance.now();
+        const glide = (now) => {
+          if (ba.classList.contains('used')) return;
+          const k = Math.min(1, Math.max(0, now - t0) / 1500), e = 1 - (1 - k) ** 4;
+          p = goal = 92 - 42 * e; draw();
+          if (k < 1) requestAnimationFrame(glide);
+        };
+        requestAnimationFrame(glide);
+      }, 450);
+    }, { threshold: 0.45 });
+    seen.observe(ba);
+  }
+}
+
+// ---------- « Tout ce qu'il faut » : sur téléphone, quatre cartes puis le reste à la demande ----------
+{
+  const grid = document.getElementById('more-grid'), btn = document.getElementById('more-all');
+  let anim = null;
+  btn.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') !== 'true', h0 = grid.offsetHeight;
+    btn.setAttribute('aria-expanded', open);
+    if (anim) anim.cancel();
+    grid.classList.toggle('all', open);
+    if (reduce) return;
+    const h1 = grid.offsetHeight, extra = [...grid.children].slice(4);
+    grid.classList.add('all'); // les cartes restent dessinées pendant la fermeture
+    grid.style.overflow = 'hidden';
+    extra.forEach((c, i) => c.animate(open ? [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }] : [{ opacity: 1 }, { opacity: 0 }], open ? { duration: 420, delay: i * 45, easing: 'ease-out', fill: 'backwards' } : { duration: 260, fill: 'forwards' }));
+    anim = grid.animate({ height: [h0 + 'px', h1 + 'px'] }, { duration: 520, easing: 'cubic-bezier(0.45, 0, 0.2, 1)' });
+    anim.onfinish = anim.oncancel = () => { grid.style.overflow = ''; grid.classList.toggle('all', btn.getAttribute('aria-expanded') === 'true'); for (const c of extra) for (const a of c.getAnimations()) a.cancel(); };
+    if (!open) { const top = grid.getBoundingClientRect().top; if (top < 80) scrollBy({ top: top - 120, behavior: 'smooth' }); }
+  });
+}
+
 // ---------- Apparition au défilement ----------
 const io = new IntersectionObserver((es) => {
   for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
 }, { threshold: 0.12 });
-for (const el of document.querySelectorAll('.gcard, .details > div, .steps li, .faq details, .final-card, .screen, h2, .kicker')) {
+for (const el of document.querySelectorAll('.gcard, .details > div, .steps li, .faq details, .final-card, .screen, .ba, h2, .kicker')) {
   el.classList.add('reveal');
   io.observe(el);
 }
@@ -570,7 +654,7 @@ for (const det of document.querySelectorAll('.faq details, .ss-note')) {
   const sum = document.getElementById('rev-sum');
   const more = document.getElementById('rev-more');
   // Quelques avis d'abord, la suite avec « Voir plus » (6 et 12 : lignes pleines sur 2 ou 3 colonnes)
-  let shown = 6;
+  let shown = matchMedia('(max-width: 560px)').matches ? 3 : 6;
   const starsHtml = (n) => '<span class="stars">' + '★'.repeat(n) + '<span class="off">' + '★'.repeat(5 - n) + '</span></span>';
   let reviews = [];
   window.renderReviews = () => {

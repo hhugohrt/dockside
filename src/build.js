@@ -52,6 +52,7 @@ const GUIDES = require('./guides.js');
 const AVIS = require('./avis.js');
 const SEC = require('./securite.js');
 const LEGAL = require('./legal.js');
+const PHONE = require('./telephone.js');
 const template = fs.readFileSync(path.join(__dirname, 'template.html'), 'utf8');
 // Mesure d'audience sans cookie, pour les pages sans main.js
 const TRACK = `(function(){var T='https://grwoth-avis.netlify.app/api/track',L=(document.documentElement.lang||'en').slice(0,2),q=new URLSearchParams(location.search);function s(t){try{var b=JSON.stringify({t:t,p:location.pathname,l:L,r:document.referrer,s:q.get('ref')||q.get('utm_source')||''});if(!(navigator.sendBeacon&&navigator.sendBeacon(T,new Blob([b],{type:'text/plain'}))))fetch(T,{method:'POST',body:b,keepalive:true,mode:'no-cors'})}catch(e){}}if(!/^(localhost|127\\.)/.test(location.hostname)){s('view');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-dl]');if(a)s('dl')},true)}})();`;
@@ -63,7 +64,7 @@ eachKey(template, 'data-i18n', (k, v) => { EN[k] = v.trim(); });
 const tr = (l, k) => (l === 'en' ? EN[k] : DICT[l][k] ?? EN[k]);
 
 function fill(s, l) {
-  return s.replace(/\{\{HOME\}\}/g, home(l)).replace(/\{\{GUIDE\}\}/g, '/' + GUIDES[l].slug)
+  return PHONE.apply(s, l, SITE + home(l)).replace(/\{\{HOME\}\}/g, home(l)).replace(/\{\{GUIDE\}\}/g, '/' + GUIDES[l].slug)
     .replace(/Grwoth-Interface-Setup\.exe(?=<\/code>\s*(<b>|\.|。))/g, FILE).replace(/\{\{SECURITY\}\}/g, '/' + SEC.T[l].slug).replace(/\{\{SECNAME\}\}/g, SEC.T[l].kicker)
     .replace(/\{\{LEGAL\}\}/g, Object.keys(LEGAL.P).map((k) => `<a href="${LEGAL.href(k, l)}">${LEGAL.NAMES[k][l]}</a>`).join('\n    '))
     .replace(/\{\{VER\}\}/g, VER).replace(/\{\{MB\}\}/g, MB).replace(/\{\{LANG\}\}/g, HREFLANG[l]);
@@ -89,6 +90,7 @@ ${alts}
 <link rel="alternate" hreflang="x-default" href="${SITE}${alt('en')}">
 <link rel="icon" href="/favicon.png">
 <meta name="theme-color" content="#0a0a0c">
+${PHONE.HEAD}
 <meta property="og:type" content="${type}">
 <meta property="og:site_name" content="Grwoth Interface">
 <meta property="og:url" content="${SITE}${url}">
@@ -174,7 +176,7 @@ function page(l, reviews) {
   // Bandeau du haut : initiales des derniers utilisateurs qui ont laissé un avis (vrais utilisateurs)
   const GRAD = ['#ff9f0a,#ff375f', '#0a84ff,#5e5ce6', '#30d158,#0a84ff'];
   const faces = reviews.filter((r) => r.name && r.name.trim()).slice(0, 2).map((r, i) => '<b style="background:linear-gradient(135deg,' + GRAD[i % 3] + ')">' + [...r.name.trim()][0].toUpperCase().replace(/[<>&"]/g, '') + '</b>').join('');
-  h = h.replace('<!--FACES-->', faces).replace('<!--DESKS-->', desks(l)).replace('<!--VEILLE-->', () => veille(l)).replace('<!--ENVOI-->', () => require('./envoi').html(l)).replace('<!--ESSAI-->', () => require('./essai').html(l));
+  h = h.replace('<!--FACES-->', faces).replace('<!--DESKS-->', desks(l)).replace('<!--VEILLE-->', () => veille(l)).replace('<!--ENVOI-->', () => require('./envoi').html(l)).replace('<!--ESSAI-->', () => require('./essai').html(l)).replace('<!--AVANT-->', () => require('./avant').html(l)).replace(/<!--VIS:(\w+)-->/g, (m, k) => require('./fonctions')[k](l)).replace('<!--PHTIP-->', () => PHONE.tip(l));
   h = h.replace(/href="#" data-dl/g, `href="${DOWNLOAD_URL}" data-dl`);
   h = h.replace(/\?v=\d+/g, '?v=' + V);
   return fill(h, l);

@@ -50,7 +50,7 @@ const LINES = [
   'M0 13 3 18 7 5 12 6 17 9 22 6 27 10 32 13 37 8 42 10 47 6 52 3 56 11 62 9 68 10 74 12 80 17 85 16 91 12',
 ];
 
-exports.html = (l) => {
+function parts(l) {
   const x = T[l];
   const n = (v, d) => v.toLocaleString(x.loc, { minimumFractionDigits: d, maximumFractionDigits: d });
   const pct = (v) => '+' + n(v, 2) + (l === 'fr' || l === 'de' || l === 'es' ? ' %' : '%');
@@ -61,6 +61,21 @@ exports.html = (l) => {
   const ctl = btn('prev', x.prev, i24('prev')) + btn('play', x.play, i24('play'), 'es-play') + btn('next', x.next, i24('next'));
   const vol = (id, name, v, ic) => `<div class="es-row"><i class="es-ric">${ic}</i><p><b>${name}</b><span>${v} %</span></p><input type="range" class="es-r es-vol" min="0" max="100" value="${v}" style="--v:${v}%" aria-label="${name}"><i class="es-spk">${i24('spk')}</i></div>`;
   const app = ([id, name, more]) => `<button type="button" class="es-app${more ? ' more' : ''}" data-app="${id}" data-n="${name || x.cal}" aria-label="${name || x.cal}">${img(id, 46)}<u></u></button>`;
+  const meteo = (a, b) => `<div class="es-w es-s es-meteo" style="--x:${a};--y:${b}"><b>Paris${i24('nav')}</b><strong>10°</strong>${i24('cloud')}<span>${x.sky}<br><em>${x.hl}</em></span></div>`;
+  const cal = (a, b) => `<div class="es-w es-s es-cal" style="--x:${a};--y:${b}"><b data-es="day">&nbsp;</b><strong data-es="num">&nbsp;</strong><span>${x.none}</span></div>`;
+  const ile = (id) => `<div class="es-isl"${id}><div class="es-clip">
+          <button type="button" class="es-l es-c" data-a="open" aria-label="Grwoth">${covers}${wave}</button>
+          <div class="es-l es-x"><div class="es-top">${covers}<p><b data-es="song">${x.songs[0]}</b><span>Grwoth</span></p>${wave}</div>
+            <div class="es-prog"><span data-es="cur">1:12</span>${seek}<span data-es="left">-2:07</span></div>
+            <div class="es-ctl">${btn('fav', x.fav, i24('star'), 'es-fav')}${ctl}${btn('mixer', x.sound, i24('out'), 'es-out')}</div></div>
+          <div class="es-l es-mix"><header>${btn('back', x.back, i24('back'))}<b>${x.sound}</b><i>${i24('bt')}</i><i>${i24('devs')}</i></header>${vol('master', x.general, 54, i24('spk'))}${vol('spotify', 'Spotify', 72, img('spotify', 30))}${vol('discord', 'Discord', 40, img('discord', 30))}</div>
+        </div></div>`;
+  return { x, img, meteo, cal, ile, covers, wave, btn, seek, ctl, app, n, pct };
+}
+exports.parts = parts;
+
+exports.html = (l) => {
+  const { x, meteo, cal, ile, covers, wave, btn, seek, ctl, app, n, pct } = parts(l);
   const apps = [...PINS, ...MORE].map((p) => [p[0], p[1] || x.cal]);
   const az = [...apps].sort((a, b) => a[1].localeCompare(b[1], x.loc)).map((p) => p[0]);
   const stock = (s, name, price, up, i) => `<div class="es-st"><p><b>${s}</b><span>${name}</span></p><svg viewBox="0 0 91 28" aria-hidden="true"><path d="${LINES[i]} V27 H0z" fill="url(#es-g)"/><path d="${LINES[i]}" fill="none" stroke="#30d158" stroke-width="1.5" stroke-linejoin="round"/><path d="M0 27h91" stroke="#fff" stroke-opacity=".35" stroke-width=".7" stroke-dasharray="1.5 1.8"/></svg><p><b>${price}</b><em>${pct(up)}</em></p></div>`;
@@ -68,21 +83,15 @@ exports.html = (l) => {
       <div class="es-in">
         <img class="es-wall" src="/envoi/mer.webp" width="1600" height="900" alt="" loading="lazy" decoding="async" draggable="false">
 
-        <div class="es-w es-s es-meteo" style="--x:20;--y:44"><b>Paris${i24('nav')}</b><strong>10°</strong>${i24('cloud')}<span>${x.sky}<br><em>${x.hl}</em></span></div>
-        <div class="es-w es-s es-cal" style="--x:200;--y:44"><b data-es="day">&nbsp;</b><strong data-es="num">&nbsp;</strong><span>${x.none}</span></div>
+        ${meteo(20, 44)}
+        ${cal(200, 44)}
         <div class="es-w es-m es-heure" style="--x:20;--y:224"><b data-es="long">&nbsp;</b><strong data-es="hm">12:00</strong><i><u></u></i></div>
         <div class="es-w es-m es-mus" style="--x:20;--y:404">${covers}<div><b data-es="song">${x.songs[0]}</b><span>Grwoth</span>${seek}<p><span data-es="cur">1:12</span><span data-es="left">-2:07</span></p><div class="es-ctl">${ctl}</div></div>${wave}</div>
         <div class="es-w es-m es-bourse" style="--x:916;--y:44"><svg width="0" height="0" aria-hidden="true"><linearGradient id="es-g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#30d158" stop-opacity=".45"/><stop offset="1" stop-color="#30d158" stop-opacity="0"/></linearGradient></svg>${stock('CAC 40', 'CAC 40', n(8382, 0) + ' €', 0.32, 0)}${stock('AAPL', 'Apple Inc.', n(345.67, 2) + ' $', 0.95, 1)}${stock('NVDA', 'NVIDIA Corporation', n(141.83, 2) + ' $', 0.72, 2)}</div>
 
         <div class="es-bar"><img src="/g-white.png" width="14" height="14" alt=""><span>${x.help}</span><span>${x.keys}</span><p>${i16('tray')}${i16('wifi')}<button type="button" data-a="mixer" aria-label="${x.sound}">${i16('vol')}</button><button type="button" data-a="search" aria-label="${x.search}">${i16('search')}</button>${i16('ctrl')}<button type="button" data-a="lock" aria-label="${x.sleep}">${i16('moon')}</button><time data-es="bar">12:00</time></p></div>
 
-        <div class="es-isl" id="es-isl"><div class="es-clip">
-          <button type="button" class="es-l es-c" data-a="open" aria-label="Grwoth">${covers}${wave}</button>
-          <div class="es-l es-x"><div class="es-top">${covers}<p><b data-es="song">${x.songs[0]}</b><span>Grwoth</span></p>${wave}</div>
-            <div class="es-prog"><span data-es="cur">1:12</span>${seek}<span data-es="left">-2:07</span></div>
-            <div class="es-ctl">${btn('fav', x.fav, i24('star'), 'es-fav')}${ctl}${btn('mixer', x.sound, i24('out'), 'es-out')}</div></div>
-          <div class="es-l es-mix"><header>${btn('back', x.back, i24('back'))}<b>${x.sound}</b><i>${i24('bt')}</i><i>${i24('devs')}</i></header>${vol('master', x.general, 54, i24('spk'))}${vol('spotify', 'Spotify', 72, img('spotify', 30))}${vol('discord', 'Discord', 40, img('discord', 30))}</div>
-        </div></div>
+        ${ile(' id="es-isl"')}
 
         <div class="es-start" id="es-start" inert>
           <label class="es-find">${i16('search')}<input type="text" placeholder="${x.find}" aria-label="${x.find}" autocomplete="off" spellcheck="false" maxlength="40"></label>
