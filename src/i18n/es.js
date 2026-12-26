@@ -1,6 +1,6 @@
 module.exports = {
  'nav.features': 'Funciones', 'nav.demo': 'Vista previa', 'nav.install': 'Instalar', 'nav.reviews': 'Reseñas', 'nav.faq': 'Preguntas', 'nav.cta': 'Descargar',
- 'hero.chip': 'Ya <b>más de 5700 usuarios</b>',
+ 'hero.chip': 'Ya <b>más de 7000 usuarios</b>',
  'hero.title': 'Tu escritorio de Windows,<br><em>por fin bonito.</em>',
  'hero.lead': 'Un dock fluido, widgets que colocas donde quieras y una isla animada en la parte superior de la pantalla. Grwoth Interface sustituye la barra de tareas sin romper nada.',
  'store.small': 'Descargar para', 'hero.see': 'Verlo en directo',
