@@ -6,7 +6,7 @@ const { eachKey, eachPh } = require('./html.js');
 
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://grwoth.io';
-const DOWNLOAD_URL = 'https://github.com/hhugohrt/dockside/releases/latest/download/Grwoth-Interface-Setup.exe';
+let DOWNLOAD_URL = 'https://github.com/hhugohrt/dockside/releases/latest/download/Grwoth-Interface-Setup.exe';
 const API = 'https://grwoth-avis.netlify.app/api/reviews';
 const INDEXNOW_KEY = 'b7e3f1c94a2d4e8f9c0a6d5e2f1b3c47';
 const TODAY = new Date().toISOString().slice(0, 10);
@@ -41,6 +41,11 @@ try {
 } catch {}
 try { MB = Math.max(1, Math.round(fs.statSync(path.join(ROOT, '..', 'grwoth-native', 'release-' + VER, 'Grwoth-Interface-Setup.exe')).size / 1048576)); } catch {}
 
+// Depuis la 1.7.73 : le paquet de Windows Installer. « Setup.exe » ne sert plus qu'aux anciennes versions qui se mettent à jour
+const FILE = VER.split('.').reduce((a, n) => a * 1000 + +n, 0) >= 1007073 ? 'Grwoth-Interface.msi' : 'Grwoth-Interface-Setup.exe';
+DOWNLOAD_URL = DOWNLOAD_URL.replace('Grwoth-Interface-Setup.exe', FILE);
+try { MB = Math.max(1, Math.round(fs.statSync(path.join(ROOT, '..', 'grwoth-native', 'release-' + VER, FILE)).size / 1048576)); } catch {}
+
 const DICT = { en: {} };
 for (const l of LANGS.slice(1)) DICT[l] = require(`./i18n/${l}.js`);
 const GUIDES = require('./guides.js');
@@ -57,7 +62,7 @@ const tr = (l, k) => (l === 'en' ? EN[k] : DICT[l][k] ?? EN[k]);
 
 function fill(s, l) {
   return s.replace(/\{\{HOME\}\}/g, home(l)).replace(/\{\{GUIDE\}\}/g, '/' + GUIDES[l].slug)
-    .replace(/\{\{VER\}\}/g, VER).replace(/\{\{MB\}\}/g, MB).replace(/\{\{LANG\}\}/g, HREFLANG[l]);
+    .replace(/Grwoth-Interface-Setup\.exe(?=<\/code>\s*(<b>|\.|。))/g, FILE).replace(/\{\{VER\}\}/g, VER).replace(/\{\{MB\}\}/g, MB).replace(/\{\{LANG\}\}/g, HREFLANG[l]);
 }
 
 function langMenu(l, hrefOf) {
