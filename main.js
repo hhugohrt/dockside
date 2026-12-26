@@ -191,31 +191,81 @@ for (const det of document.querySelectorAll('.faq details, .ss-note')) {
   });
 }
 
-// ---------- Bureaux des utilisateurs : on fait défiler, un clic agrandit ----------
+// ---------- Bureaux des utilisateurs : on fait défiler sans fin, un clic agrandit ----------
 (() => {
   const track = document.getElementById('desk-track'), count = document.getElementById('desk-n');
   const prev = document.getElementById('desk-prev'), next = document.getElementById('desk-next');
-  const desks = [...track.children];
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let at = -1;
+  const real = [...track.children], N = real.length;
+  // Boucle : la même suite avant et après. Une fois arrêté, on revient au même bureau dans la suite du milieu, sans que ça se voie
+  const copy = () => real.map((d) => { const c = d.cloneNode(true); c.tabIndex = -1; c.setAttribute('aria-hidden', 'true'); c.querySelector('img').alt = ''; return c; });
+  track.prepend(...copy());
+  track.append(...copy());
+  const desks = [...track.children];
+  let at = -1, aim = null, touch = false, near = false, glide = 0, pos = 0, last = 0, idle = 0, wait = 0;
   const middle = (d) => d.offsetLeft + d.offsetWidth / 2 - track.clientWidth / 2;
   function mark() {
     let best = 0;
     desks.forEach((d, i) => { if (Math.abs(middle(d) - track.scrollLeft) < Math.abs(middle(desks[best]) - track.scrollLeft)) best = i; });
     if (best === at) return;
     at = best;
-    desks.forEach((d, i) => d.classList.toggle('on', i === at));
-    count.textContent = at + 1 + ' / ' + desks.length;
-    prev.disabled = !at;
-    next.disabled = at === desks.length - 1;
+    desks.forEach((d, i) => {
+      d.classList.toggle('on', i === at);
+      // Les voisins, dans les trois suites : déjà chargés quand on y arrive
+      const far = Math.abs((i - at) % N);
+      if (near && Math.min(far, N - far) < 3) d.querySelector('img').loading = 'eager';
+    });
+    count.textContent = (at % N) + 1 + ' / ' + N;
   }
-  const go = (i) => { const d = desks[Math.max(0, Math.min(desks.length - 1, i))]; track.scrollTo({ left: middle(d), behavior: calm ? 'auto' : 'smooth' }); };
-  let wait = 0;
-  track.addEventListener('scroll', () => { if (!wait) wait = requestAnimationFrame(() => { wait = 0; mark(); }); }, { passive: true });
-  addEventListener('resize', () => { const d = desks[at]; if (d) track.scrollLeft = middle(d); });
-  prev.addEventListener('click', () => go(at - 1));
-  next.addEventListener('click', () => go(at + 1));
-  mark();
+  // Saut d'une suite entière : même image au même endroit, sans transition
+  function hop(n) {
+    track.classList.add('still');
+    const w = n * (middle(desks[N]) - middle(desks[0]));
+    if (aim !== null) { aim += n * N; pos += w; }
+    track.scrollLeft += w;
+    mark();
+    void track.offsetWidth;
+    track.classList.remove('still');
+  }
+  function settle() {
+    if (touch || aim !== null) return;
+    if (at < N) hop(1); else if (at >= 2 * N) hop(-1);
+    track.style.scrollSnapType = '';
+  }
+  function stop() { cancelAnimationFrame(glide); glide = 0; aim = null; }
+  // Notre propre glissement : il part tout de suite et suit les clics rapides, là où celui du navigateur repart de zéro à chaque clic
+  function slide(now) {
+    const to = middle(desks[aim]);
+    pos += (to - pos) * (1 - Math.exp(-Math.min(200, now - last) / 115));
+    last = now;
+    if (Math.abs(to - pos) < 0.6) { track.scrollLeft = to; stop(); mark(); settle(); return; }
+    track.scrollLeft = pos;
+    glide = requestAnimationFrame(slide);
+  }
+  function go(i) {
+    if (aim === null) pos = track.scrollLeft;
+    aim = i;
+    track.style.scrollSnapType = 'none';
+    if (aim < 2) hop(1); else if (aim > 3 * N - 3) hop(-1);
+    if (calm) { center(aim); aim = null; settle(); return; }
+    if (!glide) { last = performance.now(); glide = requestAnimationFrame(slide); }
+  }
+  const move = (n) => go((aim === null ? at : aim) + n);
+  const center = (i) => { track.classList.add('still'); track.scrollLeft = middle(desks[i]); mark(); void track.offsetWidth; track.classList.remove('still'); };
+  track.addEventListener('scroll', () => {
+    if (!wait) wait = requestAnimationFrame(() => { wait = 0; mark(); });
+    clearTimeout(idle);
+    idle = setTimeout(settle, 160);
+  }, { passive: true });
+  track.addEventListener('touchstart', () => { touch = true; stop(); track.style.scrollSnapType = ''; }, { passive: true });
+  track.addEventListener('wheel', () => { if (aim !== null) { stop(); track.style.scrollSnapType = ''; } }, { passive: true });
+  for (const e of ['touchend', 'touchcancel']) track.addEventListener(e, () => { touch = false; clearTimeout(idle); idle = setTimeout(settle, 160); }, { passive: true });
+  addEventListener('resize', () => { stop(); center(at); });
+  prev.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+  center(N);
+  // Rien n'est chargé d'avance tant que la section est loin
+  new IntersectionObserver((s, o) => { if (s.some((x) => x.isIntersecting)) { o.disconnect(); near = true; at = -1; mark(); } }, { rootMargin: '900px 0px' }).observe(track);
 
   // En grand : par-dessus la page, avec les flèches du clavier aussi
   const view = document.getElementById('desk-view'), pan = view.querySelector('.desk-pan'), img = pan.querySelector('img');
@@ -224,21 +274,19 @@ for (const det of document.querySelectorAll('.faq details, .ss-note')) {
   let big = 0;
   function put(i, way) {
     big = i;
-    const s = desks[i].querySelector('img');
+    const s = real[i].querySelector('img');
     img.width = s.getAttribute('width'); img.height = s.getAttribute('height');
     img.src = '/desks/' + (i + 1) + '.webp'; img.alt = s.alt;
-    img.style.backgroundImage = 'url("' + s.currentSrc + '")';
+    img.style.backgroundImage = 'url("' + (s.currentSrc || s.src) + '")';
     pan.scrollLeft = 0;
-    bPrev.disabled = !i;
-    bNext.disabled = i === desks.length - 1;
     if (!calm) img.animate(way ? [{ opacity: 0, transform: 'translateX(' + way * 40 + 'px)' }, { opacity: 1, transform: 'none' }] : [{ opacity: 0, transform: 'scale(0.94)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
   }
-  const step = (n) => { const i = big + n; if (i >= 0 && i < desks.length) put(i, n); };
+  const step = (n) => put((big + n + N) % N, n);
   let leaving = false;
   function shut() {
     if (leaving) return;
     leaving = true;
-    const end = () => { leaving = false; view.close(); document.documentElement.classList.remove('desk-open'); track.scrollLeft = middle(desks[big]); desks[big].focus({ preventScroll: true }); };
+    const end = () => { leaving = false; view.close(); document.documentElement.classList.remove('desk-open'); stop(); center(N + big); real[big].focus({ preventScroll: true }); };
     if (calm) return end();
     view.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: 'ease', fill: 'forwards' }).onfinish = (e) => { end(); e.target.cancel(); };
     img.animate([{ transform: 'none' }, { transform: 'scale(0.96)' }], { duration: 220, easing: 'ease' });
@@ -248,7 +296,7 @@ for (const det of document.querySelectorAll('.faq details, .ss-note')) {
     view.showModal();
     document.documentElement.classList.add('desk-open');
     if (!calm) view.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease' });
-    put(i, 0);
+    put(i % N, 0);
   }));
   bPrev.addEventListener('click', () => step(-1));
   bNext.addEventListener('click', () => step(1));
