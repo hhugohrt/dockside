@@ -98,54 +98,239 @@ hero.addEventListener('mousemove', (e) => {
 });
 hero.addEventListener('mouseleave', () => stage.style.setProperty('--ry', '0deg'));
 
-// ---------- Île : enchaîne les états comme dans l'app ----------
-const island = document.getElementById('island');
-const states = [
-  { cls: 'idle', ms: 1800 },
-  { cls: 'music', ms: 3200 },
-  { cls: 'timer', ms: 2800 },
-  { cls: 'mix', ms: 3200 },
-];
-let si = 0;
-function nextState() {
-  island.className = 'island s-' + states[si].cls;
-  setTimeout(nextState, states[si].ms);
-  si = (si + 1) % states.length;
-}
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (reduce) island.className = 'island s-music';
-else nextState();
 
-let left = 25 * 60 - 1;
-const tt = island.querySelector('.t-time');
-const ring = island.querySelector('.ring-v');
-const C = 2 * Math.PI * 7.5;
-ring.style.strokeDasharray = C;
-setInterval(() => {
-  left = left > 0 ? left - 1 : 25 * 60;
-  tt.textContent = String(Math.floor(left / 60)).padStart(2, '0') + ':' + String(left % 60).padStart(2, '0');
-  ring.style.strokeDashoffset = C * (1 - left / (25 * 60));
-}, 1000);
+// ---------- Fenêtre d'essai : un vrai bureau Grwoth (src/essai.js), mêmes mesures et mêmes courbes que l'app ----------
+{
+  const es = document.getElementById('es');
+  const all = (s) => [...es.querySelectorAll(s)];
+  const small = matchMedia('(max-width: 700px)');
+  const W = () => (small.matches ? 480 : 1280);
+  const text = (k, v) => { for (const n of all(`[data-es="${k}"]`)) if (n.textContent !== v) n.textContent = v; };
+  const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  let used = 0; // dernière action de la personne : la démonstration automatique s'arrête un moment
 
-// ---------- Dock : agrandissement sous la souris ----------
-const dock = document.getElementById('dock');
-const icons = [...dock.querySelectorAll('i')];
-function magnify(x) {
-  for (const ic of icons) {
-    const r = ic.getBoundingClientRect();
-    const d = Math.abs(x - (r.left + r.width / 2)) / r.width;
-    const s = x == null ? 1 : 1 + 0.55 * Math.max(0, 1 - d / 2.6) ** 2;
-    ic.style.setProperty('--s', s.toFixed(3));
+  // Heure et date en direct, écrites comme dans l'app
+  const L = es.dataset.lang;
+  const date = (o) => cap(new Intl.DateTimeFormat(L, o).format(new Date()));
+  const clock = () => {
+    const d = new Date(), hm = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    text('hm', hm);
+    text('bar', small.matches ? hm : date({ weekday: 'short', day: 'numeric', month: 'short' }) + ' ' + hm);
+    text('day', date({ weekday: 'long' }));
+    text('num', String(d.getDate()));
+    text('long', date({ weekday: 'long', day: 'numeric', month: 'long' }));
+    es.style.setProperty('--sec', (d.getSeconds() + 1) / 60);
+  };
+  clock();
+  setInterval(clock, 1000);
+
+  // Musique : deux morceaux inventés, partagés par l'île, le widget et l'écran de veille
+  const songs = JSON.parse(es.dataset.songs), length = [199, 227], favs = new Set();
+  let song = 0, pos = 72;
+  const mmss = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+  const seeks = all('.es-seek');
+  const music = () => {
+    const f = pos / length[song];
+    es.dataset.t = song;
+    es.toggleAttribute('data-fav', favs.has(song));
+    text('song', songs[song]);
+    text('cur', mmss(pos));
+    text('left', '-' + mmss(length[song] - pos));
+    es.style.setProperty('--f', (f * 100).toFixed(2) + '%');
+    for (const s of seeks) if (!s.matches(':active')) s.value = f * 1000;
+  };
+  const play = (on = !es.hasAttribute('data-playing')) => { es.toggleAttribute('data-playing', on); if (on) running('spotify'); };
+  const skip = (n) => {
+    if (n < 0 && pos > 3) pos = 0; // comme partout : d'abord le début du morceau
+    else { song = (song + n + songs.length) % songs.length; pos = 0; }
+    music();
+  };
+  setInterval(() => {
+    if (!es.hasAttribute('data-playing')) return;
+    pos += 0.25;
+    if (pos >= length[song]) skip(1); else music();
+  }, 250);
+  for (const s of seeks) s.addEventListener('input', () => { pos = (s.value / 1000) * length[song]; music(); });
+  for (const s of all('.es-vol')) s.addEventListener('input', () => { s.style.setProperty('--v', s.value + '%'); s.parentNode.querySelector('p span').textContent = s.value + ' %'; });
+  music();
+
+  // Île : s'ouvre au survol (ou d'un toucher), se range quand on la quitte
+  const isle = document.getElementById('es-isl');
+  const lays = { c: isle.querySelector('.es-c'), x: isle.querySelector('.es-x'), m: isle.querySelector('.es-mix') };
+  let away = 0, inside = false;
+  const show = (i) => {
+    clearTimeout(away);
+    es.dataset.i = i;
+    for (const k in lays) lays[k].inert = k !== i;
+  };
+  show('c');
+  const fold = () => { away = setTimeout(() => { if (isle.querySelector(':active')) fold(); else if (!inside) show('c'); }, 260); };
+  isle.addEventListener('pointerenter', (e) => { if (e.pointerType === 'touch') return; inside = true; clearTimeout(away); if (es.dataset.i === 'c') show('x'); });
+  isle.addEventListener('pointerleave', (e) => { if (e.pointerType === 'touch') return; inside = false; fold(); });
+
+  // Menu Démarrer : recherche, toutes les apps
+  const menu = document.getElementById('es-start'), find = menu.querySelector('input');
+  const cards = [...menu.querySelectorAll('.es-grid button')], none = menu.querySelector('.es-none');
+  const plain = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const filter = () => {
+    const q = plain(find.value.trim());
+    let first = null;
+    for (const c of cards) {
+      const ok = !q || plain(c.dataset.n).split(/\s+/).some((w) => w.startsWith(q)) || plain(c.dataset.n).includes(q);
+      c.hidden = !ok;
+      c.classList.remove('sel');
+      if (ok && q && !first) first = c;
+    }
+    if (first) first.classList.add('sel');
+    none.hidden = cards.some((c) => !c.hidden);
+    menu.classList.toggle('q', !!q);
+    return first;
+  };
+  const list = (on) => { menu.classList.toggle('all', on); for (const n of menu.querySelectorAll('[data-pinned]')) n.textContent = on ? n.dataset.all : n.dataset.pinned; };
+  const start = (on, focus) => {
+    if (on) { find.value = ''; filter(); list(false); }
+    es.toggleAttribute('data-start', on);
+    menu.inert = !on;
+    if (on && focus) find.focus({ preventScroll: true });
+  };
+  find.addEventListener('input', filter);
+  find.addEventListener('keydown', (e) => { const f = e.key === 'Enter' && filter(); if (f) f.click(); });
+
+  // Écran de veille : la lune, puis un clic n'importe où pour revenir
+  const veil = document.getElementById('es-lock');
+  const lock = (on) => { es.toggleAttribute('data-lock', on); veil.inert = !on; };
+  veil.addEventListener('click', (e) => { if (!e.target.closest('button, input')) lock(false); });
+
+  // Dock : la formule de l'app (dock.rs) — base 46, agrandissement 1,55, portée 3,1 icônes, ancré sous la souris
+  const dock = document.getElementById('es-dock'), plate = dock.querySelector('.es-plate'), tip = dock.querySelector('.es-tip');
+  const items = [...dock.children].filter((n) => n !== plate && n !== tip).map((el) => ({ el, sep: el.classList.contains('es-sep'), g: el.hidden ? 0 : 1 }));
+  let mx = null, over = false, amp = 0, frame = 0, at = 0, base = 46;
+  const curve = (d, reach) => (d >= reach ? 0 : (Math.cos((Math.PI * d) / reach) + 1) / 2);
+  const layout = () => {
+    const w = W(), on = items.filter((i) => !i.el.hidden && !(small.matches && i.el.classList.contains('more') && !i.el.classList.contains('shown')));
+    const seps = on.filter((i) => i.sep).length;
+    const b = base = Math.min(46, Math.floor((w - 24) / (on.length - seps + seps * 0.3 + (on.length - 1) * 0.22 + 0.34)));
+    const big = Math.round(b * 1.55), pad = Math.round(b * 0.17), padV = Math.round(b * 0.25), gap = Math.round(b * 0.22), sw = Math.round(b * 0.3), reach = b * 3.1;
+    let x = 0;
+    for (const i of on) { i.rx = x; i.rw = (i.sep ? sw : b) * i.g; x += i.rw + gap * i.g; }
+    const restW = x - gap, rest0 = w / 2 - restW / 2;
+    let y = 0;
+    for (const i of on) {
+      i.s = i.sep ? i.rw : i.rw + (mx === null ? 0 : (big - b) * curve(Math.abs(mx - (rest0 + i.rx + b / 2)), reach) * amp * i.g);
+      i.at = y; y += i.s + gap * i.g;
+    }
+    const total = y - gap;
+    let o = w / 2 - total / 2;
+    if (mx !== null && amp > 0.001) { // le point sous la souris reste sous la souris
+      const u = mx - rest0;
+      let m = u;
+      if (u >= restW) m = total + (u - restW);
+      else if (u > 0) { const i = on.find((k) => u >= k.rx && u < k.rx + k.rw + gap * k.g) || on[on.length - 1]; m = i.at + Math.min(1, (u - i.rx) / (i.rw + gap * i.g)) * (i.s + gap * i.g); }
+      o = mx - m;
+    }
+    let hit = null;
+    for (const i of on) {
+      i.el.style.setProperty('--x', (o + i.at + (i.sep ? i.rw / 2 : 0)).toFixed(2));
+      if (i.sep) { i.el.style.setProperty('--g', i.g.toFixed(3)); continue; }
+      i.el.style.setProperty('--s', (i.s / 46).toFixed(4));
+      if (over && mx !== null && mx >= o + i.at - gap / 2 && mx < o + i.at + i.s + gap / 2) hit = i;
+    }
+    plate.style.setProperty('--px', (o - pad).toFixed(2));
+    plate.style.setProperty('--pw', (total + pad * 2).toFixed(2));
+    plate.style.setProperty('--ph', b + padV * 2);
+    tip.classList.toggle('on', !!hit && amp > 0.5 && !es.hasAttribute('data-start'));
+    if (hit) {
+      if (tip.textContent !== hit.el.dataset.n) tip.textContent = hit.el.dataset.n;
+      tip.style.setProperty('--x', (o + hit.at + hit.s / 2).toFixed(2));
+      tip.style.setProperty('--y', (16 + hit.s + 12).toFixed(2));
+    }
+  };
+  const step = (now) => {
+    const dt = Math.min(50, now - at || 16);
+    at = now;
+    amp += ((over ? 1 : 0) - amp) * (1 - Math.exp(-dt / (over ? 70 : 120)));
+    let busy = Math.abs((over ? 1 : 0) - amp) > 0.002;
+    if (!busy) amp = over ? 1 : 0;
+    for (const i of items) if (!i.el.hidden && i.g < 1) { i.g = Math.min(1, i.g + (1 - i.g) * (1 - Math.exp(-dt / 90)) + 0.002); busy = true; }
+    layout();
+    frame = busy ? requestAnimationFrame(step) : 0;
+  };
+  const wake = () => { if (!frame) { at = performance.now(); frame = requestAnimationFrame(step); } };
+  const track = (e) => {
+    if (e.pointerType === 'touch' || reduce) return;
+    const r = es.getBoundingClientRect();
+    mx = ((e.clientX - r.left) / r.width) * W();
+    over = true;
+    wake();
+  };
+  dock.addEventListener('pointermove', track);
+  dock.addEventListener('pointerleave', () => { over = false; wake(); });
+  function running(id) { // point blanc ; une appli pas épinglée arrive au bout du dock, comme dans l'app
+    const i = items.find((k) => k.el.dataset.app === id);
+    if (!i) return;
+    if (i.el.hidden) { i.el.hidden = false; i.g = 0.02; const s = items.find((k) => k.sep && 'extra' in k.el.dataset); if (s.el.hidden) { s.el.hidden = false; s.g = 0.02; } }
+    i.el.classList.add('shown');
+    wake();
+    setTimeout(() => i.el.classList.add('on'), 320);
   }
-}
-dock.addEventListener('mousemove', (e) => magnify(e.clientX));
-dock.addEventListener('mouseleave', () => magnify(null));
-for (const ic of icons) {
-  ic.addEventListener('click', () => {
-    ic.classList.remove('bounce');
-    void ic.offsetWidth;
-    ic.classList.add('bounce');
+  for (const id of ['chrome', 'discord', 'spotify']) dock.querySelector(`[data-app="${id}"]`).classList.add('on');
+  small.addEventListener('change', () => { layout(); clock(); });
+  layout();
+
+  // Clics
+  es.addEventListener('click', (e) => {
+    used = Date.now();
+    const b = e.target.closest('button');
+    const a = b && b.dataset.a, app = b && b.dataset.app;
+    if (a === 'open') show('x');
+    else if (a === 'mixer') { show('m'); if (e.detail === 0 || !isle.contains(b)) { inside = false; clearTimeout(away); away = setTimeout(() => { if (!inside) show('c'); }, 6000); } }
+    else if (a === 'back') show('x');
+    else if (a === 'play') play();
+    else if (a === 'prev') skip(-1);
+    else if (a === 'next') skip(1);
+    else if (a === 'fav') { favs.has(song) ? favs.delete(song) : favs.add(song); music(); }
+    else if (a === 'search') { start(!es.hasAttribute('data-start'), true); return; }
+    else if (a === 'all') list(!menu.classList.contains('all'));
+    else if (a === 'lock') { start(false); show('c'); lock(true); }
+    else if (app === 'start') { start(!es.hasAttribute('data-start'), matchMedia('(hover: hover)').matches); return; }
+    else if (app && app !== 'trash') running(app);
+    else if (b && b.dataset.open) { start(false); running(b.dataset.open); return; }
+    if (es.hasAttribute('data-start') && !menu.contains(e.target)) start(false);
+    if (!isle.contains(e.target) && !a && es.dataset.i !== 'c') show('c');
   });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') { start(false); lock(false); } });
+  document.addEventListener('pointerdown', (e) => { if (!es.contains(e.target)) { start(false); if (es.dataset.i !== 'c') show('c'); } });
+
+  // Widgets : à la souris, on les pose où l'on veut (grille de 8, comme dans l'app)
+  for (const w of all('.es-w')) {
+    w.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button || small.matches || e.target.closest('button, input')) return;
+      e.preventDefault();
+      const k = 1280 / es.clientWidth, x0 = +w.style.getPropertyValue('--x'), y0 = +w.style.getPropertyValue('--y'), cw = w.offsetWidth * k, ch = w.offsetHeight * k;
+      const place = (ev, grid) => {
+        const x = x0 + (ev.clientX - e.clientX) * k, y = y0 + (ev.clientY - e.clientY) * k, r = (v) => (grid ? Math.round((v - 4) / 8) * 8 + 4 : v);
+        w.style.setProperty('--x', Math.min(1280 - cw - 8, Math.max(8, r(x))));
+        w.style.setProperty('--y', Math.min(720 - ch - 8, Math.max(34, r(y))));
+      };
+      const move = (ev) => { used = Date.now(); w.classList.add('held'); place(ev); };
+      const up = (ev) => { w.removeEventListener('pointermove', move); if (w.classList.contains('held')) { w.classList.remove('held'); place(ev, true); w.parentNode.insertBefore(w, isle.parentNode.querySelector('.es-bar')); } };
+      w.setPointerCapture(e.pointerId);
+      w.addEventListener('pointermove', move);
+      w.addEventListener('pointerup', up, { once: true });
+      w.addEventListener('pointercancel', up, { once: true });
+    });
+  }
+
+  // Tant qu'on n'y touche pas, l'île s'ouvre et se range toute seule
+  let seen = false, hand = false;
+  new IntersectionObserver((s) => { seen = s[s.length - 1].isIntersecting; }, { threshold: 0.4 }).observe(es);
+  es.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') { hand = true; if (es.dataset.i !== 'c' && !inside) fold(); } });
+  es.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') { hand = false; used = Date.now(); } });
+  if (!reduce) setInterval(() => {
+    if (!seen || hand || Date.now() - used < 9000 || es.hasAttribute('data-start') || es.hasAttribute('data-lock') || es.contains(document.activeElement)) return;
+    show(es.dataset.i === 'c' ? 'x' : 'c');
+  }, 3400);
 }
 
 // ---------- Apparition au défilement ----------

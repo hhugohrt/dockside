@@ -8,7 +8,7 @@ module.exports = {
  'ss.q': '<b>¿Windows muestra una alerta?</b> <u>Haz clic aquí para saber por qué</u>',
  'ss.a': 'Es normal en una app reciente que aún no está firmada: Windows no la conoce. En la pantalla azul, haz clic en <b>Más información</b> y luego en <b>Ejecutar de todas formas</b>. Si tu navegador duda, elige <b>Conservar</b>. Si habla de un virus, no lo fuerces: <a href="{{SECURITY}}">lee nuestra página de Seguridad</a>.',
  'demo.kicker': 'Vista previa en directo', 'demo.title': 'Pruébalo, <em>aquí mismo.</em>',
- 'w.weather': 'Nublado<br>Máx.: 9° Mín.: 1°', 'w.day': 'SÁBADO', 'w.cal': 'Sin eventos hoy', 'demo.hint': 'Pasa el ratón por el dock, haz clic en un icono',
+'demo.hint': "<span class='m'>Todo funciona: pasa el ratón por la isla y el dock, haz clic en el cohete, mueve los widgets.</span><span class='t'>Todo funciona: toca la isla, el cohete o la luna.</span>",
  'feat.kicker': 'Funciones', 'feat.title': 'Tres cosas, <em>bien hechas.</em>',
  'f1.t': 'El dock', 'f1.p': 'Tus apps crecen bajo el cursor, rebotan al abrirse y un punto indica cuáles están en marcha. Se aparta cuando una ventana pasa a pantalla completa y vuelve en cuanto tocas el borde inferior.',
  'f2.t': 'Los widgets', 'f2.p': 'Más de veinte: tiempo, música, calendario, fotos, notas, bolsa, temporizador, accesos directos… Arrástralos donde quieras y las guías los alinean solas. Tres estilos: cristal, claro u oscuro.',

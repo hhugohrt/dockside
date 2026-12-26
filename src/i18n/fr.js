@@ -57,10 +57,9 @@ module.exports = {
  "hero.meta": "Version {{VER}} · Windows 10 et 11 · {{MB}} Mo à télécharger · Installation en un clic",
  "demo.kicker": "Aperçu en direct",
  "demo.title": "Essaie-le, <em>ici même.</em>",
- "demo.hint": "Passe la souris sur le dock, clique sur une icône",
- "w.weather": "Nuageux<br>H : 9° B : 1°",
- "w.day": "SAMEDI",
- "w.cal": "Aucun événement aujourd'hui",
+ "demo.hint": "<span class='m'>Tout marche : survole l’île et le dock, clique sur la fusée, déplace les widgets.</span><span class='t'>Tout marche : touche l’île, la fusée ou la lune.</span>",
+
+
  "feat.kicker": "Fonctions",
  "feat.title": "Trois choses, <em>bien faites.</em>",
  "f1.t": "Le dock",

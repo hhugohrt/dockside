@@ -8,7 +8,7 @@ module.exports = {
  'ss.q': '<b>Windows mostra un avviso?</b> <u>Clicca qui per capire perché</u>',
  'ss.a': 'È normale per un\'app recente e non ancora firmata: Windows non la conosce. Nella schermata blu, clicca su <b>Ulteriori informazioni</b> e poi su <b>Esegui comunque</b>. Se il browser esita, scegli <b>Mantieni</b>. Se parla di virus, non forzare: <a href="{{SECURITY}}">leggi la nostra pagina Sicurezza</a>.',
  'demo.kicker': 'Anteprima dal vivo', 'demo.title': 'Provalo, <em>proprio qui.</em>',
- 'w.weather': 'Nuvoloso<br>Max: 9° Min: 1°', 'w.day': 'SABATO', 'w.cal': 'Nessun evento oggi', 'demo.hint': "Passa il mouse sul dock, clicca un'icona",
+'demo.hint': "<span class='m'>Funziona tutto: passa sull’isola e sul dock, clicca il razzo, sposta i widget.</span><span class='t'>Funziona tutto: tocca l’isola, il razzo o la luna.</span>",
  'feat.kicker': 'Funzioni', 'feat.title': 'Tre cose, <em>fatte bene.</em>',
  'f1.t': 'Il dock', 'f1.p': "Le app si ingrandiscono sotto il cursore, rimbalzano all'apertura e un punto mostra quelle in esecuzione. Si fa da parte quando una finestra va a schermo intero e torna appena tocchi il bordo inferiore.",
  'f2.t': 'I widget', 'f2.p': 'Più di venti: meteo, musica, calendario, foto, note, borsa, timer, scorciatoie… Trascinali dove vuoi e le guide li allineano da sole. Tre stili: vetro, chiaro o scuro.',

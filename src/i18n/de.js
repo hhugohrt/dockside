@@ -8,7 +8,7 @@ module.exports = {
  'ss.q': '<b>Windows zeigt eine Warnung?</b> <u>Klick hier, um zu verstehen, warum</u>',
  'ss.a': 'Das ist normal bei einer neuen App, die noch nicht signiert ist: Windows kennt sie nicht. Klick auf dem blauen Bildschirm auf <b>Weitere Informationen</b> und dann auf <b>Trotzdem ausführen</b>. Zögert dein Browser, wähle <b>Beibehalten</b>. Spricht er von einem Virus, erzwinge nichts: <a href="{{SECURITY}}">Lies unsere Sicherheitsseite</a>.',
  'demo.kicker': 'Live-Vorschau', 'demo.title': 'Probier es aus, <em>genau hier.</em>',
- 'w.weather': 'Bewölkt<br>H: 9° T: 1°', 'w.day': 'SAMSTAG', 'w.cal': 'Heute keine Termine', 'demo.hint': 'Fahr über das Dock, klick auf ein Symbol',
+'demo.hint': "<span class='m'>Alles funktioniert: Fahr über Insel und Dock, klick auf die Rakete, verschieb die Widgets.</span><span class='t'>Alles funktioniert: Tipp auf die Insel, die Rakete oder den Mond.</span>",
  'feat.kicker': 'Funktionen', 'feat.title': 'Drei Dinge, <em>richtig gemacht.</em>',
  'f1.t': 'Das Dock', 'f1.p': 'Apps wachsen unter dem Mauszeiger, hüpfen beim Start und ein Punkt zeigt, was läuft. Bei Vollbildfenstern tritt es zur Seite und kommt zurück, sobald du den unteren Rand berührst.',
  'f2.t': 'Die Widgets', 'f2.p': 'Mehr als zwanzig: Wetter, Musik, Kalender, Fotos, Notizen, Börse, Timer, Verknüpfungen… Zieh sie, wohin du willst, Hilfslinien richten sie automatisch aus. Drei Stile: Glas, hell oder dunkel.',
