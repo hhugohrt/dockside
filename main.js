@@ -283,6 +283,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     used = Date.now();
     const b = e.target.closest('button');
     const a = b && b.dataset.a, app = b && b.dataset.app;
+    if (es.dataset.i !== 'c' && a !== 'mixer' && !isle.contains(e.target)) show('c'); // un clic ailleurs range l'île
     if (a === 'open') show('x');
     else if (a === 'mixer') { show('m'); if (e.detail === 0 || !isle.contains(b)) { inside = false; clearTimeout(away); away = setTimeout(() => { if (!inside) show('c'); }, 6000); } }
     else if (a === 'back') show('x');
@@ -297,7 +298,6 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     else if (app && app !== 'trash') running(app);
     else if (b && b.dataset.open) { start(false); running(b.dataset.open); return; }
     if (es.hasAttribute('data-start') && !menu.contains(e.target)) start(false);
-    if (!isle.contains(e.target) && !a && es.dataset.i !== 'c') show('c');
   });
   addEventListener('keydown', (e) => { if (e.key === 'Escape') { start(false); lock(false); } });
   document.addEventListener('pointerdown', (e) => { if (!es.contains(e.target)) { start(false); if (es.dataset.i !== 'c') show('c'); } });
