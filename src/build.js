@@ -155,6 +155,21 @@ const DESKS = [[1919, 1079], [1918, 1198], [1916, 1074], [1919, 1072], [1920, 10
 const DESK_ALT = { en: 'Windows desktop customized with Grwoth Interface, example', fr: 'Bureau Windows personnalisé avec Grwoth Interface, exemple', es: 'Escritorio de Windows personalizado con Grwoth Interface, ejemplo', it: 'Desktop Windows personalizzato con Grwoth Interface, esempio', de: 'Mit Grwoth Interface angepasster Windows-Desktop, Beispiel', zh: '用 Grwoth Interface 定制的 Windows 桌面，示例' };
 const desks = (l) => DESKS.map(([w, h], i) => `<button type="button" class="desk" style="aspect-ratio:${w}/${h}"><img src="/desks/${i + 1}-s.webp" srcset="/desks/${i + 1}-s.webp 1000w, /desks/${i + 1}.webp ${w}w" sizes="(max-width: 900px) 86vw, 900px" width="${w}" height="${h}" loading="lazy" decoding="async" draggable="false" alt="${DESK_ALT[l]} ${i + 1}"></button>`).join('');
 
+// Écran de veille : vraies captures de l'app (morceaux et paroles inventés), une série par langue, dans veille/
+const VEILLE_ALT = { en: 'Grwoth Interface screensaver with music', fr: "Écran de veille de Grwoth Interface avec la musique", es: 'Salvapantallas de Grwoth Interface con música', it: 'Salvaschermo di Grwoth Interface con la musica', de: 'Bildschirmschoner von Grwoth Interface mit Musik', zh: 'Grwoth Interface 音乐屏保' };
+const VEILLE_LYR = { en: 'Lyrics', fr: 'Paroles', es: 'Letra', it: 'Testo', de: 'Songtext', zh: '歌词' };
+const VEILLE_SONGS = [['vague', { fr: 'Grande marée' }, 'High Tide'], ['silhouette', { fr: 'Contre-jour' }, 'Backlight']];
+const veille = (l) => {
+  const img = (s, m, first) => {
+    const f = '/veille/' + s + '-' + m + '-' + l, set = f + '-s.webp 1100w, ' + f + '.webp 1920w';
+    const alt = VEILLE_ALT[l] + (m === 'paroles' ? ' – ' + VEILLE_LYR[l] : '');
+    // Les trois autres ne se chargent qu'en approchant (main.js)
+    return '<img' + (first ? ' class="on" src="' + f + '-s.webp" srcset="' + set + '" loading="lazy"' : ' data-src="' + f + '-s.webp" data-set="' + set + '" aria-hidden="true"') + ' data-k="' + s + '-' + m + '" sizes="(max-width: 1160px) 100vw, 1120px" width="1920" height="1080" decoding="async" draggable="false" alt="' + alt + '">';
+  };
+  const songs = VEILLE_SONGS.map(([s, t, en], i) => '<button type="button" data-song="' + s + '" aria-pressed="' + (i === 0) + '" aria-label="' + (t[l] || en) + '"><img src="/veille/' + s + '.webp" width="160" height="160" loading="lazy" alt=""></button>').join('');
+  return '<div class="vl-screen" id="vl">' + VEILLE_SONGS.map(([s], i) => img(s, 'musique', i === 0) + img(s, 'paroles', false)).join('') + '</div><div class="vl-bar"><div class="vl-songs">' + songs + '</div><button type="button" class="vl-lyr" id="vl-lyr" aria-pressed="false">' + VEILLE_LYR[l] + '</button></div>';
+};
+
 function page(l, reviews) {
   let h = translate(template, l);
   h = h.replace('<!--HEAD-->', head(l, { title: META[l].title, desc: META[l].desc, url: home(l), alt: home, type: 'website', ld: homeLd(l, reviews), ogTitle: META[l].og }));
@@ -162,7 +177,7 @@ function page(l, reviews) {
   // Bandeau du haut : initiales des derniers utilisateurs qui ont laissé un avis (vrais utilisateurs)
   const GRAD = ['#ff9f0a,#ff375f', '#0a84ff,#5e5ce6', '#30d158,#0a84ff'];
   const faces = reviews.filter((r) => r.name && r.name.trim()).slice(0, 2).map((r, i) => '<b style="background:linear-gradient(135deg,' + GRAD[i % 3] + ')">' + [...r.name.trim()][0].toUpperCase().replace(/[<>&"]/g, '') + '</b>').join('');
-  h = h.replace('<!--FACES-->', faces).replace('<!--DESKS-->', desks(l));
+  h = h.replace('<!--FACES-->', faces).replace('<!--DESKS-->', desks(l)).replace('<!--VEILLE-->', () => veille(l));
   h = h.replace(/href="#" data-dl/g, `href="${DOWNLOAD_URL}" data-dl`);
   h = h.replace(/\?v=\d+/g, '?v=' + V);
   return fill(h, l);
