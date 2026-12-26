@@ -17,6 +17,9 @@ const UI = {
   wait: { en: 'You just posted a review. Try again in a minute.', fr: 'Tu viens de publier un avis. Réessaie dans une minute.', es: 'Acabas de publicar una reseña. Inténtalo en un minuto.', it: 'Hai appena pubblicato una recensione. Riprova tra un minuto.', de: 'Du hast gerade bewertet. Versuch es in einer Minute erneut.', zh: '你刚发布过评价，请一分钟后再试。' },
   text: { en: 'Write a few words.', fr: 'Écris quelques mots.', es: 'Escribe unas palabras.', it: 'Scrivi qualche parola.', de: 'Schreib ein paar Worte.', zh: '请写几句话。' },
   err: { en: 'Something went wrong. Try again.', fr: 'Un problème est survenu. Réessaie.', es: 'Algo salió mal. Inténtalo de nuevo.', it: 'Si è verificato un problema. Riprova.', de: 'Etwas ist schiefgelaufen. Versuch es erneut.', zh: '出了点问题，请重试。' },
+  prev: { en: 'Previous', fr: 'Précédent', es: 'Anterior', it: 'Precedente', de: 'Zurück', zh: '上一张' },
+  next: { en: 'Next', fr: 'Suivant', es: 'Siguiente', it: 'Successivo', de: 'Weiter', zh: '下一张' },
+  close: { en: 'Close', fr: 'Fermer', es: 'Cerrar', it: 'Chiudi', de: 'Schließen', zh: '关闭' },
   net: { en: 'Connection problem. Try again.', fr: 'Problème de connexion. Réessaie.', es: 'Problema de conexión. Inténtalo de nuevo.', it: 'Problema di connessione. Riprova.', de: 'Verbindungsproblem. Versuch es erneut.', zh: '网络问题，请重试。' },
 };
 const t = (k) => UI[k][LANG] || UI[k].en;
@@ -187,6 +190,73 @@ for (const det of document.querySelectorAll('.faq details, .ss-note')) {
     };
   });
 }
+
+// ---------- Bureaux des utilisateurs : on fait défiler, un clic agrandit ----------
+(() => {
+  const track = document.getElementById('desk-track'), count = document.getElementById('desk-n');
+  const prev = document.getElementById('desk-prev'), next = document.getElementById('desk-next');
+  const desks = [...track.children];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let at = -1;
+  const middle = (d) => d.offsetLeft + d.offsetWidth / 2 - track.clientWidth / 2;
+  function mark() {
+    let best = 0;
+    desks.forEach((d, i) => { if (Math.abs(middle(d) - track.scrollLeft) < Math.abs(middle(desks[best]) - track.scrollLeft)) best = i; });
+    if (best === at) return;
+    at = best;
+    desks.forEach((d, i) => d.classList.toggle('on', i === at));
+    count.textContent = at + 1 + ' / ' + desks.length;
+    prev.disabled = !at;
+    next.disabled = at === desks.length - 1;
+  }
+  const go = (i) => { const d = desks[Math.max(0, Math.min(desks.length - 1, i))]; track.scrollTo({ left: middle(d), behavior: calm ? 'auto' : 'smooth' }); };
+  let wait = 0;
+  track.addEventListener('scroll', () => { if (!wait) wait = requestAnimationFrame(() => { wait = 0; mark(); }); }, { passive: true });
+  addEventListener('resize', () => { const d = desks[at]; if (d) track.scrollLeft = middle(d); });
+  prev.addEventListener('click', () => go(at - 1));
+  next.addEventListener('click', () => go(at + 1));
+  mark();
+
+  // En grand : par-dessus la page, avec les flèches du clavier aussi
+  const view = document.getElementById('desk-view'), pan = view.querySelector('.desk-pan'), img = pan.querySelector('img');
+  const bPrev = view.querySelector('.prev'), bNext = view.querySelector('.next'), bClose = view.querySelector('.desk-close');
+  for (const [b, k] of [[prev, 'prev'], [next, 'next'], [bPrev, 'prev'], [bNext, 'next'], [bClose, 'close']]) b.setAttribute('aria-label', t(k));
+  let big = 0;
+  function put(i, way) {
+    big = i;
+    const s = desks[i].querySelector('img');
+    img.width = s.getAttribute('width'); img.height = s.getAttribute('height');
+    img.src = '/desks/' + (i + 1) + '.webp'; img.alt = s.alt;
+    img.style.backgroundImage = 'url("' + s.currentSrc + '")';
+    pan.scrollLeft = 0;
+    bPrev.disabled = !i;
+    bNext.disabled = i === desks.length - 1;
+    if (!calm) img.animate(way ? [{ opacity: 0, transform: 'translateX(' + way * 40 + 'px)' }, { opacity: 1, transform: 'none' }] : [{ opacity: 0, transform: 'scale(0.94)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+  }
+  const step = (n) => { const i = big + n; if (i >= 0 && i < desks.length) put(i, n); };
+  let leaving = false;
+  function shut() {
+    if (leaving) return;
+    leaving = true;
+    const end = () => { leaving = false; view.close(); document.documentElement.classList.remove('desk-open'); track.scrollLeft = middle(desks[big]); desks[big].focus({ preventScroll: true }); };
+    if (calm) return end();
+    view.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: 'ease', fill: 'forwards' }).onfinish = (e) => { end(); e.target.cancel(); };
+    img.animate([{ transform: 'none' }, { transform: 'scale(0.96)' }], { duration: 220, easing: 'ease' });
+  }
+  desks.forEach((d, i) => d.addEventListener('click', () => {
+    if (i !== at) return go(i);
+    view.showModal();
+    document.documentElement.classList.add('desk-open');
+    if (!calm) view.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease' });
+    put(i, 0);
+  }));
+  bPrev.addEventListener('click', () => step(-1));
+  bNext.addEventListener('click', () => step(1));
+  bClose.addEventListener('click', shut);
+  view.addEventListener('click', (e) => { if (e.target === view || e.target === pan) shut(); });
+  view.addEventListener('cancel', (e) => { e.preventDefault(); shut(); });
+  view.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') step(-1); else if (e.key === 'ArrowRight') step(1); });
+})();
 
 // ---------- Avis : donnés depuis l'app (un par PC), affichés ici ----------
 (() => {

@@ -150,6 +150,11 @@ function write(rel, html) {
   fs.writeFileSync(f, html);
 }
 
+// Bureaux des utilisateurs : [largeur, hauteur] de desks/N.webp (grande) ; desks/N-s.webp fait 1000 px de large
+const DESKS = [[1919, 1079], [1918, 1198], [1916, 1074], [1919, 1072], [1920, 1080], [1918, 1078], [1919, 1079], [1920, 1080], [1365, 767], [1920, 1080], [1919, 1079]];
+const DESK_ALT = { en: 'Windows desktop customized with Grwoth Interface, example', fr: 'Bureau Windows personnalisé avec Grwoth Interface, exemple', es: 'Escritorio de Windows personalizado con Grwoth Interface, ejemplo', it: 'Desktop Windows personalizzato con Grwoth Interface, esempio', de: 'Mit Grwoth Interface angepasster Windows-Desktop, Beispiel', zh: '用 Grwoth Interface 定制的 Windows 桌面，示例' };
+const desks = (l) => DESKS.map(([w, h], i) => `<button type="button" class="desk" style="aspect-ratio:${w}/${h}"><img src="/desks/${i + 1}-s.webp" srcset="/desks/${i + 1}-s.webp 1000w, /desks/${i + 1}.webp ${w}w" sizes="(max-width: 900px) 86vw, 900px" width="${w}" height="${h}" loading="lazy" decoding="async" draggable="false" alt="${DESK_ALT[l]} ${i + 1}"></button>`).join('');
+
 function page(l, reviews) {
   let h = translate(template, l);
   h = h.replace('<!--HEAD-->', head(l, { title: META[l].title, desc: META[l].desc, url: home(l), alt: home, type: 'website', ld: homeLd(l, reviews), ogTitle: META[l].og }));
@@ -157,7 +162,7 @@ function page(l, reviews) {
   // Bandeau du haut : initiales des derniers utilisateurs qui ont laissé un avis (vrais utilisateurs)
   const GRAD = ['#ff9f0a,#ff375f', '#0a84ff,#5e5ce6', '#30d158,#0a84ff'];
   const faces = reviews.filter((r) => r.name && r.name.trim()).slice(0, 2).map((r, i) => '<b style="background:linear-gradient(135deg,' + GRAD[i % 3] + ')">' + [...r.name.trim()][0].toUpperCase().replace(/[<>&"]/g, '') + '</b>').join('');
-  h = h.replace('<!--FACES-->', faces);
+  h = h.replace('<!--FACES-->', faces).replace('<!--DESKS-->', desks(l));
   h = h.replace(/href="#" data-dl/g, `href="${DOWNLOAD_URL}" data-dl`);
   h = h.replace(/\?v=\d+/g, '?v=' + V);
   return fill(h, l);

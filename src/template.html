@@ -9,6 +9,7 @@
   <a class="brand" href="{{HOME}}"><img src="/g-white.png" alt="" width="20" height="20"><span>Grwoth</span></a>
   <nav class="nav-pill" aria-label="Main">
     <a href="{{HOME}}#demo" data-i18n="nav.demo">Preview</a>
+    <a href="{{HOME}}#desks" data-i18n="nav.desks">Examples</a>
     <a href="{{HOME}}#features" data-i18n="nav.features">Features</a>
     <a href="{{HOME}}#install" data-i18n="nav.install">Install</a>
     <a href="{{HOME}}#reviews" data-i18n="nav.reviews">Reviews</a>
@@ -103,6 +104,25 @@
     </div>
     <p class="hint" data-i18n="demo.hint">Hover the dock, click an icon</p>
   </section>
+
+  <!-- ---------- Bureaux des utilisateurs (images : desks/, liste : DESKS dans build.js) ---------- -->
+  <section class="desks" id="desks">
+    <p class="kicker" data-i18n="desk.kicker">Their desktops</p>
+    <h2 data-i18n="desk.title">What people <em>made with it.</em></h2>
+    <div class="desk-track" id="desk-track"><!--DESKS--></div>
+    <div class="desk-bar">
+      <button type="button" id="desk-prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+      <span id="desk-n" aria-live="polite"></span>
+      <button type="button" id="desk-next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+    <p class="desk-share"><a href="https://discord.gg/MRhg8Vqnat" target="_blank" rel="noopener" data-i18n="desk.share">Show yours on Discord</a></p>
+  </section>
+  <dialog class="desk-view" id="desk-view">
+    <div class="desk-pan"><img alt=""></div>
+    <button type="button" class="desk-close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <button type="button" class="desk-go prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+    <button type="button" class="desk-go next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+  </dialog>
 
   <!-- ---------- Features ---------- -->
   <section class="features" id="features">
