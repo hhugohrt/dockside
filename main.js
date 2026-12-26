@@ -194,6 +194,9 @@ for (const det of document.querySelectorAll('.faq details, .ss-note')) {
   const grid = document.getElementById('rev-grid');
   const empty = document.getElementById('rev-empty');
   const sum = document.getElementById('rev-sum');
+  const more = document.getElementById('rev-more');
+  // Quelques avis d'abord, la suite avec « Voir plus » (6 et 12 : lignes pleines sur 2 ou 3 colonnes)
+  let shown = 6;
   const starsHtml = (n) => '<span class="stars">' + '★'.repeat(n) + '<span class="off">' + '★'.repeat(5 - n) + '</span></span>';
   let reviews = [];
   window.renderReviews = () => {
@@ -204,9 +207,14 @@ for (const det of document.querySelectorAll('.faq details, .ss-note')) {
     const avg = reviews.reduce((a, r) => a + r.rating, 0) / reviews.length;
     sum.innerHTML = '<b>' + avg.toFixed(1).replace('.', ['fr', 'es', 'it', 'de'].includes(LANG) ? ',' : '.') + '</b>' + starsHtml(Math.round(avg)) +
       '<span>' + reviews.length + ' ' + t('review')[reviews.length > 1 ? 1 : 0] + '</span>';
-    for (const r of reviews) {
+    addCards(0);
+  };
+  function addCards(from) {
+    more.hidden = reviews.length <= shown;
+    reviews.slice(from, shown).forEach((r, i) => {
       const card = document.createElement('article');
       card.className = 'rev-card';
+      card.style.animationDelay = i * 25 + 'ms';
       card.innerHTML = starsHtml(r.rating);
       const p = document.createElement('p');
       p.textContent = r.text;
@@ -241,8 +249,9 @@ for (const det of document.querySelectorAll('.faq details, .ss-note')) {
         card.append(rp);
       }
       grid.append(card);
-    }
-  };
+    });
+  }
+  more.addEventListener('click', () => { const from = shown; shown += 12; addCards(from); });
   fetch(API).then((r) => (r.ok ? r.json() : [])).then((list) => { reviews = Array.isArray(list) ? list : []; window.renderReviews(); }).catch(() => {});
 
 })();

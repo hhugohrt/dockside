@@ -7,6 +7,7 @@ module.exports = {
  "rev.kicker": "Avis",
  "rev.title": "Ce qu'ils <em>en pensent.</em>",
  "rev.empty": "Pas encore d'avis. Sois le premier à dire ce que tu en penses.",
+ "rev.more": "Voir plus",
  "rev.only": "Les avis se donnent depuis l'app Grwoth Interface, un par PC.",
  "rev.avg": "sur 5",
  "rev.count": "avis",

@@ -30,6 +30,7 @@ module.exports = {
  's3': '<b>Listo.</b> El dock aparece abajo. Clic derecho para los ajustes, <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>W</kbd> para editar los widgets.',
  'rev.kicker': 'Reseñas', 'rev.title': 'Lo que <em>opinan.</em>',
  'rev.empty': 'Aún no hay reseñas. Sé el primero en dar tu opinión.',
+ 'rev.more': 'Ver más',
  'rev.only': 'Las reseñas se dejan desde la app Grwoth Interface, una por PC.',
  'faq.kicker': 'Preguntas', 'faq.title': 'Tus preguntas, <em>respondidas.</em>',
  'q1': '¿De verdad es gratis?', 'a1': 'Sí. Sin suscripción, sin cuenta y sin anuncios.',

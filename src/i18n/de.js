@@ -30,6 +30,7 @@ module.exports = {
  's3': '<b>Fertig.</b> Das Dock erscheint unten. Rechtsklick für die Einstellungen, <kbd>Strg</kbd> <kbd>Alt</kbd> <kbd>W</kbd> zum Bearbeiten der Widgets.',
  'rev.kicker': 'Bewertungen', 'rev.title': 'Was andere <em>sagen.</em>',
  'rev.empty': 'Noch keine Bewertungen. Sei der Erste, der seine Meinung sagt.',
+ 'rev.more': 'Mehr anzeigen',
  'rev.only': 'Bewertungen werden in der App Grwoth Interface abgegeben, eine pro PC.',
  'faq.kicker': 'Fragen', 'faq.title': 'Deine Fragen, <em>beantwortet.</em>',
  'q1': 'Ist es wirklich kostenlos?', 'a1': 'Ja. Kein Abo, kein Konto, keine Werbung.',

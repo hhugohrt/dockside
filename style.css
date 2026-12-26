@@ -454,6 +454,9 @@ footer a.mail:hover, .faq a:hover { border-color: var(--fg); }
 .ss-note[open] summary svg.chev { transform: rotate(180deg); }
 
 /* ---------- Menu des langues ---------- */
+.nav-discord { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 999px; border: 1px solid var(--line); background: rgba(28, 28, 30, 0.72); color: var(--fg); transition: background 0.25s, border-color 0.25s, transform 0.25s var(--ease); }
+.nav-discord:hover { background: #5865f2; border-color: #5865f2; color: #fff; transform: scale(1.06); }
+.nav-discord svg { width: 19px; height: 19px; fill: currentColor; }
 .lang-menu { position: relative; }
 .lang-menu summary {
   list-style: none; cursor: pointer; display: flex; align-items: center; gap: 5px;
@@ -551,13 +554,14 @@ section.more { max-width: 1120px; margin: 0 auto; padding: clamp(100px, 13vw, 17
 .avis-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
 .avis-static { flex: 1; min-width: 0; columns: 3 300px; column-gap: 18px; }
 .avis-static .rev-card { break-inside: avoid; margin-bottom: 18px; }
-.avis-col .rev-card { animation: avis-in 0.5s var(--ease) both; }
+.avis-col .rev-card, .rev-grid .rev-card { animation: avis-in 0.5s var(--ease) both; }
 .avis .rev-who b { overflow-wrap: anywhere; }
 .avis .rev-who i { flex: none; }
 .avis .rev-who span { white-space: nowrap; }
 @keyframes avis-in { from { opacity: 0; transform: translateY(12px); } }
 .avis-none { flex: 1; text-align: center; color: var(--mute); padding: 60px 0; }
 .avis-more { margin-top: 32px; }
+.rev-more:not([hidden]) { display: block; margin: 32px auto 0; }
 .avis-give { display: flex; flex-direction: column; align-items: center; gap: 20px; padding: clamp(90px, 12vw, 150px) 20px clamp(80px, 10vw, 120px); text-align: center; }
 .avis-give h2 { margin: 0; }
 .avis-give p { margin: 0 0 10px; max-width: 460px; color: var(--mute2); font-size: 17px; }
@@ -569,7 +573,7 @@ section.more { max-width: 1120px; margin: 0 auto; padding: clamp(100px, 13vw, 17
   .avis-note { justify-content: center; }
   .avis-bars button { min-height: 40px; }
 }
-@media (prefers-reduced-motion: reduce) { .avis-col .rev-card { animation: none; } .avis-bars u { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .avis-col .rev-card, .rev-grid .rev-card { animation: none; } .avis-bars u { transition: none; } }
 
 /* Page Sécurité */
 .sec-cmd { margin: 18px 0; padding: 16px 18px; border-radius: 14px; background: var(--glass); border: 1px solid var(--line); overflow-x: auto; color: var(--fg); font-size: 14px; }
