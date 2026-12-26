@@ -326,6 +326,57 @@ for (const det of document.querySelectorAll('.faq details, .ss-note')) {
   new IntersectionObserver((s, o) => { if (s.some((x) => x.isIntersecting)) { o.disconnect(); load(); } }, { rootMargin: '500px 0px' }).observe(box);
 })();
 
+// ---------- Envoi vers le téléphone : une seule horloge, l'étape se déduit du temps ----------
+(() => {
+  const box = document.getElementById('sd'), play = box.querySelector('.sd-play');
+  const steps = [...document.querySelectorAll('.sd-steps button')];
+  // Début de chaque étape de l'illustration (ms), puis fin de la boucle
+  const AT = [0, 950, 3000, 4800, 6500, 9300, 13200];
+  // Les trois étapes écrites : 1-2, 3-4, 5-6
+  const PART = [0, AT[2], AT[4], AT[6]];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let t = 0, last = 0, raf = 0, seen = false, on = !still;
+  function show() {
+    let p = 6;
+    while (p > 1 && t < AT[p - 1]) p--;
+    if (box.dataset.p !== String(p)) box.dataset.p = p;
+    const k = t < PART[1] ? 0 : t < PART[2] ? 1 : 2;
+    steps.forEach((b, i) => {
+      if ((i === k) !== b.hasAttribute('aria-current')) b.toggleAttribute('aria-current', i === k);
+      if (i === k) b.style.setProperty('--w', still ? 1 : ((t - PART[k]) / (PART[k + 1] - PART[k])).toFixed(4));
+    });
+  }
+  function tick(now) {
+    // Onglet revenu au premier plan : on reprend où on en était
+    t += Math.min(now - last, 100);
+    last = now;
+    if (t >= AT[6]) t = 0;
+    show();
+    raf = requestAnimationFrame(tick);
+  }
+  function run() {
+    const go = on && seen;
+    if (go && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+    if (!go && raf) { cancelAnimationFrame(raf); raf = 0; }
+  }
+  steps.forEach((b, i) => b.addEventListener('click', () => {
+    // Sans animation : on montre directement la fin de l'étape
+    t = still || !on ? [AT[1], AT[3], AT[5]][i] : PART[i];
+    show();
+  }));
+  play.addEventListener('click', () => {
+    on = !on;
+    play.classList.toggle('off', !on);
+    play.setAttribute('aria-label', on ? box.dataset.pause : box.dataset.play);
+    run();
+  });
+  if (still) { t = AT[4]; show(); return; }
+  play.hidden = false;
+  show();
+  box.classList.add('live');
+  new IntersectionObserver((s) => { seen = s[s.length - 1].isIntersecting; run(); }, { threshold: 0.3 }).observe(box.querySelector('.sd-stage'));
+})();
+
 // ---------- Avis : donnés depuis l'app (un par PC), affichés ici ----------
 (() => {
   const API = 'https://grwoth-avis.netlify.app/api/reviews';

@@ -174,7 +174,7 @@ function page(l, reviews) {
   // Bandeau du haut : initiales des derniers utilisateurs qui ont laissé un avis (vrais utilisateurs)
   const GRAD = ['#ff9f0a,#ff375f', '#0a84ff,#5e5ce6', '#30d158,#0a84ff'];
   const faces = reviews.filter((r) => r.name && r.name.trim()).slice(0, 2).map((r, i) => '<b style="background:linear-gradient(135deg,' + GRAD[i % 3] + ')">' + [...r.name.trim()][0].toUpperCase().replace(/[<>&"]/g, '') + '</b>').join('');
-  h = h.replace('<!--FACES-->', faces).replace('<!--DESKS-->', desks(l)).replace('<!--VEILLE-->', () => veille(l));
+  h = h.replace('<!--FACES-->', faces).replace('<!--DESKS-->', desks(l)).replace('<!--VEILLE-->', () => veille(l)).replace('<!--ENVOI-->', () => require('./envoi').html(l));
   h = h.replace(/href="#" data-dl/g, `href="${DOWNLOAD_URL}" data-dl`);
   h = h.replace(/\?v=\d+/g, '?v=' + V);
   return fill(h, l);
