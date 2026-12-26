@@ -1,0 +1,12 @@
+Grwoth Interface - (c) 2026 Grwoth. All rights reserved.
+
+Grwoth Interface is free to install and use, at home or at work.
+You may not sell it, offer a modified copy of it, or redistribute the installer
+on another site or bundled with other software without written permission.
+
+This summary goes with the full terms: https://grwoth.io/terms/
+Open-source components keep their own licenses: https://grwoth.io/licenses/
+
+The software is provided "as is", without warranty, as far as the law allows.
+Nothing here limits the rights the law gives you as a consumer.
+Contact: hello@grwoth.io

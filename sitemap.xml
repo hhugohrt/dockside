@@ -234,4 +234,112 @@
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://grwoth.io/zh/reviews/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://grwoth.io/reviews/"/>
   </url>
+  <url>
+    <loc>https://grwoth.io/security/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://grwoth.io/security/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://grwoth.io/fr/securite/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://grwoth.io/es/seguridad/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://grwoth.io/it/sicurezza/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://grwoth.io/de/sicherheit/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://grwoth.io/zh/anquan/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://grwoth.io/security/"/>
+  </url>
+  <url>
+    <loc>https://grwoth.io/fr/securite/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://grwoth.io/security/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://grwoth.io/fr/securite/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://grwoth.io/es/seguridad/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://grwoth.io/it/sicurezza/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://grwoth.io/de/sicherheit/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://grwoth.io/zh/anquan/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://grwoth.io/security/"/>
+  </url>
+  <url>
+    <loc>https://grwoth.io/es/seguridad/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://grwoth.io/security/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://grwoth.io/fr/securite/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://grwoth.io/es/seguridad/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://grwoth.io/it/sicurezza/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://grwoth.io/de/sicherheit/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://grwoth.io/zh/anquan/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://grwoth.io/security/"/>
+  </url>
+  <url>
+    <loc>https://grwoth.io/it/sicurezza/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://grwoth.io/security/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://grwoth.io/fr/securite/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://grwoth.io/es/seguridad/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://grwoth.io/it/sicurezza/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://grwoth.io/de/sicherheit/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://grwoth.io/zh/anquan/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://grwoth.io/security/"/>
+  </url>
+  <url>
+    <loc>https://grwoth.io/de/sicherheit/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://grwoth.io/security/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://grwoth.io/fr/securite/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://grwoth.io/es/seguridad/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://grwoth.io/it/sicurezza/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://grwoth.io/de/sicherheit/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://grwoth.io/zh/anquan/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://grwoth.io/security/"/>
+  </url>
+  <url>
+    <loc>https://grwoth.io/zh/anquan/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://grwoth.io/security/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://grwoth.io/fr/securite/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://grwoth.io/es/seguridad/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://grwoth.io/it/sicurezza/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://grwoth.io/de/sicherheit/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://grwoth.io/zh/anquan/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://grwoth.io/security/"/>
+  </url>
+  <url>
+    <loc>https://grwoth.io/privacy/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://grwoth.io/fr/confidentialite/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://grwoth.io/terms/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://grwoth.io/fr/conditions/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://grwoth.io/licenses/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://grwoth.io/fr/licences/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.4</priority>
+  </url>
 </urlset>

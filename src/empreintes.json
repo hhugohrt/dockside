@@ -1,0 +1,90 @@
+[
+ {
+  "date": "2026-12-26",
+  "file": "Grwoth-Interface-Setup.exe",
+  "sha256": "4766f6f14604b22157598178536a52481e9762a29c5483117b01e17782ed017c",
+  "v": "1.7.74",
+  "off": 1
+ },
+ {
+  "date": "2026-12-26",
+  "file": "Grwoth-Interface.msi",
+  "sha256": "0bd7b6f40603dcb2a98d74a3282f216d00f1947a663e92f455146486496eef2e",
+  "v": "1.7.74",
+  "off": 1
+ },
+ {
+  "date": "2026-12-25",
+  "file": "Grwoth-Interface-Setup.exe",
+  "sha256": "d2ee62e8c3378b89d18d5ca8566e17ff2a3ece29381c2c514cc1efcf0f3a7d20",
+  "v": "1.7.71",
+  "off": 1
+ },
+ {
+  "date": "2026-12-25",
+  "file": "Grwoth-Interface-Setup.exe",
+  "sha256": "26f711bf205addcf6a52953fe240ef99954c8b9f7c513dacd76407e881491d5f",
+  "v": "1.7.70"
+ },
+ {
+  "date": "2026-12-24",
+  "file": "Grwoth-Interface-Setup.exe",
+  "sha256": "9cd9a36bd2eaf509a0fafbb32a2737e4a6f3b8da5fddf9cdbd658054d8b47f9a",
+  "v": "1.7.69"
+ },
+ {
+  "date": "2026-12-24",
+  "file": "Grwoth-Interface-Setup.exe",
+  "sha256": "b6255f4aa87a68058865d1af26304a3225aeab8059088bb3ca313ea623e85fe5",
+  "v": "1.7.68"
+ },
+ {
+  "date": "2026-12-24",
+  "file": "Grwoth-Interface-Setup.exe",
+  "sha256": "c9726e8e5663ff386885a0684cda9a851c20cd189b61d26e616c7d0c0d8f8cc3",
+  "v": "1.7.67"
+ },
+ {
+  "date": "2026-12-24",
+  "file": "Grwoth-Interface-Setup.exe",
+  "sha256": "e16e4b35527b165e465860e4101458c9b4614c6debe1db1917b59b780f0999a1",
+  "v": "1.7.66",
+  "off": 1
+ },
+ {
+  "date": "2026-12-23",
+  "file": "Grwoth-Interface-Setup.exe",
+  "sha256": "b7ec654c26f11d19d718c25523959108a76bbff9fcf6c8387a3ff531aa6845ab",
+  "v": "1.7.65"
+ },
+ {
+  "date": "2026-12-22",
+  "file": "Grwoth-Interface-Setup.exe",
+  "sha256": "83520058306e980993b325a5719ac93ba7f3355659cdadb4c334c4f41bf4fdfc",
+  "v": "1.7.64"
+ },
+ {
+  "date": "2026-12-21",
+  "file": "Grwoth-Interface-Setup.exe",
+  "sha256": "32884c5cba2fdd649b153333b9b37088c208c33447361ffb1931fff93659f963",
+  "v": "1.7.63"
+ },
+ {
+  "date": "2026-12-21",
+  "file": "Grwoth-Interface-Setup.exe",
+  "sha256": "23f6fd83d2041271fa79de952118d53ff1eb3fbbb7f6e21b2a67fba9f45460c6",
+  "v": "1.7.62"
+ },
+ {
+  "date": "2026-12-21",
+  "file": "Grwoth-Interface-Setup.exe",
+  "sha256": "f435621f7738f9b13924bd52aea19d4cf26be3e4d5a3da1d6ad76c2522044599",
+  "v": "1.7.61"
+ },
+ {
+  "date": "2026-12-20",
+  "file": "Grwoth-Interface-Setup.exe",
+  "sha256": "fd4feb5bd70b5a8c7f57f6f85bfd77141cf27a47077f5a36282e8710900f99fd",
+  "v": "1.7.60"
+ }
+]

@@ -11,6 +11,12 @@ Grwoth Interface replaces the Windows taskbar with a fluid dock (icon magnificat
 
 Site in other languages: [Français](https://grwoth.io/fr/) · [Español](https://grwoth.io/es/) · [Italiano](https://grwoth.io/it/) · [Deutsch](https://grwoth.io/de/) · [中文](https://grwoth.io/zh/)
 
+## Safety and transparency
+
+- [Security: antivirus status, what the app does, file fingerprints](https://grwoth.io/security/)
+- [Privacy policy](https://grwoth.io/privacy/) · [Terms of use](https://grwoth.io/terms/) · [Open-source licenses](https://grwoth.io/licenses/)
+- The app is free but its source code is not public. This repository holds the website and the official downloads.
+
 Contact: hello@grwoth.io
 
 ---

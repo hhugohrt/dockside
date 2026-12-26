@@ -50,6 +50,8 @@ const DICT = { en: {} };
 for (const l of LANGS.slice(1)) DICT[l] = require(`./i18n/${l}.js`);
 const GUIDES = require('./guides.js');
 const AVIS = require('./avis.js');
+const SEC = require('./securite.js');
+const LEGAL = require('./legal.js');
 const template = fs.readFileSync(path.join(__dirname, 'template.html'), 'utf8');
 // Mesure d'audience sans cookie, pour les pages sans main.js
 const TRACK = `(function(){var T='https://grwoth-avis.netlify.app/api/track',L=(document.documentElement.lang||'en').slice(0,2),q=new URLSearchParams(location.search);function s(t){try{var b=JSON.stringify({t:t,p:location.pathname,l:L,r:document.referrer,s:q.get('ref')||q.get('utm_source')||''});if(!(navigator.sendBeacon&&navigator.sendBeacon(T,new Blob([b],{type:'text/plain'}))))fetch(T,{method:'POST',body:b,keepalive:true,mode:'no-cors'})}catch(e){}}if(!/^(localhost|127\\.)/.test(location.hostname)){s('view');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-dl]');if(a)s('dl')},true)}})();`;
@@ -62,19 +64,21 @@ const tr = (l, k) => (l === 'en' ? EN[k] : DICT[l][k] ?? EN[k]);
 
 function fill(s, l) {
   return s.replace(/\{\{HOME\}\}/g, home(l)).replace(/\{\{GUIDE\}\}/g, '/' + GUIDES[l].slug)
-    .replace(/Grwoth-Interface-Setup\.exe(?=<\/code>\s*(<b>|\.|。))/g, FILE).replace(/\{\{VER\}\}/g, VER).replace(/\{\{MB\}\}/g, MB).replace(/\{\{LANG\}\}/g, HREFLANG[l]);
+    .replace(/Grwoth-Interface-Setup\.exe(?=<\/code>\s*(<b>|\.|。))/g, FILE).replace(/\{\{SECURITY\}\}/g, '/' + SEC.T[l].slug).replace(/\{\{SECNAME\}\}/g, SEC.T[l].kicker)
+    .replace(/\{\{LEGAL\}\}/g, Object.keys(LEGAL.P).map((k) => `<a href="${LEGAL.href(k, l)}">${LEGAL.NAMES[k][l]}</a>`).join('\n    '))
+    .replace(/\{\{VER\}\}/g, VER).replace(/\{\{MB\}\}/g, MB).replace(/\{\{LANG\}\}/g, HREFLANG[l]);
 }
 
-function langMenu(l, hrefOf) {
-  const items = LANGS.map((x) => `<a href="${hrefOf(x)}" hreflang="${HREFLANG[x]}" lang="${HREFLANG[x]}" data-setlang="${x}"${x === l ? ' aria-current="true"' : ''}>${NAMES[x]}</a>`).join('');
+function langMenu(l, hrefOf, langs = LANGS) {
+  const items = langs.map((x) => `<a href="${hrefOf(x)}" hreflang="${HREFLANG[x]}" lang="${HREFLANG[x]}" data-setlang="${x}"${x === l ? ' aria-current="true"' : ''}>${NAMES[x]}</a>`).join('');
   return `<details class="lang-menu"><summary aria-label="Language">${l === 'zh' ? '中文' : l.toUpperCase()}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="lang-list">${items}</div></details>`;
 }
-function langLinks(l, hrefOf) {
-  return `<nav class="foot-langs" aria-label="Languages">${LANGS.map((x) => `<a href="${hrefOf(x)}" hreflang="${HREFLANG[x]}" lang="${HREFLANG[x]}" data-setlang="${x}"${x === l ? ' aria-current="true"' : ''}>${NAMES[x]}</a>`).join('')}</nav>`;
+function langLinks(l, hrefOf, langs = LANGS) {
+  return `<nav class="foot-langs" aria-label="Languages">${langs.map((x) => `<a href="${hrefOf(x)}" hreflang="${HREFLANG[x]}" lang="${HREFLANG[x]}" data-setlang="${x}"${x === l ? ' aria-current="true"' : ''}>${NAMES[x]}</a>`).join('')}</nav>`;
 }
 
-function head(l, { title, desc, url, alt, type, ld, ogTitle, img = l }) {
-  const alts = LANGS.map((x) => `<link rel="alternate" hreflang="${HREFLANG[x]}" href="${SITE}${alt(x)}">`).join('\n');
+function head(l, { title, desc, url, alt, type, ld, ogTitle, img = l, langs = LANGS }) {
+  const alts = langs.map((x) => `<link rel="alternate" hreflang="${HREFLANG[x]}" href="${SITE}${alt(x)}">`).join('\n');
   return `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
@@ -94,7 +98,7 @@ ${alts}
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="${OG_LOCALE[l]}">
-${LANGS.filter((x) => x !== l).map((x) => `<meta property="og:locale:alternate" content="${OG_LOCALE[x]}">`).join('\n')}
+${langs.filter((x) => x !== l).map((x) => `<meta property="og:locale:alternate" content="${OG_LOCALE[x]}">`).join('\n')}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(ogTitle || title)}">
 <meta name="twitter:description" content="${esc(desc)}">
@@ -249,8 +253,46 @@ const m = document.querySelector('.lang-menu'); document.addEventListener('click
   return fill(html, l);
 }
 
+/** Pages Sécurité, Confidentialité, Conditions, Licences : même mise en page que le guide, sans bouton de téléchargement (ce n'est pas une pub) */
+function textPage(l, s, sHref, body, langs = LANGS) {
+  const url = '/' + s.slug;
+  const tpl = translate(template, l);
+  const cut = (x) => tpl.slice(tpl.indexOf('<' + x), tpl.indexOf('</' + x + '>') + x.length + 3);
+  const ld = { '@context': 'https://schema.org', '@graph': [{ '@type': 'WebPage', '@id': SITE + url + '#page', url: SITE + url, name: s.title, description: s.desc, inLanguage: HREFLANG[l], dateModified: TODAY, about: { '@id': SITE + '/#app' } }] };
+  const date = new Date(TODAY).toLocaleDateString({ en: 'en-US', fr: 'fr-FR', es: 'es-ES', it: 'it-IT', de: 'de-DE', zh: 'zh-CN' }[l], { day: 'numeric', month: 'long', year: 'numeric' });
+  return fill(`<!DOCTYPE html>
+<html lang="${HREFLANG[l]}">
+<head>
+${head(l, { title: s.title, desc: s.desc, url, alt: sHref, type: 'website', ld, langs })}
+</head>
+<body class="guide-page">
+${cut('header').replace('<!--LANGMENU-->', langMenu(l, sHref, langs)).replace(/href="#" data-dl/g, `href="${DOWNLOAD_URL}" data-dl`)}
+<main id="top">
+  <article class="article">
+    <p class="kicker">${s.kicker}</p>
+    <h1>${s.h1}</h1>
+    <p class="article-lead">${s.lead}</p>
+    <p class="article-meta">${s.updated} ${date}</p>
+    ${body}
+    <p><a class="back" href="${home(l)}">← ${s.back}</a></p>
+  </article>
+</main>
+${cut('footer').replace('<!--LANGLINKS-->', langLinks(l, sHref, langs))}
+<script>
+${TRACK}
+for (const a of document.querySelectorAll('[data-setlang]')) a.addEventListener('click', () => { try { localStorage.setItem('lang', a.dataset.setlang); } catch (e) {} });
+const m = document.querySelector('.lang-menu'); document.addEventListener('click', (e) => { if (m && !m.contains(e.target)) m.open = false; });
+</script>
+</body>
+</html>
+`, l);
+}
+
+const securityPage = (l) => textPage(l, SEC.T[l], (x) => '/' + SEC.T[x].slug, SEC.body(l, VER));
+const legalPage = (k, l) => textPage(l, { ...LEGAL.P[k][l], updated: LEGAL.UP[l], back: LEGAL.BACK[l] }, (x) => LEGAL.href(k, x), LEGAL.P[k][l].body(), LEGAL.LANGS);
+
 function sitemap() {
-  const groups = [home, (x) => '/' + GUIDES[x].slug, (x) => '/' + AVIS.T[x].slug];
+  const groups = [home, (x) => '/' + GUIDES[x].slug, (x) => '/' + AVIS.T[x].slug, (x) => '/' + SEC.T[x].slug];
   let s = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n';
   groups.forEach((g, gi) => {
     for (const l of LANGS) {
@@ -259,6 +301,7 @@ function sitemap() {
       s += `    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${g('en')}"/>\n  </url>\n`;
     }
   });
+  for (const k of Object.keys(LEGAL.P)) for (const l of LEGAL.LANGS) s += `  <url>\n    <loc>${SITE}${LEGAL.href(k, l)}</loc>\n    <lastmod>${TODAY}</lastmod>\n    <priority>0.4</priority>\n  </url>\n`;
   return s + '</urlset>\n';
 }
 
@@ -269,12 +312,19 @@ function sitemap() {
     write(home(l).slice(1) + 'index.html', page(l, reviews));
     write(GUIDES[l].slug + 'index.html', guidePage(l));
     write(AVIS.T[l].slug + 'index.html', avisPage(l, reviews));
+    write(SEC.T[l].slug + 'index.html', securityPage(l));
   }
   // Adresse courte à partager : grwoth.io/avis
   write('avis/index.html', avisPage('fr', reviews));
+  for (const k of Object.keys(LEGAL.P)) for (const l of LEGAL.LANGS) write(LEGAL.P[k][l].slug + 'index.html', legalPage(k, l));
+  // Pour les chercheurs en sécurité (norme security.txt)
+  write('.well-known/security.txt', `Contact: mailto:hello@grwoth.io\nExpires: ${new Date(Date.now() + 330 * 864e5).toISOString().slice(0, 10)}T00:00:00Z\nPreferred-Languages: fr, en\nCanonical: ${SITE}/.well-known/security.txt\nPolicy: ${SITE}/security/\n`);
+  write('.nojekyll', '');
+  // Adresse courte à partager : grwoth.io/securite
+  write('securite/index.html', securityPage('fr'));
   write('sitemap.xml', sitemap());
   write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: ${SITE}/sitemap.xml\n`);
   write(INDEXNOW_KEY + '.txt', INDEXNOW_KEY);
   write('404.html', `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found · Grwoth Interface</title><meta name="robots" content="noindex"><link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/style.css?v=${V}"></head><body class="guide-page"><main class="article" style="text-align:center;padding-top:20vh"><p class="kicker">404</p><h1>Page not found.</h1><p class="article-lead">${LANGS.map((x) => `<a href="${home(x)}">${NAMES[x]}</a>`).join(' · ')}</p></main></body></html>\n`);
-  console.log(`OK · v${VER} · ${MB} MB · ${reviews.length} avis · ${LANGS.length * 3 + 1} pages`);
+  console.log(`OK · v${VER} · ${MB} MB · ${reviews.length} avis · ${LANGS.length * 4 + 8} pages`);
 })();

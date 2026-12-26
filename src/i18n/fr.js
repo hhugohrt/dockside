@@ -59,7 +59,7 @@ module.exports = {
  "q4": "Comment je le désinstalle ?",
  "a4": "Paramètres › Applications › Grwoth Interface › Désinstaller. La barre des tâches Windows revient automatiquement.",
  "q5": "Pourquoi mon antivirus le signale ?",
- "a5": "Grwoth Interface pilote les fenêtres et la barre des tâches de Windows, ce que certains antivirus jugent suspect par prudence. L'app ne lit rien d'autre. En ligne, elle récupère seulement la météo et la bourse si tu utilises ces widgets, et envoie un signal anonyme « app ouverte » par jour (ni nom, ni e-mail, ni fichier) pour qu'on sache combien de personnes l'utilisent. Tu peux le couper dans Réglages › Général.",
+ "a5": "Grwoth Interface remplace la barre des tâches et écoute les raccourcis : certains virus utilisent les mêmes fonctions de Windows. L'app n'a pas encore de certificat payant non plus, donc les antivirus sont plus méfiants. Ce que tu tapes n'est ni enregistré ni envoyé. Ne coupe pas ton antivirus : <a href=\"{{SECURITY}}\">vois ce qu'on sait et comment vérifier ton fichier</a>.",
  "fin.note": "Pour ceux qui tiennent à leur bureau.",
  "fin.lets": "On y va",
  "fin.title": "Change de <em>bureau.</em>",
