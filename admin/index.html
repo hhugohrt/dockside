@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Admin · Grwoth Interface</title>
 <link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://grwoth-avis.netlify.app" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
@@ -77,6 +78,7 @@ td.n, th.n { text-align: right; }
 .empty { color: var(--mute); font-size: 13px; padding: 10px 0; }
 .revs { display: flex; flex-direction: column; gap: 10px; }
 .rev { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; }
+.rev { content-visibility: auto; contain-intrinsic-size: auto 110px; }
 .rev.hidden { opacity: .55; }
 .rev .stars { color: var(--star); letter-spacing: 1px; }
 .rev .stars .off { color: #3a3a3a; }
@@ -330,11 +332,19 @@ const LANGS = { en: 'Anglais', fr: 'Français', es: 'Espagnol', it: 'Italien', d
 let token = localStorage.getItem('grwoth-admin') || '';
 
 async function api(path, opts = {}) {
-  const r = await fetch(API + path, { ...opts, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token, ...(opts.headers || {}) } });
+  const go = () => fetch(API + path, { ...opts, signal: AbortSignal.timeout(40000), headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token, ...(opts.headers || {}) } });
+  let r = null;
+  try { r = await go(); } catch (e) { if (opts.method) throw e; }
+  // Lecture ratée (réseau coupé, serveur occupé) : un seul nouvel essai, une seconde plus tard
+  if (!opts.method && (!r || r.status >= 500)) { await new Promise((ok) => setTimeout(ok, 1000)); r = await go(); }
   if (r.status === 401) { logout(); throw new Error('auth'); }
+  if (r.status >= 500) throw new Error('server');
   return r.json();
 }
-function logout() { token = ''; localStorage.removeItem('grwoth-admin'); $('app').hidden = true; $('login').hidden = false; $('pw').value = ''; }
+// Message d'erreur avec de quoi relancer
+const oops = (what) => '<div class="empty">Ça n’a pas chargé. <button class="btn" data-retry="' + what + '">Réessayer</button></div>';
+document.addEventListener('click', (e) => { const b = e.target.closest('button[data-retry]'); if (b) { b.disabled = true; b.textContent = 'Chargement…'; ({ load, msgs: loadMsgs, byes: loadByes })[b.dataset.retry](); } });
+function logout() { token = ''; localStorage.removeItem('grwoth-admin'); $('app').hidden = true; $('login').hidden = false; $('pw').value = ''; shownAt = ''; loadId++; }
 
 $('login-form').addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -407,10 +417,32 @@ function delta(now, before) {
   return `<span class="${p >= 0 ? 'up' : 'dn'}">${p >= 0 ? '+' : ''}${p} %</span> vs 7 j d'avant`;
 }
 
+// Chiffres affichés tout de suite (dernier relevé rangé par le serveur), puis remplacés par ceux du moment.
+// Si le calcul échoue, le dernier relevé reste à l'écran.
+const hour = (d) => { d = new Date(d); return (d.toDateString() === new Date().toDateString() ? '' : d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) + ' ') + d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }); };
+let shownAt = '', loadId = 0;
 async function load() {
-  $('upd').textContent = 'Chargement…';
-  let d;
-  try { d = await api('/admin/stats'); } catch { $('upd').textContent = 'Erreur de chargement'; return; }
+  const id = ++loadId;
+  $('upd').textContent = shownAt ? 'Actualisation…' : 'Chargement…';
+  let done = false;
+  if (!shownAt) api('/admin/stats?last=1').then((d) => { if (!done && id === loadId && d && d.traffic) { draw(d); $('upd').textContent = 'Relevé de ' + hour(d.now) + ' · actualisation…'; } }).catch(() => {});
+  try {
+    const d = await api('/admin/stats');
+    done = true;
+    if (id !== loadId) return; // une actualisation plus récente est en route
+    draw(d);
+    $('upd').textContent = 'Mis à jour à ' + hour(d.now);
+    // Premier passage après une longue pause : le serveur lit par morceaux, on lui redemande la suite
+    if (d.installs && d.installs.missing) setTimeout(() => { if (id === loadId) load(); }, 500);
+  } catch (e) {
+    done = true;
+    if (e.message === 'auth' || id !== loadId) return;
+    $('upd').textContent = shownAt ? 'Pas pu actualiser · relevé de ' + hour(shownAt) : 'Pas de réponse';
+    if (!shownAt) $('kpis').innerHTML = oops('load');
+  }
+}
+function draw(d) {
+  shownAt = d.now;
   const tr = d.traffic, last7 = tr.slice(-7), prev7 = tr.slice(-14, -7);
   const v7 = sum(last7, 'visitors'), v7b = sum(prev7, 'visitors'), c7 = sum(last7, 'clickers'), c7b = sum(prev7, 'clickers');
   const v30 = sum(tr, 'visitors'), c30 = sum(tr, 'clickers');
@@ -493,8 +525,9 @@ async function load() {
     $('r-iv').innerHTML = list.length ? list.map(([v, n]) => `<div class="row"><i style="width:${(n / max) * 100}%${v === latest ? ';background:rgba(48,209,88,.22)' : ''}"></i><span>${esc(v === '?' ? 'inconnue' : 'v' + v)}${v === latest ? ' · dernière' : ''}</span><b>${fmt(n)} · ${Math.round((n / tot) * 100)} %</b></div>`).join('') : '<div class="empty">Pas encore de données.</div>';
   }
 
-  renderReviews(d.reviews);
-  $('upd').textContent = 'Mis à jour à ' + new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+  // Une réponse en cours d'écriture n'est pas effacée par l'actualisation
+  const typing = [...document.querySelectorAll('#revs .reply-form:not([hidden]) textarea')].some((t) => t.value.trim() !== t.defaultValue.trim());
+  if (!typing) renderReviews(d.reviews);
 }
 
 function renderReviews(list) {
@@ -541,6 +574,7 @@ $('revs').addEventListener('submit', async (e) => {
   try {
     const j = await api('/admin', { method: 'POST', body: JSON.stringify({ action: 'reply', id: form.closest('.rev').dataset.id, text }) });
     if (!j.ok) throw new Error(j.error || 'server');
+    form.hidden = true;
     load();
   } catch { btn.disabled = false; btn.textContent = 'Réessayer'; }
 });
@@ -564,7 +598,7 @@ const REASONS = { bugs: 'Trop de bugs', slow: 'Trop lourd, le PC rame', screens:
 let byes = [], bFilter = 'all';
 async function loadCrashes() {
   let r;
-  try { r = await api('/crash'); } catch { $('crashes').innerHTML = '<div class="empty">Erreur de chargement</div>'; return; }
+  try { r = await api('/crash'); } catch { $('crashes').innerHTML = oops('byes'); return; }
   const items = (r && r.items) || [];
   if (!items.length) { $('crashes').innerHTML = '<div class="empty">Aucun plantage reçu</div>'; return; }
   $('crashes').innerHTML = items.slice(0, 60).map((x) => `<article class="rev">
@@ -576,7 +610,7 @@ async function loadCrashes() {
 async function loadByes() {
   loadCrashes();
   let list;
-  try { list = await api('/bye-reason'); } catch { $('byes').innerHTML = '<div class="empty">Erreur de chargement</div>'; return; }
+  try { list = await api('/bye-reason'); } catch { if (!byes.length) $('byes').innerHTML = oops('byes'); return; }
   byes = Array.isArray(list) ? list : [];
   const n7 = byes.filter((b) => Date.now() - Date.parse(b.t) < 7 * 864e5).length;
   $('bye-badge').hidden = !n7; $('bye-badge').textContent = n7;
@@ -619,7 +653,7 @@ const KINDS = { bug: 'Bug', idea: 'Idée', partner: 'Partenariat', other: 'Autre
 let msgs = [], mFilter = 'all';
 async function loadMsgs() {
   let list;
-  try { list = await api('/messages'); } catch { $('msgs').innerHTML = '<div class="empty">Erreur de chargement</div>'; return; }
+  try { list = await api('/messages'); } catch { if (!msgs.length) $('msgs').innerHTML = oops('msgs'); return; }
   msgs = Array.isArray(list) ? list : [];
   renderMsgs();
 }
