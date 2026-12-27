@@ -30,9 +30,10 @@ textarea, select { padding: 10px 13px; border-radius: 11px; background: var(--ca
 .chk { display: flex; gap: 8px; align-items: center; cursor: pointer; font-size: 14px; margin-right: 8px; } .chk input { width: 18px; height: 18px; accent-color: var(--blue); margin: 0; }
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .big { font-size: 32px; line-height: 1.25; font-weight: 700; letter-spacing: -.035em; } #test { border-color: rgba(91,140,255,.4); background: linear-gradient(160deg, rgba(91,140,255,.13), var(--card) 55%); }
 .prog { height: 6px; border-radius: 9px; background: var(--card2); overflow: hidden; margin-top: 14px; } .prog i { display: block; height: 100%; width: 0; background: var(--blue); transition: width .2s; }
+.users { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } .users .card { display: flex; flex-direction: column; } .users .big { font-variant-numeric: tabular-nums; } .good { color: #8ce09b; } .bad { color: #ffa5a3; }
 ul { margin: 10px 0 0; padding-left: 18px; } li { margin: 4px 0; }
 .toast { position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; background: #fff; color: #0e1015; font-weight: 600; font-size: 13.5px; padding: 11px 18px; border-radius: 99px; transition: .22s; z-index: 30; max-width: calc(100vw - 32px); } .toast.on { opacity: 1; transform: translate(-50%, 0); }
-@media (max-width: 760px) { .tiles { gap: 8px; } .tiles button { padding: 11px 10px; border-radius: 14px; font-size: 11.5px; } .tiles b { font-size: 21px; } .grid { gap: 10px; } .big { font-size: 26px; } .bar select { max-width: 46%; } .acts .btn { flex: 1 1 auto; } .toast { bottom: calc(84px + env(safe-area-inset-bottom)); } }
+@media (max-width: 760px) { .users { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .users .card:first-child { grid-column: 1 / -1; } .tiles { gap: 8px; } .tiles button { padding: 11px 10px; border-radius: 14px; font-size: 11.5px; } .tiles b { font-size: 21px; } .grid { gap: 10px; } .big { font-size: 26px; } .bar select { max-width: 46%; } .acts .btn { flex: 1 1 auto; } .toast { bottom: calc(84px + env(safe-area-inset-bottom)); } }
 </style>
 </head>
 <body data-page="equipe">
@@ -67,6 +68,8 @@ ul { margin: 10px 0 0; padding-left: 18px; } li { margin: 4px 0; }
     <div class="list" id="reps"></div>
   </main>
   <main id="tab-etat" hidden>
+    <div class="users" id="users"><div class="card"><span class="meta">Ont installé Grwoth</span><div class="big" id="u-total">…</div><span class="meta">PC différents, depuis la 1.7.3</span></div><div class="card"><span class="meta">L’ont encore</span><div class="big good" id="u-now">…</div><span class="meta" id="u-nowp">&nbsp;</span></div><div class="card"><span class="meta">L’ont supprimé</span><div class="big bad" id="u-gone">…</div><span class="meta" id="u-gonep">&nbsp;</span></div></div>
+    <p class="note">Compté par PC. « L’ont encore » est un peu au-dessus du réel : certains suppriment l’app sans que ce soit compté.</p>
     <div class="grid"><div class="card"><span class="meta">Version en ligne pour tout le monde</span><div class="big" id="live">…</div></div><div class="card"><span class="meta">Prochaine version</span><div class="big" id="next">–</div></div></div>
     <div class="card" id="alertc" hidden><h3>Alertes antivirus en ce moment</h3><p id="alert"></p></div>
     <div class="card" id="newsc" hidden><h3>Ce qui arrive</h3><p id="news"></p></div>
@@ -85,7 +88,7 @@ const keep = (k, v) => (v === undefined ? Dash.get(k) : Dash.set(k, v));
 let D = null, state = 'new', max = 40, open = null, draft = '', tt;
 const toast = (s) => { $('toast').textContent = s; $('toast').classList.add('on'); clearTimeout(tt); tt = setTimeout(() => $('toast').classList.remove('on'), 2400); };
 const copy = async (s, ok = 'Copié') => { try { await navigator.clipboard.writeText(s); toast(ok); } catch { toast('Copie impossible, sélectionne le texte'); } };
-const call = async (body) => { const j = await Dash.api('/equipe', body && { method: 'POST', body: JSON.stringify(body) }); if (j.error) throw new Error(j.error); return j; };
+const call = async (body, q = '') => { const j = await Dash.api('/equipe' + q, body ? { method: 'POST', body: JSON.stringify(body) } : undefined); if (j.error) throw new Error(j.error); return j; };
 document.addEventListener('dash-out', () => { D = null; open = null; for (const i of ['msgs', 'ups', 'bugs', 'reps', 'fs']) $(i).innerHTML = ''; });
 $('refresh').onclick = () => load();
 let busy = false;
@@ -109,7 +112,7 @@ function draw() {
   $('bugs').innerHTML = D.bugs.map((b) => '<article class="card"><span class="kind ' + b.state + '">' + BS[b.state] + '</span>' + (b.v ? '<span class="tag">' + (b.state === 'out' ? 'dans la ' : 'pour la ') + esc(b.v) + '</span>' : '') + '<span class="tag">' + b.n + (b.n > 1 ? ' messages' : ' message') + '</span><h3>' + esc(b.title) + '</h3>' + (b.text ? '<p>' + esc(b.text) + '</p>' : '') + '</article>').join('') || '<div class="empty">Aucun bug noté.</div>';
   $('reps').innerHTML = D.reponses.map((r) => '<article class="card"><h3>' + esc(r.t) + '</h3><p>' + esc(r.fr) + '</p><p class="meta">' + esc(r.en) + '</p><div class="acts"><button class="btn" data-c="' + r.id + '|fr">Copier en français</button><button class="btn" data-c="' + r.id + '|en">Copier en anglais</button></div></article>').join('');
   const I = D.infos; $('next').textContent = I.next || '–'; $('alertc').hidden = !I.alert; $('alert').textContent = I.alert || ''; $('newsc').hidden = !I.news; $('news').textContent = I.news || '';
-  drawTest(); online();
+  drawTest(); online(); users();
 }
 const card = (m) => {
   const b = m.bug && D.bugs.find((x) => x.id === m.bug), p = open && open.id === m.id ? open.p : '';
@@ -152,6 +155,12 @@ $('reps').onclick = (e) => { const b = e.target.closest('[data-c]'); if (b) { co
 $('nu').onsubmit = async (e) => { e.preventDefault(); if ($('nut').value.trim().length < 3) return $('nut').focus(); if (await send({ action: 'remonter', text: $('nut').value, urgent: $('nuu').checked }, 'Remonté')) { $('nut').value = ''; $('nuu').checked = false; } };
 $('nb').onsubmit = async (e) => { e.preventDefault(); if ($('nbt').value.trim().length < 4) return $('nbt').focus(); if (await send({ action: 'bug', title: $('nbt').value, text: $('nbd').value }, 'Bug ajouté')) $('nbt').value = $('nbd').value = ''; };
 // ---------- État et version de test ----------
+async function users() {
+  try {
+    const c = await call(null, '?chiffres=1'), n = (x) => Number(x).toLocaleString('fr-FR'), pc = (x) => (c.total ? Math.round(x / c.total * 100) : 0) + ' % des installations';
+    $('u-total').textContent = n(c.total); $('u-now').textContent = n(c.now); $('u-gone').textContent = n(c.gone); $('u-nowp').textContent = pc(c.now); $('u-gonep').textContent = pc(c.gone);
+  } catch { for (const i of ['total', 'now', 'gone']) if ($('u-' + i).textContent === '…') $('u-' + i).textContent = '–'; }
+}
 let asked = false;
 async function online() { if (asked) return; asked = true; try { const r = await (await fetch('https://api.github.com/repos/hhugohrt/dockside/releases/latest')).json(); $('live').textContent = String(r.tag_name || '–').replace(/^v/, ''); } catch { asked = false; $('live').textContent = '–'; } }
 let dl = false;
