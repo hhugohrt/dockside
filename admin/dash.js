@@ -61,7 +61,7 @@ const Dash = (() => {
       enter(j);
     });
   }
-  function logout() { if ($('app').hidden && !token) return; token = ''; for (const k of [ADMIN, TEAM, WHO]) set(k, ''); document.dispatchEvent(new Event('dash-out')); login(); }
+  function logout() { if ($('app').hidden && !token) return; token = ''; for (const k of [ADMIN, TEAM, WHO, TRAD]) set(k, ''); trad = {}; shown.clear(); document.dispatchEvent(new Event('dash-out')); login(); }
 
   // ---------- Menu, titre et passage d'un dashboard à l'autre ----------
   function who() {
@@ -89,6 +89,61 @@ const Dash = (() => {
     d.firstChild.onsubmit = async (e) => { e.preventDefault(); const j = await api('/equipe', { method: 'POST', body: JSON.stringify({ action: 'passe', password: $('c-old').value, next: $('c-new').value }) }).catch(() => ({ error: 'net' })); if (j.ok) { save(j.token); d.close(); } else d.querySelector('.err').textContent = j.error === 'password' ? 'Le mot de passe actuel est faux.' : ERR[j.error] || 'Ça n’a pas marché. Réessaie.'; };
     d.showModal();
   }
+  // ---------- Traduire en français un texte écrit par quelqu'un (MyMemory, seulement au clic) ----------
+  const TRAD = 'grwoth-trad', FR = /^(je|tu|il|elle|on|nous|vous|le|la|les|des|un|une|du|et|est|pas|que|qui|pour|dans|sur|avec|mon|ma|mes|ça|sa|ca|c|j|l|d|qu|n|bonjour|salut|merci|quand|mais|très|plus|sont|ai|a|au|aux|ne|se|ce|cette|faut|jai|cest|bug|trop|bien|ouvre|parfois|vrai|marche|fonctionne|fenêtre|fenêtres|fenetre|barre|écran|ecran|touche|mettre|avoir|fait|faire|peut|peux|peu|être|etre|tout|tous|toujours|sans|chaque|ton|votre|voir|jeux|jeu|jour|serait|aimerais|logiciel|rien|aussi|après|apres|depuis|car|était|j’ai|ordinateur|bureau|taches|tâches|souris|génial|genial|parfait|j’aime|adore|continuez|appli)$/, EN = /^(the|and|is|it|i|to|of|my|you|for|when|with|not|this|that|can|please|have|are|on|in|but|add|would|does|doesn|don|t|hi|hello|your|be|like|app|great|good|love|nice|thank|thanks|very|best|cool)$/;
+  const DIA = /[äöüßñ¿¡ąęłńśźżćěščřžůőűăâșțãõ]|[\u0400-\u04ff\u0600-\u06ff\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]/i;
+  const COMMUN = /^(un|una|il|la|le|l|d|c|n|a|au|se|ne|ma|mes|sa|que|qui|tu|du|on|des|bug|super|sur|plus)$/; // aussi de l'italien, de l'espagnol, de l'allemand, du roumain…
+  let trad = {}; try { trad = JSON.parse(get(TRAD)) || {}; } catch {}
+  const shown = new Set();
+  function foreign(text, lang) { // la langue de l'app ne dit pas toujours celle du texte : on regarde les mots
+    const w = String(text).toLowerCase().split(/[^\p{L}]+/u).filter(Boolean), fr = w.filter((x) => FR.test(x)).length, sure = w.filter((x) => FR.test(x) && !COMMUN.test(x)).length, en = w.filter((x) => EN.test(x)).length;
+    if (!w.length) return false;
+    if (lang === 'fr') return en > fr || (!sure && (DIA.test(text) || w.length > 5));
+    return !(sure && fr >= 2 && fr > en && fr / w.length > .2);
+  }
+  // Un paragraphe, avec son bouton si le texte n'est pas en français
+  function text(t, lang) {
+    if (!foreign(t, lang)) return '<p>' + esc(t) + '</p>';
+    const on = shown.has(t) && trad[t];
+    return '<p' + (on ? ' lang="fr"' : '') + '>' + esc(on ? trad[t] : t) + '</p><button type="button" class="tr" data-tr="' + esc(t) + '">' + (on ? 'Voir l’original' : 'Traduire en français') + '</button>';
+  }
+  const HTML = (s) => { const d = document.createElement('textarea'); d.innerHTML = s; return d.value; };
+  const hide = (s) => s.replace(/\S+@\S+/g, '(e-mail)').replace(/\+?\d[\d .()-]{7,}\d/g, '(numéro)');
+  const bytes = (s) => new TextEncoder().encode(s).length;
+  async function translate(t) {
+    if (trad[t]) return trad[t];
+    const out = [];
+    for (const row of hide(t).split('\n')) {
+      const parts = ['']; // moins de 480 octets par envoi, coupé entre deux mots
+      for (const w of row.split(/(?<=\s)|(?<=[。！？，])/).flatMap((x) => bytes(x) > 440 ? x.match(/.{1,100}/gsu) : [x])) bytes(parts[parts.length - 1] + w) > 480 ? parts.push(w) : parts[parts.length - 1] += w;
+      const done = [];
+      for (const p of parts) {
+        if (!p.trim()) continue;
+        const j = await (await fetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(p.trim()) + '&langpair=autodetect%7Cfr', { signal: AbortSignal.timeout(20000), referrerPolicy: 'no-referrer' })).json();
+        const x = j.responseData && j.responseData.translatedText;
+        if (j.quotaFinished || String(j.responseStatus) === '429') throw new Error('quota');
+        // « mêmes langues » : ce morceau est déjà en français
+        if (String(j.responseStatus) !== '200') { if (/DISTINCT LANGUAGES/i.test(x + j.responseDetails)) { done.push(p.trim()); continue; } throw new Error('service'); }
+        done.push(HTML(x).trim());
+      }
+      out.push(done.join(' '));
+    }
+    trad[t] = out.join('\n').trim();
+    if (/grwoth/i.test(t)) trad[t] = trad[t].replace(/\b(growth|croissance)\b/gi, 'Grwoth'); // le nom de l'app n'est pas un mot à traduire
+    const keys = Object.keys(trad); for (const k of keys.slice(0, Math.max(0, keys.length - 200))) delete trad[k];
+    set(TRAD, JSON.stringify(trad));
+    return trad[t];
+  }
+  document.addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-tr]'); if (!b) return;
+    const t = b.dataset.tr, p = b.previousElementSibling;
+    if (shown.has(t)) { shown.delete(t); p.textContent = t; p.removeAttribute('lang'); b.textContent = 'Traduire en français'; return; }
+    b.disabled = true; b.textContent = 'Traduction…';
+    try { const x = await translate(t); shown.add(t); p.textContent = x; p.lang = 'fr'; b.textContent = 'Voir l’original'; }
+    catch (x) { b.textContent = x.message === 'quota' ? 'Limite du jour atteinte, réessaie demain' : 'Ça n’a pas marché, réessayer'; }
+    b.disabled = false;
+  });
+
   function init(fn) {
     start = fn;
     for (const b of document.querySelectorAll('.tabs button')) { b.insertAdjacentHTML('afterbegin', svg(b.dataset.tab)); b.onclick = () => tab(b.dataset.tab); }
@@ -98,5 +153,5 @@ const Dash = (() => {
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('menu').open = false; });
     if (token) open(); else if (page === 'admin' && get(TEAM)) location.replace('/equipe/'); else login();
   }
-  return { api, init, logout, tab, esc, get, set, token: () => token, API };
+  return { api, init, logout, tab, text, foreign, esc, get, set, token: () => token, API };
 })();

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/admin/dash.css?v=1">
+<link rel="stylesheet" href="/admin/dash.css?v=2">
 <style>
 .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 @media (max-width: 1240px) { .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -292,7 +292,7 @@ td.n, th.n { text-align: right; }
   </main>
 </div>
 
-<script src="/admin/dash.js?v=1"></script>
+<script src="/admin/dash.js?v=2"></script>
 <script>
 const API = 'https://grwoth-avis.netlify.app/api';
 const $ = (id) => document.getElementById(id);
@@ -482,7 +482,7 @@ function renderReviews(list) {
     <div><span class="stars">${'★'.repeat(r.rating)}<span class="off">${'★'.repeat(5 - r.rating)}</span></span>
       <span class="meta"> · <b>${esc(r.name)}</b> · ${new Date(r.date).toLocaleString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })}</span>
       <span class="tag">${esc(LANGS[r.lang] || r.lang || '?')}</span>${r.hidden ? '<span class="tag">masqué</span>' : ''}
-      <p>${esc(r.text)}</p>
+      ${Dash.text(r.text, r.lang)}
       ${r.reply && r.reply.text ? `<div class="reply"><div class="rh">Ta réponse · ${new Date(r.reply.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })}</div><p>${esc(r.reply.text)}</p></div>` : ''}
       <form class="reply-form" hidden><textarea maxlength="1000" rows="3" placeholder="Ta réponse, visible sous l’avis sur grwoth.io">${esc((r.reply && r.reply.text) || '')}</textarea>
         <div class="rf-row"><span class="note">Visible par tout le monde sur le site.</span><span class="sp"></span>${r.reply && r.reply.text ? '<button type="button" class="btn danger" data-a="unreply">Retirer la réponse</button>' : ''}<button type="button" class="btn" data-a="cancel">Annuler</button><button type="submit" class="btn primary">Publier</button></div></form></div>
@@ -583,7 +583,7 @@ function renderByes() {
     <div><span class="meta"><b>${new Date(b.t).toLocaleString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })}</b>${b.days != null ? ' · gardée ' + fmt(b.days) + ' j' : ''}</span>
       ${b.v ? '<span class="tag">v' + esc(b.v) + '</span>' : ''}<span class="tag">${esc(country(b.c))}</span><span class="tag">${esc(LANGS[b.lang] || b.lang || '?')}</span>
       <p>${(b.reasons || []).map((r) => '<span class="kind bug" style="margin:0 6px 4px 0">' + esc(REASONS[r] || r) + '</span>').join('')}</p>
-      ${b.text ? '<p>' + esc(b.text) + '</p>' : ''}</div>
+      ${b.text ? Dash.text(b.text, b.lang) : ''}</div>
   </article>`).join('');
 }
 $('bfilters').addEventListener('click', (e) => {
@@ -603,7 +603,7 @@ async function loadEquipe() {
   const wait = d.ups.filter((u) => !u.answer);
   $('eq-badge').hidden = !wait.length; $('eq-badge').textContent = wait.length;
   const txt = {}; for (const t of $('eq-ups').querySelectorAll('textarea')) txt[t.closest('.rev').dataset.id] = t.value; // une réponse en cours d'écriture n'est pas perdue
-  const up = (u) => { const m = u.msg && d.messages.find((x) => x.id === u.msg); return '<article class="rev' + (u.answer ? '' : ' unread') + '" data-id="' + esc(u.id) + '">' + (u.urgent ? '<span class="kind bug">Urgent</span>' : '') + (u.answer ? '<span class="kind other">' + AVIS[u.answer] + '</span>' : '') + '<span class="meta"><b>' + esc(u.by) + '</b> · ' + at(u.date) + '</span><p>' + esc(u.text) + '</p>' + (m ? '<div class="quote"><span class="meta">Message de ' + esc(m.name) + (m.v ? ' · v' + esc(m.v) : '') + '</span><p>' + esc(m.text) + '</p></div>' : '') + (u.answer ? (u.reply ? '<div class="reply"><div class="rh">Ta réponse</div><p>' + esc(u.reply) + '</p></div>' : '') : '<div style="margin-top:10px"><textarea maxlength="1000" placeholder="Ajouter un mot (facultatif)" aria-label="Ta réponse"></textarea></div><div class="line"><button class="btn primary" data-v="ok">D’accord</button><button class="btn" data-v="later">Plus tard</button><button class="btn" data-v="no">Non</button></div>') + '</article>'; };
+  const up = (u) => { const m = u.msg && d.messages.find((x) => x.id === u.msg); return '<article class="rev' + (u.answer ? '' : ' unread') + '" data-id="' + esc(u.id) + '">' + (u.urgent ? '<span class="kind bug">Urgent</span>' : '') + (u.answer ? '<span class="kind other">' + AVIS[u.answer] + '</span>' : '') + '<span class="meta"><b>' + esc(u.by) + '</b> · ' + at(u.date) + '</span><p>' + esc(u.text) + '</p>' + (m ? '<div class="quote"><span class="meta">Message de ' + esc(m.name) + (m.v ? ' · v' + esc(m.v) : '') + '</span>' + Dash.text(m.text, m.lang) + '</div>' : '') + (u.answer ? (u.reply ? '<div class="reply"><div class="rh">Ta réponse</div><p>' + esc(u.reply) + '</p></div>' : '') : '<div style="margin-top:10px"><textarea maxlength="1000" placeholder="Ajouter un mot (facultatif)" aria-label="Ta réponse"></textarea></div><div class="line"><button class="btn primary" data-v="ok">D’accord</button><button class="btn" data-v="later">Plus tard</button><button class="btn" data-v="no">Non</button></div>') + '</article>'; };
   $('eq-ups').innerHTML = [...wait.sort((a, b) => !!b.urgent - !!a.urgent), ...d.ups.filter((u) => u.answer).slice(0, 10)].map(up).join('') || '<div class="empty">Rien à voir pour l’instant.</div>';
   for (const t of $('eq-ups').querySelectorAll('textarea')) t.value = txt[t.closest('.rev').dataset.id] || '';
   if (!eqInfos) { eqInfos = true; $('eq-next').value = d.infos.next || ''; $('eq-news').value = d.infos.news || ''; $('eq-alert').value = d.infos.alert || ''; }
@@ -612,7 +612,7 @@ async function loadEquipe() {
   $('eq-people').innerHTML = d.people.map((p) => '<article class="rev" data-id="' + esc(p.id) + '"><b>' + esc(p.name) + '</b> <span class="tag">' + (!p.active ? 'Accès coupé' : p.ready ? 'Accès actif' : p.first > Date.now() ? 'Pas encore connecté · premier mot de passe valable jusqu’au ' + at(p.first) : 'Premier mot de passe expiré') + '</span><span class="meta">' + (p.seen ? 'dernière connexion le ' + at(p.seen) : '') + '</span><div class="line"><button class="btn" data-w="compte">' + (p.active ? 'Remettre le premier mot de passe' : 'Redonner l’accès') + '</button>' + (p.active ? '<button class="btn danger" data-w="couper">Couper l’accès</button>' : '') + '</div></article>').join('');
 }
 const eq = async (body) => { const j = await api('/equipe', { method: 'POST', body: JSON.stringify(body) }); if (j.error) throw new Error(j.error); return j; };
-const eqClick = (el, f) => $(el).addEventListener('click', async (e) => { const b = e.target.closest('button'); if (!b || !b.closest('.rev')) return; b.disabled = true; try { await f(b, b.closest('.rev')); } catch (x) { if (x.message !== 'auth') alert('Ça n’a pas marché. Réessaie.'); } b.disabled = false; loadEquipe(); });
+const eqClick = (el, f) => $(el).addEventListener('click', async (e) => { const b = e.target.closest('button'); if (!b || !b.closest('.rev') || 'tr' in b.dataset) return; b.disabled = true; try { await f(b, b.closest('.rev')); } catch (x) { if (x.message !== 'auth') alert('Ça n’a pas marché. Réessaie.'); } b.disabled = false; loadEquipe(); });
 eqClick('eq-ups', (b, c) => b.dataset.v && eq({ action: 'repondre', id: c.dataset.id, answer: b.dataset.v, reply: c.querySelector('textarea').value }));
 eqClick('eq-bugs', (b, c) => b.dataset.b === 'suppr' ? confirm('Supprimer ce bug de la liste ?') && eq({ action: 'bug-suppr', id: c.dataset.id }) : b.dataset.b && eq({ action: 'bug-etat', id: c.dataset.id, state: c.querySelector('select').value, v: c.querySelector('input').value.trim() }));
 eqClick('eq-people', async (b, c) => { if (b.dataset.w === 'couper') return confirm('Couper cet accès ? La personne sera déconnectée tout de suite.') && eq({ action: 'couper', id: c.dataset.id }); if (b.dataset.w === 'compte' && confirm('Son mot de passe redevient son prénom, et il devra en choisir un nouveau. Continuer ?')) await eq({ action: 'compte', id: c.dataset.id }); });
@@ -639,7 +639,7 @@ function renderMsgs() {
       <span class="meta"> · <b>${esc(m.name)}</b> · ${m.email ? '<a class="mail" href="' + esc(mailto(m)) + '">' + esc(m.email) + '</a>' : '<i>pas d’e-mail</i>'}
       · ${new Date(m.date).toLocaleString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })}</span>
       <span class="tag">${esc(LANGS[m.lang] || m.lang || '?')}</span>${m.v ? '<span class="tag">v' + esc(m.v) + '</span>' : ''}
-      <p>${esc(m.text)}</p></div>
+      ${Dash.text(m.text, m.lang)}</div>
     <div class="acts">${m.email ? '<a class="btn" href="' + esc(mailto(m)) + '">Répondre</a>' : ''}<button class="btn" data-a="${m.read ? 'unread' : 'read'}">${m.read ? 'Marquer non lu' : 'Marquer lu'}</button><button class="btn danger" data-a="delete">Supprimer</button></div>
   </article>`).join('');
 }

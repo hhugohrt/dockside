@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/admin/dash.css?v=1">
+<link rel="stylesheet" href="/admin/dash.css?v=2">
 <style>
 .lead { margin: -4px 0 2px; color: var(--mute); max-width: 68ch; }
 textarea, select { padding: 10px 13px; border-radius: 11px; background: var(--card2); border: 1px solid transparent; outline: none; } textarea { width: 100%; resize: vertical; min-height: 92px; } select { max-width: 100%; min-height: 42px; cursor: pointer; } textarea:focus, select:focus { border-color: var(--blue); }
@@ -74,7 +74,7 @@ ul { margin: 10px 0 0; padding-left: 18px; } li { margin: 4px 0; }
   </main>
 </div>
 <div class="toast" id="toast" role="status"></div>
-<script src="/admin/dash.js?v=1"></script>
+<script src="/admin/dash.js?v=2"></script>
 <script>
 const API = Dash.API + '/equipe', $ = (i) => document.getElementById(i);
 const esc = Dash.esc;
@@ -105,7 +105,7 @@ function draw() {
   drawMsgs();
   const vu = keep('grwoth-vu'), neuf = D.ups.filter((u) => u.answered && u.answered > vu).length;
   $('b-ups').hidden = !neuf || !$('tab-ups').hidden; $('b-ups').textContent = neuf;
-  $('ups').innerHTML = D.ups.map((u) => { const m = u.msg && D.messages.find((x) => x.id === u.msg); return '<article class="card">' + (u.urgent ? '<span class="kind bug">Urgent</span>' : '') + '<span class="kind ' + (u.answer || 'st-new') + '">' + (AN[u.answer] || 'En attente') + '</span><span class="meta">' + esc(u.by) + ' · ' + when(u.date) + '</span><p>' + esc(u.text) + '</p>' + (m ? '<div class="answer"><span class="meta">Message de ' + esc(m.name) + '</span><p>' + esc(m.text.slice(0, 400)) + '</p></div>' : '') + (u.reply ? '<div class="answer"><span class="meta">Réponse · ' + when(u.answered) + '</span><p>' + esc(u.reply) + '</p></div>' : '') + '</article>'; }).join('') || '<div class="empty">Rien pour l’instant.</div>';
+  $('ups').innerHTML = D.ups.map((u) => { const m = u.msg && D.messages.find((x) => x.id === u.msg); return '<article class="card">' + (u.urgent ? '<span class="kind bug">Urgent</span>' : '') + '<span class="kind ' + (u.answer || 'st-new') + '">' + (AN[u.answer] || 'En attente') + '</span><span class="meta">' + esc(u.by) + ' · ' + when(u.date) + '</span><p>' + esc(u.text) + '</p>' + (m ? '<div class="answer"><span class="meta">Message de ' + esc(m.name) + '</span>' + Dash.text(m.text, m.lang) + '</div>' : '') + (u.reply ? '<div class="answer"><span class="meta">Réponse · ' + when(u.answered) + '</span><p>' + esc(u.reply) + '</p></div>' : '') + '</article>'; }).join('') || '<div class="empty">Rien pour l’instant.</div>';
   $('bugs').innerHTML = D.bugs.map((b) => '<article class="card"><span class="kind ' + b.state + '">' + BS[b.state] + '</span>' + (b.v ? '<span class="tag">' + (b.state === 'out' ? 'dans la ' : 'pour la ') + esc(b.v) + '</span>' : '') + '<span class="tag">' + b.n + (b.n > 1 ? ' messages' : ' message') + '</span><h3>' + esc(b.title) + '</h3>' + (b.text ? '<p>' + esc(b.text) + '</p>' : '') + '</article>').join('') || '<div class="empty">Aucun bug noté.</div>';
   $('reps').innerHTML = D.reponses.map((r) => '<article class="card"><h3>' + esc(r.t) + '</h3><p>' + esc(r.fr) + '</p><p class="meta">' + esc(r.en) + '</p><div class="acts"><button class="btn" data-c="' + r.id + '|fr">Copier en français</button><button class="btn" data-c="' + r.id + '|en">Copier en anglais</button></div></article>').join('');
   const I = D.infos; $('next').textContent = I.next || '–'; $('alertc').hidden = !I.alert; $('alert').textContent = I.alert || ''; $('newsc').hidden = !I.news; $('news').textContent = I.news || '';
@@ -113,7 +113,7 @@ function draw() {
 }
 const card = (m) => {
   const b = m.bug && D.bugs.find((x) => x.id === m.bug), p = open && open.id === m.id ? open.p : '';
-  return '<article class="card" data-id="' + esc(m.id) + '"><div class="head"><span class="ini" aria-hidden="true">' + esc([...m.name][0] || '?').toUpperCase() + '</span><div><b>' + esc(m.name) + '</b><span class="meta">' + when(m.date) + (m.email ? ' · ' + esc(m.email) : ' · pas d’e-mail') + '</span></div><span class="kind ' + (KINDS[m.kind] ? m.kind : 'other') + '">' + (KINDS[m.kind] || 'Autre') + '</span></div><p>' + esc(m.text) + '</p>' +
+  return '<article class="card" data-id="' + esc(m.id) + '"><div class="head"><span class="ini" aria-hidden="true">' + esc([...m.name][0] || '?').toUpperCase() + '</span><div><b>' + esc(m.name) + '</b><span class="meta">' + when(m.date) + (m.email ? ' · ' + esc(m.email) : ' · pas d’e-mail') + '</span></div><span class="kind ' + (KINDS[m.kind] ? m.kind : 'other') + '">' + (KINDS[m.kind] || 'Autre') + '</span></div>' + Dash.text(m.text, m.lang) +
     '<div class="tags">' + (state ? '' : '<span class="kind ' + (m.state === 'new' ? 'st-new' : m.state) + '">' + ST[m.state] + '</span>') + '<span class="tag">' + esc(LG[m.lang] || '?') + '</span>' + (m.v ? '<span class="tag">v' + esc(m.v) + '</span>' : '') + (m.by ? '<span class="tag">Suivi par ' + esc(m.by) + '</span>' : '') + (b ? '<span class="tag">Bug : ' + esc(b.title) + '</span>' : '') + '</div>' + (m.note ? '<div class="answer"><span class="meta">Note de l’équipe</span><p>' + esc(m.note) + '</p></div>' : '') +
     '<div class="acts">' + (m.email ? '<button class="btn primary" data-p="rep">Répondre</button>' : '') + (m.state !== 'doing' ? '<button class="btn" data-s="doing">Je m’en occupe</button>' : '') + (m.state !== 'done' ? '<button class="btn" data-s="done">Réglé</button>' : '<button class="btn" data-s="new">Remettre à traiter</button>') + '<button class="btn" data-p="up">Remonter</button><button class="btn" data-p="note">Note et bug</button></div>' + (p ? panel(m, p) : '') + '</article>';
 };
@@ -136,7 +136,7 @@ $('fk').onchange = $('q').oninput = () => { if (!D) return; max = 40; open = nul
 $('more').onclick = () => { max += 40; drawMsgs(); };
 $('msgs').onchange = (e) => { if (!('r' in e.target.dataset)) return; const m = D.messages.find((x) => x.id === open.id), r = D.reponses.find((x) => x.id === e.target.value); if (r) e.target.closest('.panel').querySelector('[data-x]').value = r[lang(m)]; };
 $('msgs').onclick = async (e) => {
-  const b = e.target.closest('button'); if (!b) return;
+  const b = e.target.closest('button'); if (!b || 'tr' in b.dataset) return;
   const id = b.closest('.card').dataset.id, m = D.messages.find((x) => x.id === id), P = b.closest('.panel'), d = b.dataset, x = P && P.querySelector('[data-x]');
   if (d.p) { const same = open && open.id === id && open.p === d.p; open = null; drawMsgs(); draft = ''; if (!same) { open = { id, p: d.p }; const el = $('msgs').querySelector('.card[data-id="' + id + '"]'); if (el) el.insertAdjacentHTML('beforeend', panel(m, d.p)); } return; }
   if ('copy' in d) return copy(x.value, 'Réponse copiée');
