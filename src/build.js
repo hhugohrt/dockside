@@ -344,7 +344,7 @@ function sitemap() {
   // Adresse courte à partager : grwoth.io/securite
   write('securite/index.html', securityPage('fr'));
   write('sitemap.xml', sitemap());
-  write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: ${SITE}/sitemap.xml\n`);
+  write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /equipe/\n\nSitemap: ${SITE}/sitemap.xml\n`);
   write(INDEXNOW_KEY + '.txt', INDEXNOW_KEY);
   write('404.html', `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found · Grwoth Interface</title><meta name="robots" content="noindex"><link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/style.css?v=${V}"></head><body class="guide-page"><main class="article" style="text-align:center;padding-top:20vh"><p class="kicker">404</p><h1>Page not found.</h1><p class="article-lead">${LANGS.map((x) => `<a href="${home(x)}">${NAMES[x]}</a>`).join(' · ')}</p></main></body></html>\n`);
   console.log(`OK · v${VER} · ${MB} MB · ${reviews.length} avis · ${LANGS.length * 4 + 8} pages`);

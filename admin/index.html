@@ -106,8 +106,8 @@ td.n, th.n { text-align: right; }
 .rev .mail { color: #8ab4ff; text-decoration: none; } .rev .mail:hover { text-decoration: underline; }
 .tag { display: inline-block; padding: 1px 8px; border-radius: 99px; background: var(--card2); border: 1px solid var(--line); font-size: 11.5px; margin-left: 6px; color: var(--mute); }
 .note { color: var(--mute); font-size: 12.5px; }
-.tabs { display: flex; gap: 6px; padding: 14px 24px 0; max-width: 1240px; margin: 0 auto; }
-.tabs button { padding: 9px 18px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--mute); font: 600 13.5px Inter, "Segoe UI", system-ui, sans-serif; cursor: pointer; }
+.tabs { overflow-x: auto; scrollbar-width: none; display: flex; gap: 6px; padding: 14px 24px 0; max-width: 1240px; margin: 0 auto; }
+.tabs button { flex: none; padding: 9px 18px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--mute); font: 600 13.5px Inter, "Segoe UI", system-ui, sans-serif; cursor: pointer; }
 .tabs button.on { background: var(--fg); color: #000; border-color: transparent; }
 .vid { max-width: 760px; }
 .vid video { width: 100%; border-radius: 14px; background: #000; display: block; aspect-ratio: 16 / 9; }
@@ -169,6 +169,13 @@ td.n, th.n { text-align: right; }
 .an-card:hover .x { opacity: 1; }
 .an-plang { margin: 0 0 12px; }
 .tag.live { background: rgba(83,197,86,.15); color: #7ddc80; border-color: transparent; }
+@media (max-width: 600px) { .top { flex-wrap: wrap; padding: 12px 16px; gap: 8px; } .top .upd { display: none; } .tabs { padding: 14px 16px 0; } main { padding-left: 16px; padding-right: 16px; } }
+/* Équipe */
+.eq textarea, .eq select, .eq input[type=text] { width: 100%; font: inherit; color: var(--fg); background: var(--card2); border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; }
+.eq select { width: auto; } .eq textarea { resize: vertical; min-height: 60px; } .eq label { display: block; font-size: 13px; font-weight: 600; margin: 12px 0 6px; }
+.eq .line { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; } .eq .line input[type=text] { flex: 1; min-width: 160px; width: auto; }
+.eq .rev { display: block; content-visibility: visible; } .eq .quote { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--card2); } .eq .kind { margin-right: 6px; }
+.eq .lien { margin-top: 12px; padding: 12px; border-radius: 10px; background: rgba(51,140,237,.12); border: 1px solid rgba(51,140,237,.45); } .eq .lien code { display: block; overflow-wrap: anywhere; margin: 6px 0 10px; font-size: 12.5px; }
 </style>
 </head>
 <body>
@@ -199,7 +206,7 @@ td.n, th.n { text-align: right; }
     <button class="btn" id="logout">Déconnexion</button>
   </header>
 
-  <div class="tabs"><button class="on" data-tab="stats">Statistiques</button><button data-tab="msgs">Messages <span class="badge" id="msg-badge" hidden></span></button><button data-tab="bye">Désinstallations <span class="badge" id="bye-badge" hidden></span></button><button data-tab="annonce">Annonces</button><button data-tab="video">Vidéo</button></div>
+  <div class="tabs"><button class="on" data-tab="stats">Statistiques</button><button data-tab="msgs">Messages <span class="badge" id="msg-badge" hidden></span></button><button data-tab="bye">Désinstallations <span class="badge" id="bye-badge" hidden></span></button><button data-tab="equipe">Équipe <span class="badge" id="eq-badge" hidden></span></button><button data-tab="annonce">Annonces</button><button data-tab="video">Vidéo</button></div>
   <main id="tab-stats">
     <h2>Personnes qui ont l'app</h2>
     <div class="kpis" id="ikpis"></div>
@@ -280,6 +287,25 @@ td.n, th.n { text-align: right; }
       <p class="meta" id="v-meta">MP4 H.264 · 25 Mo</p>
     </div>
   </main>
+  <main id="tab-equipe" class="eq" hidden>
+    <h2>À voir</h2>
+    <div class="revs" id="eq-ups"><div class="empty">Chargement…</div></div>
+    <h2>Ce que l’équipe voit sur Grwoth</h2>
+    <form class="card" id="eq-infos">
+      <label for="eq-next">Prochaine version</label><input type="text" id="eq-next" maxlength="40" placeholder="1.7.86">
+      <label for="eq-news">Ce qui arrive</label><textarea id="eq-news" maxlength="2000" rows="6"></textarea>
+      <label for="eq-alert">Alertes antivirus en ce moment</label><textarea id="eq-alert" maxlength="1500" rows="4"></textarea>
+      <div class="line"><button class="btn primary">Enregistrer</button><span class="note" id="eq-test"></span></div>
+    </form>
+    <h2>Bugs connus</h2>
+    <div class="revs" id="eq-bugs"></div>
+    <h2>Accès</h2>
+    <div class="card"><h3>Inviter quelqu’un</h3><p class="sub">Tu lui envoies un lien, et la personne choisit son mot de passe. Le lien marche une seule fois, pendant 3 jours.</p>
+      <form class="line" id="eq-inv"><input type="text" id="eq-name" maxlength="40" placeholder="Son prénom ou son pseudo" aria-label="Son prénom ou son pseudo"><button class="btn primary">Créer le lien</button></form>
+      <div class="err" id="eq-err"></div><div class="lien" id="eq-lien" hidden><b id="eq-who"></b><code id="eq-url"></code><button class="btn" id="eq-copy">Copier le lien</button></div></div>
+    <div class="revs" id="eq-people"></div>
+    <p class="note">L’équipe lit les messages (avec les e-mails), les suit et te remonte ce qui compte. Elle ne voit pas tes statistiques et ne peut rien publier ni supprimer.</p>
+  </main>
   <main id="tab-annonce" hidden>
     <h2>En ce moment dans l'app</h2>
     <div class="revs" id="an-current"><div class="empty">Chargement…</div></div>
@@ -343,7 +369,7 @@ async function api(path, opts = {}) {
 }
 // Message d'erreur avec de quoi relancer
 const oops = (what) => '<div class="empty">Ça n’a pas chargé. <button class="btn" data-retry="' + what + '">Réessayer</button></div>';
-document.addEventListener('click', (e) => { const b = e.target.closest('button[data-retry]'); if (b) { b.disabled = true; b.textContent = 'Chargement…'; ({ load, msgs: loadMsgs, byes: loadByes })[b.dataset.retry](); } });
+document.addEventListener('click', (e) => { const b = e.target.closest('button[data-retry]'); if (b) { b.disabled = true; b.textContent = 'Chargement…'; ({ load, msgs: loadMsgs, byes: loadByes, equipe: loadEquipe })[b.dataset.retry](); } });
 function logout() { token = ''; localStorage.removeItem('grwoth-admin'); $('app').hidden = true; $('login').hidden = false; $('pw').value = ''; shownAt = ''; loadId++; }
 
 $('login-form').addEventListener('submit', async (e) => {
@@ -358,9 +384,9 @@ $('login-form').addEventListener('submit', async (e) => {
   $('go').disabled = false;
 });
 $('logout').onclick = logout;
-$('refresh').onclick = () => { load(); loadMsgs(); };
+$('refresh').onclick = () => { load(); loadMsgs(); loadEquipe(); };
 
-function show() { $('login').hidden = true; $('app').hidden = false; load(); loadMsgs(); }
+function show() { $('login').hidden = true; $('app').hidden = false; load(); loadMsgs(); loadEquipe(); }
 
 // ---------- Graphique en barres (une série, survol avec infobulle, tableau de données) ----------
 function bars(el, rows, color, label) {
@@ -588,6 +614,8 @@ for (const b of document.querySelectorAll('.tabs button')) b.onclick = () => {
   $('tab-msgs').hidden = b.dataset.tab !== 'msgs';
   $('tab-bye').hidden = b.dataset.tab !== 'bye';
   $('tab-annonce').hidden = b.dataset.tab !== 'annonce';
+  $('tab-equipe').hidden = b.dataset.tab !== 'equipe';
+  if (b.dataset.tab === 'equipe') loadEquipe();
   if (b.dataset.tab === 'annonce') loadAnnonce();
   if (b.dataset.tab === 'bye') loadByes();
   if (b.dataset.tab === 'msgs') loadMsgs();
@@ -647,6 +675,34 @@ $('bfilters').addEventListener('click', (e) => {
   for (const x of $('bfilters').querySelectorAll('button')) x.classList.toggle('on', x === b);
   renderByes();
 });
+
+// ---------- Équipe : remontées, infos, bugs, accès (page grwoth.io/equipe) ----------
+const AVIS = { ok: 'D’accord', later: 'Plus tard', no: 'Non' }, BUGS = { open: 'Signalé', fixed: 'Corrigé, bientôt en ligne', out: 'Sorti' };
+const at = (d) => new Date(d).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+let eqInfos = false;
+async function loadEquipe() {
+  let d;
+  try { d = await api('/equipe'); if (!d.people) throw new Error('server'); } catch (e) { if (e.message !== 'auth') $('eq-ups').innerHTML = oops('equipe'); return; }
+  const wait = d.ups.filter((u) => !u.answer);
+  $('eq-badge').hidden = !wait.length; $('eq-badge').textContent = wait.length;
+  const txt = {}; for (const t of $('eq-ups').querySelectorAll('textarea')) txt[t.closest('.rev').dataset.id] = t.value; // une réponse en cours d'écriture n'est pas perdue
+  const up = (u) => { const m = u.msg && d.messages.find((x) => x.id === u.msg); return '<article class="rev' + (u.answer ? '' : ' unread') + '" data-id="' + esc(u.id) + '">' + (u.urgent ? '<span class="kind bug">Urgent</span>' : '') + (u.answer ? '<span class="kind other">' + AVIS[u.answer] + '</span>' : '') + '<span class="meta"><b>' + esc(u.by) + '</b> · ' + at(u.date) + '</span><p>' + esc(u.text) + '</p>' + (m ? '<div class="quote"><span class="meta">Message de ' + esc(m.name) + (m.v ? ' · v' + esc(m.v) : '') + '</span><p>' + esc(m.text) + '</p></div>' : '') + (u.answer ? (u.reply ? '<div class="reply"><div class="rh">Ta réponse</div><p>' + esc(u.reply) + '</p></div>' : '') : '<div style="margin-top:10px"><textarea maxlength="1000" placeholder="Ajouter un mot (facultatif)" aria-label="Ta réponse"></textarea></div><div class="line"><button class="btn primary" data-v="ok">D’accord</button><button class="btn" data-v="later">Plus tard</button><button class="btn" data-v="no">Non</button></div>') + '</article>'; };
+  $('eq-ups').innerHTML = [...wait.sort((a, b) => !!b.urgent - !!a.urgent), ...d.ups.filter((u) => u.answer).slice(0, 10)].map(up).join('') || '<div class="empty">Rien à voir pour l’instant.</div>';
+  for (const t of $('eq-ups').querySelectorAll('textarea')) t.value = txt[t.closest('.rev').dataset.id] || '';
+  if (!eqInfos) { eqInfos = true; $('eq-next').value = d.infos.next || ''; $('eq-news').value = d.infos.news || ''; $('eq-alert').value = d.infos.alert || ''; }
+  $('eq-test').textContent = d.essai ? 'Version de test proposée à l’équipe : ' + d.essai.v : 'Aucune version de test proposée';
+  $('eq-bugs').innerHTML = d.bugs.map((b) => '<article class="rev" data-id="' + esc(b.id) + '"><b>' + esc(b.title) + '</b> <span class="tag">' + b.n + (b.n > 1 ? ' messages' : ' message') + '</span>' + (b.text ? '<p>' + esc(b.text) + '</p>' : '') + '<div class="line"><select aria-label="État">' + Object.entries(BUGS).map(([k, t]) => '<option value="' + k + '"' + (k === b.state ? ' selected' : '') + '>' + t + '</option>').join('') + '</select><input type="text" value="' + esc(b.v || '') + '" placeholder="Version (1.7.86)" aria-label="Version" style="flex:none;width:150px;min-width:0"><button class="btn" data-b="etat">Enregistrer</button><button class="btn danger" data-b="suppr">Supprimer</button></div></article>').join('') || '<div class="empty">Aucun bug noté.</div>';
+  $('eq-people').innerHTML = d.people.map((p) => '<article class="rev" data-id="' + esc(p.id) + '"><b>' + esc(p.name) + '</b> <span class="tag">' + (!p.active ? 'Accès coupé' : p.ready ? 'Accès actif' : p.invited ? 'Invitation envoyée' : 'Lien expiré') + '</span><span class="meta">' + (p.seen ? 'dernière connexion le ' + at(p.seen) : '') + '</span><div class="line"><button class="btn" data-w="lien">' + (p.active ? 'Nouveau lien' : 'Redonner l’accès') + '</button>' + (p.active ? '<button class="btn danger" data-w="couper">Couper l’accès</button>' : '') + '</div></article>').join('');
+}
+const eq = async (body) => { const j = await api('/equipe', { method: 'POST', body: JSON.stringify(body) }); if (j.error) throw new Error(j.error); return j; };
+const eqClick = (el, f) => $(el).addEventListener('click', async (e) => { const b = e.target.closest('button'); if (!b || !b.closest('.rev')) return; b.disabled = true; try { await f(b, b.closest('.rev')); } catch (x) { if (x.message !== 'auth') alert('Ça n’a pas marché. Réessaie.'); } b.disabled = false; loadEquipe(); });
+eqClick('eq-ups', (b, c) => b.dataset.v && eq({ action: 'repondre', id: c.dataset.id, answer: b.dataset.v, reply: c.querySelector('textarea').value }));
+eqClick('eq-bugs', (b, c) => b.dataset.b === 'suppr' ? confirm('Supprimer ce bug de la liste ?') && eq({ action: 'bug-suppr', id: c.dataset.id }) : b.dataset.b && eq({ action: 'bug-etat', id: c.dataset.id, state: c.querySelector('select').value, v: c.querySelector('input').value.trim() }));
+const eqLien = (j) => { $('eq-who').textContent = 'Lien pour ' + j.name + ' (à envoyer en message privé)'; $('eq-url').textContent = location.origin + '/equipe/#' + j.code; $('eq-lien').hidden = false; $('eq-lien').scrollIntoView({ block: 'center' }); };
+eqClick('eq-people', async (b, c) => { if (b.dataset.w === 'couper') return confirm('Couper cet accès ? La personne sera déconnectée tout de suite.') && eq({ action: 'couper', id: c.dataset.id }); if (b.dataset.w === 'lien' && confirm('Créer un nouveau lien ? Son ancien mot de passe ne marchera plus.')) eqLien(await eq({ action: 'inviter', id: c.dataset.id })); });
+$('eq-inv').addEventListener('submit', async (e) => { e.preventDefault(); $('eq-err').textContent = ''; try { eqLien(await eq({ action: 'inviter', name: $('eq-name').value })); $('eq-name').value = ''; loadEquipe(); } catch (x) { $('eq-err').textContent = { name: 'Écris un nom.', exists: 'Ce nom existe déjà : utilise « Nouveau lien » dessous.' }[x.message] || 'Ça n’a pas marché. Réessaie.'; } });
+$('eq-copy').onclick = async () => { try { await navigator.clipboard.writeText($('eq-url').textContent); $('eq-copy').textContent = 'Copié'; } catch { $('eq-copy').textContent = 'Sélectionne le lien pour le copier'; } setTimeout(() => { $('eq-copy').textContent = 'Copier le lien'; }, 2500); };
+$('eq-infos').addEventListener('submit', async (e) => { e.preventDefault(); const b = e.target.querySelector('button'); b.disabled = true; try { await eq({ action: 'infos', next: $('eq-next').value, news: $('eq-news').value, alert: $('eq-alert').value }); b.textContent = 'Enregistré'; } catch { b.textContent = 'Réessayer'; } b.disabled = false; setTimeout(() => { b.textContent = 'Enregistrer'; }, 2500); });
 
 // ---------- Messages envoyés depuis l'app (onglet « Nous écrire ») ----------
 const KINDS = { bug: 'Bug', idea: 'Idée', partner: 'Partenariat', other: 'Autre' };
