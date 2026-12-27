@@ -1,0 +1,102 @@
+// Commun aux deux dashboards : connexion (nom + mot de passe, enregistrée), menu, passage d'un dashboard à l'autre.
+// Tous les droits sont vérifiés par le serveur (/api/equipe) : rien ici ne protège quoi que ce soit.
+const Dash = (() => {
+  const API = 'https://grwoth-avis.netlify.app/api', page = document.body.dataset.page;
+  const $ = (i) => document.getElementById(i), esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const get = (k) => { try { return localStorage.getItem(k) || ''; } catch { return ''; } }, set = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch {} };
+  const ADMIN = 'grwoth-admin', TEAM = 'grwoth-equipe', WHO = 'grwoth-qui';
+  let token = get(ADMIN) || (page === 'equipe' ? get(TEAM) : ''), start = () => {};
+  const save = (t) => { token = t; const team = t.startsWith('e.'); set(ADMIN, team ? '' : t); set(TEAM, team ? t : ''); };
+  const ICONS = {
+    stats: '<path d="M4 20V11M10 20V4M16 20v-6M21 20H3"/>', msgs: '<path d="M4 5h16v11H9l-5 4z"/>', bye: '<path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h9"/>', equipe: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 5a3.3 3.3 0 0 1 0 6.3M18 14.6c2.200.8 3.500 2.700 3.500 5.400"/>',
+    annonce: '<path d="M4 10v4h3l8 4V6L7 10zM18.500 9.500a3.500 3.500 0 0 1 0 5"/>', video: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.500v5l4.500-2.500z"/>', ups: '<path d="M12 19V5M6 11l6-6 6 6"/>', bugs: '<path d="M8 9a4 4 0 0 1 8 0v5a4 4 0 0 1-8 0zM8 11H4M20 11h-4M8 15l-3 3M16 15l3 3M9 5.500 7.500 4M15 5.500 16.500 4"/>',
+    rep: '<path d="M5 4h14v16H5zM9 9h6M9 13h6"/>', etat: '<path d="M12 4v10M8 10l4 4 4-4M5 19h14"/>', refresh: '<path d="M20 11a8 8 0 1 0-2.300 6.300M20 5v6h-6"/>',
+  };
+  const svg = (n) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[n] + '</svg>';
+
+  async function api(path, opts = {}) {
+    const go = () => fetch(API + path, { ...opts, signal: AbortSignal.timeout(40000), headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}), ...(opts.headers || {}) } });
+    let r = null;
+    try { r = await go(); } catch (e) { if (opts.method) throw e; }
+    // Lecture ratée (réseau coupé, serveur occupé) : un seul nouvel essai, une seconde plus tard
+    if (!opts.method && (!r || r.status >= 500)) { await new Promise((ok) => setTimeout(ok, 1000)); r = await go(); }
+    if (r.status === 401) { logout(); throw new Error('auth'); }
+    if (r.status >= 500) throw new Error('server');
+    const j = await r.json();
+    if (path === '/equipe' && j && j.token) save(j.token);
+    if (path === '/equipe' && j && j.me) { set(WHO, JSON.stringify({ name: j.me.name, admin: j.me.admin, team: (j.people || []).filter((p) => p.active).map((p) => p.name) })); who(); }
+    return j;
+  }
+
+  // ---------- Connexion ----------
+  const ERR = { password: 'Nom ou mot de passe incorrect.', wait: 'Trop d’essais. Réessaie dans 15 minutes.', short: 'Il faut au moins 8 caractères.', name: 'Ne mets pas ton prénom dans le mot de passe.', expired: 'Ce premier mot de passe a expiré. Demande qu’on le réactive.' };
+  const pw = (id, label, auto) => '<label for="' + id + '">' + label + '<span class="pw"><input class="field" type="password" id="' + id + '" autocomplete="' + auto + '" required><button type="button" data-voir="' + id + '">Voir</button></span></label>';
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-voir]'); if (b) { const f = $(b.dataset.voir), v = f.type === 'password'; f.type = v ? 'text' : 'password'; b.textContent = v ? 'Cacher' : 'Voir'; } });
+  async function ask(body) {
+    try { const r = await fetch(API + '/equipe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'login', ...body }), signal: AbortSignal.timeout(30000) }); return await r.json(); } catch { return { error: 'net' }; }
+  }
+  function enter(j) { save(j.token); if (j.to !== page) location.replace('/' + j.to + '/'); else open(); }
+  function form(title, text, fields, button, submit) {
+    $('login').innerHTML = '<form><div><img src="/g-white.png" alt=""><h1></h1></div><p></p>' + fields + '<button class="btn primary">' + button + '</button><div class="err" role="alert"></div></form>';
+    const f = $('login').firstChild, err = f.querySelector('.err'), b = f.querySelector('.btn.primary');
+    f.querySelector('h1').textContent = title; f.querySelector('p').textContent = text;
+    f.onsubmit = async (e) => { e.preventDefault(); err.textContent = ''; b.disabled = true; const x = await submit(); if (x) err.textContent = ERR[x] || (x === 'net' || x === 'server' ? 'Connexion impossible. Réessaie.' : x); b.disabled = false; };
+    (f.querySelector('input:not([readonly])') || b).focus();
+  }
+  function login() {
+    $('app').hidden = true; $('login').hidden = false;
+    form('Connexion', 'Entre ton nom et ton mot de passe.', '<label for="l-name">Nom d’utilisateur<input class="field" id="l-name" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>' + pw('l-pw', 'Mot de passe', 'current-password'), 'Se connecter', async () => {
+      const name = $('l-name').value, password = $('l-pw').value, j = await ask({ name, password });
+      if (j.first) return first(j.name, password);
+      if (!j.token) return j.error || 'server';
+      enter(j);
+    });
+  }
+  // Première connexion : aucun accès avant d'avoir choisi un vrai mot de passe
+  function first(name, password) {
+    form('Bienvenue ' + name, 'Choisis ton mot de passe à toi : 8 caractères minimum, sans ton prénom.', '<input type="text" name="username" autocomplete="username" readonly hidden value="' + esc(name) + '">' + pw('l-new', 'Nouveau mot de passe', 'new-password') + pw('l-new2', 'Encore une fois', 'new-password'), 'Enregistrer et entrer', async () => {
+      if ($('l-new').value !== $('l-new2').value) return 'Les deux mots de passe sont différents.';
+      const j = await ask({ name, password, next: $('l-new').value });
+      if (!j.token) return j.error || 'server';
+      enter(j);
+    });
+  }
+  function logout() { if ($('app').hidden && !token) return; token = ''; for (const k of [ADMIN, TEAM, WHO]) set(k, ''); document.dispatchEvent(new Event('dash-out')); login(); }
+
+  // ---------- Menu, titre et passage d'un dashboard à l'autre ----------
+  function who() {
+    let w = {}; try { w = JSON.parse(get(WHO)) || {}; } catch {}
+    if (!w.name) return;
+    const team = w.team || [], label = team.length === 1 ? team[0] : 'Équipe';
+    $('switch').hidden = !w.admin;
+    $('switch').innerHTML = w.admin ? [['admin', w.name], ['equipe', label]].map(([p, t]) => '<a href="/' + p + '/"' + (p === page ? ' class="on" aria-current="page"' : '') + '>' + esc(t) + '</a>').join('') : '';
+    $('me').textContent = w.name[0].toUpperCase();
+    $('me-txt').innerHTML = '<b>' + esc(w.name) + '</b>' + (w.admin ? 'Accès à tous les dashboards' : 'Discord et aide');
+    $('me-pw').hidden = !!w.admin;
+  }
+  function tab(name, keep = true) {
+    const b = document.querySelector('.tabs button[data-tab="' + name + '"]') || document.querySelector('.tabs button');
+    for (const x of document.querySelectorAll('.tabs button')) { const on = x === b; x.classList.toggle('on', on); on ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'); $('tab-' + x.dataset.tab).hidden = !on; }
+    $('title').textContent = b.dataset.title || b.querySelector('span').textContent;
+    if (keep) { history.replaceState(null, '', '#' + b.dataset.tab); scrollTo(0, 0); }
+    document.dispatchEvent(new CustomEvent('dash-tab', { detail: b.dataset.tab }));
+  }
+  function open() { $('login').hidden = true; $('login').innerHTML = ''; $('app').hidden = false; who(); start(); tab(location.hash.slice(1), false); }
+  function change() {
+    const d = document.createElement('dialog');
+    d.innerHTML = '<form><h2>Changer mon mot de passe</h2>' + pw('c-old', 'Mot de passe actuel', 'current-password') + pw('c-new', 'Nouveau mot de passe', 'new-password') + '<div class="err" role="alert"></div><div class="line"><button type="button" class="btn" data-x>Annuler</button><button class="btn primary">Enregistrer</button></div></form>';
+    document.body.append(d); d.onclose = () => d.remove(); d.querySelector('[data-x]').onclick = () => d.close();
+    d.firstChild.onsubmit = async (e) => { e.preventDefault(); const j = await api('/equipe', { method: 'POST', body: JSON.stringify({ action: 'passe', password: $('c-old').value, next: $('c-new').value }) }).catch(() => ({ error: 'net' })); if (j.ok) { save(j.token); d.close(); } else d.querySelector('.err').textContent = j.error === 'password' ? 'Le mot de passe actuel est faux.' : ERR[j.error] || 'Ça n’a pas marché. Réessaie.'; };
+    d.showModal();
+  }
+  function init(fn) {
+    start = fn;
+    for (const b of document.querySelectorAll('.tabs button')) { b.insertAdjacentHTML('afterbegin', svg(b.dataset.tab)); b.onclick = () => tab(b.dataset.tab); }
+    $('refresh').innerHTML = svg('refresh');
+    $('logout').onclick = logout; $('me-pw').onclick = () => { $('menu').open = false; change(); };
+    document.addEventListener('click', (e) => { if (!e.target.closest('#menu')) $('menu').open = false; });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('menu').open = false; });
+    if (token) open(); else if (page === 'admin' && get(TEAM)) location.replace('/equipe/'); else login();
+  }
+  return { api, init, logout, tab, esc, get, set, token: () => token, API };
+})();
