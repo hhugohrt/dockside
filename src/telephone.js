@@ -15,19 +15,19 @@ exports.HEAD = `<script>(function(n){if(/Android|iPhone|iPad|iPod|Mobile/i.test(
 exports.tip = (l) => `<p class="ph-tip">${T[l].tip}</p>`;
 
 const script = (l, url) => `<script>
-if (document.documentElement.classList.contains('phone')) for (const a of document.querySelectorAll('[data-dl]')) {
-  a.removeAttribute('data-dl'); a.href = '${url}'; let back = 0;
+if (document.documentElement.classList.contains('phone')) { const via = (new URLSearchParams(location.search).get('via') || '').toLowerCase().replace(/[^a-z0-9-]/g, ''), url = via ? 'https://grwoth.io/' + via : '${url}'; for (const a of document.querySelectorAll('[data-dl]')) {
+  a.removeAttribute('data-dl'); a.href = url; let back = 0;
   a.addEventListener('click', async (e) => {
     e.preventDefault();
-    if (navigator.share) { try { await navigator.share({ title: 'Grwoth Interface', text: ${JSON.stringify(T[l].text)}, url: '${url}' }); return; } catch (x) { if (x.name === 'AbortError') return; } }
+    if (navigator.share) { try { await navigator.share({ title: 'Grwoth Interface', text: ${JSON.stringify(T[l].text)}, url }); return; } catch (x) { if (x.name === 'AbortError') return; } }
     let ok = false;
-    try { await navigator.clipboard.writeText('${url}'); ok = true; } catch (x) {
-      const t = document.createElement('textarea'); t.value = '${url}'; t.style.cssText = 'position:fixed;opacity:0'; t.readOnly = true; document.body.append(t); t.select(); t.setSelectionRange(0, 99); try { ok = document.execCommand('copy'); } catch (y) {} t.remove();
+    try { await navigator.clipboard.writeText(url); ok = true; } catch (x) {
+      const t = document.createElement('textarea'); t.value = url; t.style.cssText = 'position:fixed;opacity:0'; t.readOnly = true; document.body.append(t); t.select(); t.setSelectionRange(0, 99); try { ok = document.execCommand('copy'); } catch (y) {} t.remove();
     }
-    if (!ok) { location.href = 'mailto:?subject=Grwoth%20Interface&body=${encodeURIComponent(url)}'; return; }
+    if (!ok) { location.href = 'mailto:?subject=Grwoth%20Interface&body=' + encodeURIComponent(url); return; }
     a.classList.add('copied'); clearTimeout(back); back = setTimeout(() => a.classList.remove('copied'), 3200);
   });
-}
+} }
 </script>
 `;
 

@@ -1,5 +1,5 @@
 // Mesure d'audience sans cookie (compteurs agrégés par jour, rien de personnel)
-(function(){var T='https://grwoth-avis.netlify.app/api/track',L=(document.documentElement.lang||'en').slice(0,2),q=new URLSearchParams(location.search);function s(t){try{var b=JSON.stringify({t:t,p:location.pathname,l:L,r:document.referrer,s:q.get('ref')||q.get('utm_source')||''});if(!(navigator.sendBeacon&&navigator.sendBeacon(T,new Blob([b],{type:'text/plain'}))))fetch(T,{method:'POST',body:b,keepalive:true,mode:'no-cors'})}catch(e){}}if(!/^(localhost|127\.)/.test(location.hostname)){s('view');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-dl]');if(a)s('dl')},true)}})();
+(function(){var T='https://grwoth-avis.netlify.app/api/track',L=(document.documentElement.lang||'en').slice(0,2),q=new URLSearchParams(location.search),V=(q.get('via')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,24);function s(t){try{var b=JSON.stringify({t:t,p:location.pathname,l:L,r:document.referrer,s:q.get('ref')||q.get('utm_source')||V&&'lien '+V||'',a:V||undefined});if(!(navigator.sendBeacon&&navigator.sendBeacon(T,new Blob([b],{type:'text/plain'}))))fetch(T,{method:'POST',body:b,keepalive:true,mode:'no-cors'})}catch(e){}}if(!/^(localhost|127\.)/.test(location.hostname)){s('view');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-dl]');if(a)s('dl')},true)}if(V)document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a&&a.origin===location.origin&&!a.download&&a.search.indexOf('via=')<0){var u=new URL(a.href);u.searchParams.set('via',V);a.href=u.href}},true)})();
 
 // ---------- Langue : une vraie page par langue (/, /fr/, /es/, /it/, /de/, /zh/) ----------
 const LANG = (document.documentElement.lang || 'en').slice(0, 2);
@@ -27,7 +27,7 @@ for (const a of document.querySelectorAll('[data-setlang]')) a.addEventListener(
   try { saved = localStorage.getItem('lang'); } catch {}
   if (saved === 'en') return;
   const nav = (saved || (navigator.languages && navigator.languages[0]) || navigator.language || '').slice(0, 2).toLowerCase();
-  if (['fr', 'es', 'it', 'de', 'zh'].includes(nav)) location.replace('/' + nav + '/' + location.hash);
+  if (['fr', 'es', 'it', 'de', 'zh'].includes(nav)) location.replace('/' + nav + '/' + location.search + location.hash);
 })();
 // Menu des langues
 const langMenu = document.querySelector('.lang-menu');

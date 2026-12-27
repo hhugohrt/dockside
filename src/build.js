@@ -57,7 +57,7 @@ const PHONE = require('./telephone.js');
 const BACKUP = require('./secours.js');
 const template = fs.readFileSync(path.join(__dirname, 'template.html'), 'utf8');
 // Mesure d'audience sans cookie, pour les pages sans main.js
-const TRACK = `(function(){var T='https://grwoth-avis.netlify.app/api/track',L=(document.documentElement.lang||'en').slice(0,2),q=new URLSearchParams(location.search);function s(t){try{var b=JSON.stringify({t:t,p:location.pathname,l:L,r:document.referrer,s:q.get('ref')||q.get('utm_source')||''});if(!(navigator.sendBeacon&&navigator.sendBeacon(T,new Blob([b],{type:'text/plain'}))))fetch(T,{method:'POST',body:b,keepalive:true,mode:'no-cors'})}catch(e){}}if(!/^(localhost|127\\.)/.test(location.hostname)){s('view');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-dl]');if(a)s('dl')},true)}})();`;
+const TRACK = `(function(){var T='https://grwoth-avis.netlify.app/api/track',L=(document.documentElement.lang||'en').slice(0,2),q=new URLSearchParams(location.search),V=(q.get('via')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,24);function s(t){try{var b=JSON.stringify({t:t,p:location.pathname,l:L,r:document.referrer,s:q.get('ref')||q.get('utm_source')||V&&'lien '+V||'',a:V||undefined});if(!(navigator.sendBeacon&&navigator.sendBeacon(T,new Blob([b],{type:'text/plain'}))))fetch(T,{method:'POST',body:b,keepalive:true,mode:'no-cors'})}catch(e){}}if(!/^(localhost|127\\.)/.test(location.hostname)){s('view');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-dl]');if(a)s('dl')},true)}if(V)document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a&&a.origin===location.origin&&!a.download&&a.search.indexOf('via=')<0){var u=new URL(a.href);u.searchParams.set('via',V);a.href=u.href}},true)})();`;
 const V = Math.floor(Date.now() / 1000);
 
 // Valeurs EN tirées du modèle (pour la FAQ en données structurées)
@@ -343,9 +343,14 @@ function sitemap() {
   write('.nojekyll', '');
   // Adresse courte à partager : grwoth.io/securite
   write('securite/index.html', securityPage('fr'));
+  { // main.js garde une copie du script de visites : toujours la même que TRACK
+    const js = fs.readFileSync(path.join(ROOT, 'main.js'), 'utf8').split('\n'), i = js.findIndex((x) => x.includes('/api/track'));
+    if (i < 0) throw new Error('main.js : script de visites introuvable');
+    js[i] = TRACK; write('main.js', js.join('\n'));
+  }
   write('sitemap.xml', sitemap());
   write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /equipe/\n\nSitemap: ${SITE}/sitemap.xml\n`);
   write(INDEXNOW_KEY + '.txt', INDEXNOW_KEY);
-  write('404.html', `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found · Grwoth Interface</title><meta name="robots" content="noindex"><link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/style.css?v=${V}"></head><body class="guide-page"><main class="article" style="text-align:center;padding-top:20vh"><p class="kicker">404</p><h1>Page not found.</h1><p class="article-lead">${LANGS.map((x) => `<a href="${home(x)}">${NAMES[x]}</a>`).join(' · ')}</p></main></body></html>\n`);
+  write('404.html', require('./lien404.js')({ LANGS, NAMES, home, SITE, V }));
   console.log(`OK · v${VER} · ${MB} MB · ${reviews.length} avis · ${LANGS.length * 4 + 8} pages`);
 })();

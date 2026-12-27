@@ -10,7 +10,8 @@ const Dash = (() => {
   const ICONS = {
     stats: '<path d="M4 20V11M10 20V4M16 20v-6M21 20H3"/>', msgs: '<path d="M4 5h16v11H9l-5 4z"/>', bye: '<path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h9"/>', equipe: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 5a3.3 3.3 0 0 1 0 6.3M18 14.6c2.200.8 3.500 2.700 3.500 5.400"/>',
     annonce: '<path d="M4 10v4h3l8 4V6L7 10zM18.500 9.500a3.500 3.500 0 0 1 0 5"/>', video: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.500v5l4.500-2.500z"/>', ups: '<path d="M12 19V5M6 11l6-6 6 6"/>', bugs: '<path d="M8 9a4 4 0 0 1 8 0v5a4 4 0 0 1-8 0zM8 11H4M20 11h-4M8 15l-3 3M16 15l3 3M9 5.500 7.500 4M15 5.500 16.500 4"/>',
-    rep: '<path d="M5 4h14v16H5zM9 9h6M9 13h6"/>', etat: '<path d="M12 4v10M8 10l4 4 4-4M5 19h14"/>', refresh: '<path d="M20 11a8 8 0 1 0-2.300 6.300M20 5v6h-6"/>',
+    rep: '<path d="M5 4h14v16H5zM9 9h6M9 13h6"/>', etat: '<path d="M12 4v10M8 10l4 4 4-4M5 19h14"/>', liens: '<path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/>',
+    refresh: '<path d="M20 11a8 8 0 1 0-2.300 6.300M20 5v6h-6"/>',
   };
   const svg = (n) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[n] + '</svg>';
 
@@ -144,7 +145,81 @@ const Dash = (() => {
     b.disabled = false;
   });
 
+  // ---------- Graphique en barres (une série, survol avec infobulle, tableau de données) ----------
+  const fmt = (n) => Number(n || 0).toLocaleString('fr-FR');
+  function bars(el, rows, color, label) {
+    el._bars = [rows, color, label];
+    const W = Math.max(240, el.clientWidth || 560), H = 190, L = 34, B = 22, T = 8;
+    const max = Math.max(1, ...rows.map((r) => r.v));
+    const tick = (() => { const raw = Math.max(1, max / 4), p = Math.pow(10, Math.floor(Math.log10(raw))); for (const m of [1, 2, 5, 10]) if (m * p >= raw) return m * p; })();
+    const nice = tick * 4;
+    const step = (W - L) / rows.length, bw = Math.max(2, step - 2);
+    const y = (v) => H - B - (v / nice) * (H - B - T);
+    let g = '';
+    for (let i = 0; i <= 4; i++) {
+      const v = (nice / 4) * i, yy = y(v);
+      g += `<line x1="${L}" x2="${W}" y1="${yy}" y2="${yy}" stroke="${i ? 'var(--grid)' : 'var(--axis)'}" stroke-width="1"/>`;
+      g += `<text x="${L - 6}" y="${yy + 4}" text-anchor="end" font-size="11" fill="var(--mute)">${fmt(v % 1 ? v.toFixed(1) : v)}</text>`;
+    }
+    rows.forEach((r, i) => {
+      const x = L + i * step + 1, top = y(r.v), h = H - B - top;
+      if (h > 0) {
+        const rr = Math.min(4, bw / 2, h);
+        g += `<path d="M${x},${H - B} V${top + rr} Q${x},${top} ${x + rr},${top} H${x + bw - rr} Q${x + bw},${top} ${x + bw},${top + rr} V${H - B} Z" fill="${color}"/>`;
+      }
+      if ((i % 5 === 0 && (W > 420 || rows.length - i > 5)) || i === rows.length - 1) g += `<text x="${x + bw / 2}" y="${H - 6}" text-anchor="middle" font-size="11" fill="var(--mute)">${r.short}</text>`;
+      g += `<rect class="hit" data-i="${i}" x="${L + i * step}" y="${T}" width="${step}" height="${H - B - T}" fill="transparent"/>`;
+    });
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(label)}">${g}</svg><div class="tip" hidden></div>
+      <details class="data"><summary>Voir les données</summary><table><tr><th>Jour</th><th class="n">${esc(label)}</th></tr>${rows.map((r) => `<tr><td>${r.long}</td><td class="n">${fmt(r.v)}</td></tr>`).join('')}</table></details>`;
+    const tip = el.querySelector('.tip'), svg = el.querySelector('svg');
+    svg.addEventListener('mousemove', (e) => {
+      const t = e.target.closest('.hit');
+      if (!t) { tip.hidden = true; return; }
+      const r = rows[+t.dataset.i], box = svg.getBoundingClientRect(), k = box.width / W;
+      tip.innerHTML = `${r.long}<br><b>${fmt(r.v)}</b> ${esc(label.toLowerCase())}`;
+      tip.style.left = (L + (+t.dataset.i + 0.5) * step) * k + 'px';
+      tip.style.top = (y(r.v) * (box.height / H) - 6) + 'px';
+      tip.hidden = false;
+    });
+    svg.addEventListener('mouseleave', () => { tip.hidden = true; });
+  }
+  const dayLabels = (day) => { const d = new Date(day + 'T12:00:00'); return { short: d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }), long: d.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'long' }) }; };
+  let lastW = innerWidth;
+  const redraw = () => { for (const el of document.querySelectorAll('.chart')) if (el._bars && el.clientWidth) bars(el, ...el._bars); };
+  addEventListener('resize', () => { if (innerWidth !== lastW) { lastW = innerWidth; redraw(); } });
+  document.addEventListener('dash-tab', redraw);
+
+  // ---------- Onglet « Liens » : grwoth.io/nom (le même dans les deux dashboards) ----------
+  const nb = (x) => Number(x || 0).toLocaleString('fr-FR'), s = (n) => (n > 1 ? 's' : '');
+  function liens() {
+    const el = $('tab-liens'); let list = null;
+    el.innerHTML = '<p class="note">Crée un lien pour quelqu’un, par exemple grwoth.io/tom. Il le met dans sa bio, et tu vois combien de gens ont installé Grwoth grâce à lui.</p><form class="card new-link"><label for="li-name">Nom du lien</label><div><span class="pre"><i>grwoth.io/</i><input class="field" id="li-name" maxlength="30" placeholder="tom" autocapitalize="none" autocomplete="off" spellcheck="false" required></span><button class="btn primary">Créer le lien</button></div><div class="err" role="alert"></div></form><div id="li-list"><div class="empty">Chargement…</div></div><p class="note"><b>Les installations sont une estimation.</b> On compte un nouveau PC quand il installe Grwoth dans les 3 jours, avec la même connexion internet que la visite. Quelqu’un qui ouvre le lien en 4G puis installe chez lui n’est pas compté.</p>';
+    const err = el.querySelector('.err'), send = async (b) => { const j = await api('/equipe', { method: 'POST', body: JSON.stringify(b) }); if (j.error) throw new Error(j.error); return j; };
+    const card = (l) => '<article class="card link' + (l.off ? ' off' : '') + '"><div class="lh"><div><b>grwoth.io/' + esc(l.slug) + '</b><span>' + (l.off ? 'Désactivé · ' : '') + 'créé par ' + esc(l.by) + ' le ' + new Date(l.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }) + '</span></div>' + (l.off ? '' : '<button class="btn" data-copie="' + esc(l.slug) + '">Copier le lien</button>') + '</div><dl><div class="main"><dt>Installations</dt><dd>' + nb(l.installs) + '</dd><small>' + (l.installs ? nb(l.kept) + (l.kept > 1 ? ' l’ont encore' : ' l’a encore') : 'pas encore') + '</small></div><div><dt>Visites</dt><dd>' + nb(l.visits) + '</dd><small>' + nb(l.visits7) + ' sur 7 jours</small></div><div><dt>Clics « Télécharger »</dt><dd>' + nb(l.clicks) + '</dd><small>sur ordinateur</small></div></dl><button class="tr" data-off="' + esc(l.slug) + '">' + (l.off ? 'Réactiver' : 'Désactiver') + '</button></article>';
+    async function load() {
+      try { list = (await api('/equipe?liens=1')).liens; if (!list) throw 0; } catch { if (!list && token) $('li-list').innerHTML = '<div class="empty">Ça n’a pas chargé. Appuie sur le bouton d’actualisation, en haut.</div>'; return; }
+      const t = list.reduce((n, l) => n + l.installs, 0);
+      $('li-list').innerHTML = list.length ? '<h2>' + nb(t) + ' installation' + s(t) + ' avec ' + nb(list.length) + ' lien' + s(list.length) + '</h2><div class="links-grid">' + list.map(card).join('') + '</div>' : '<div class="empty">Aucun lien pour l’instant.</div>';
+    }
+    el.querySelector('form').onsubmit = async (e) => {
+      e.preventDefault(); const b = el.querySelector('.new-link .btn'), i = $('li-name'); err.textContent = ''; b.disabled = true;
+      try { await send({ action: 'lien', name: i.value }); i.value = ''; await load(); } catch (x) { err.textContent = { name: 'Écris un nom de 2 à 24 lettres ou chiffres.', reserved: 'Ce nom est déjà utilisé par le site. Choisis-en un autre.', exists: 'Ce lien existe déjà.' }[x.message] || 'Ça n’a pas marché. Réessaie.'; }
+      b.disabled = false;
+    };
+    el.addEventListener('click', async (e) => {
+      const b = e.target.closest('[data-copie], [data-off]'); if (!b) return;
+      if (b.dataset.copie) { try { await navigator.clipboard.writeText('https://grwoth.io/' + b.dataset.copie); b.textContent = 'Copié'; } catch { b.textContent = 'grwoth.io/' + b.dataset.copie; } setTimeout(() => { b.textContent = 'Copier le lien'; }, 2200); return; }
+      const l = list.find((x) => x.slug === b.dataset.off); if (!l.off && !confirm('Désactiver grwoth.io/' + l.slug + ' ? Le lien ne marchera plus, mais ses chiffres restent.')) return;
+      b.disabled = true; try { await send({ action: 'lien-off', slug: l.slug, off: !l.off }); await load(); } catch { b.disabled = false; b.textContent = 'Réessayer'; }
+    });
+    document.addEventListener('dash-tab', ({ detail: t }) => { if (t === 'liens') load(); });
+    document.addEventListener('dash-out', () => { list = null; $('li-list').innerHTML = ''; });
+    $('refresh').addEventListener('click', () => { if (!el.hidden) load(); });
+  }
+
   function init(fn) {
+    liens();
     start = fn;
     for (const b of document.querySelectorAll('.tabs button')) { b.insertAdjacentHTML('afterbegin', svg(b.dataset.tab)); b.onclick = () => tab(b.dataset.tab); }
     $('refresh').innerHTML = svg('refresh');
@@ -153,5 +228,5 @@ const Dash = (() => {
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('menu').open = false; });
     if (token) open(); else if (page === 'admin' && get(TEAM)) location.replace('/equipe/'); else login();
   }
-  return { api, init, logout, tab, text, foreign, esc, get, set, token: () => token, API };
+  return { bars, dayLabels, api, init, logout, tab, text, foreign, esc, get, set, token: () => token, API };
 })();

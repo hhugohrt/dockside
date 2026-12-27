@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/admin/dash.css?v=2">
+<link rel="stylesheet" href="/admin/dash.css?v=3">
 <style>
 .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 @media (max-width: 1240px) { .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -25,10 +25,10 @@
 @media (max-width: 900px) { .grid2, .grid3 { grid-template-columns: minmax(0, 1fr); } }
 .card h3 { margin: 0 0 2px; font-size: 15px; }
 .card .sub { color: var(--mute); font-size: 12.5px; margin: 0 0 12px; }
-.chart { position: relative; }
-.chart svg { display: block; width: 100%; height: 190px; overflow: visible; }
-.chart .tip { position: absolute; pointer-events: none; background: #2a2a2a; border: 1px solid var(--line); border-radius: 8px; padding: 6px 9px; font-size: 12px; white-space: nowrap; transform: translate(-50%, -100%); box-shadow: 0 8px 20px rgba(0,0,0,.4); }
-.chart .tip b { font-size: 14px; }
+
+
+
+
 details.data { margin-top: 8px; color: var(--mute); font-size: 12.5px; }
 details.data summary { cursor: pointer; }
 table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
@@ -146,7 +146,7 @@ td.n, th.n { text-align: right; }
 <div id="app" class="shell" hidden>
   <aside class="side">
     <div class="brand"><img src="/g-white.png" alt=""><b>Grwoth</b></div>
-    <nav class="tabs" aria-label="Menu"><button data-tab="stats" data-title="Statistiques"><span>Stats</span></button><button data-tab="msgs"><span>Messages</span><span class="badge" id="msg-badge" hidden></span></button><button data-tab="bye" data-title="Désinstallations"><span>Départs</span><span class="badge" id="bye-badge" hidden></span></button><button data-tab="equipe"><span>Équipe</span><span class="badge" id="eq-badge" hidden></span></button><button data-tab="annonce" data-title="Annonces"><span>Annonces</span></button><button data-tab="video"><span>Vidéo</span></button></nav>
+    <nav class="tabs" aria-label="Menu"><button data-tab="stats" data-title="Statistiques"><span>Stats</span></button><button data-tab="msgs"><span>Messages</span><span class="badge" id="msg-badge" hidden></span></button><button data-tab="bye" data-title="Désinstallations"><span>Départs</span><span class="badge" id="bye-badge" hidden></span></button><button data-tab="equipe"><span>Équipe</span><span class="badge" id="eq-badge" hidden></span></button><button data-tab="liens" data-title="Liens perso"><span>Liens</span></button><button data-tab="annonce" data-title="Annonces"><span>Annonces</span></button><button data-tab="video"><span>Vidéo</span></button></nav>
     <div class="links"><a href="/" target="_blank">Voir le site</a><a href="https://github.com/hhugohrt/dockside/releases" target="_blank" rel="noopener">Releases GitHub</a><a href="https://search.google.com/search-console?resource_id=sc-domain:grwoth.io" target="_blank" rel="noopener">Search Console</a><a href="https://app.netlify.com/" target="_blank" rel="noopener">Netlify</a></div>
   </aside>
   <header class="top"><h1 id="title"></h1><span class="sp"></span><span class="upd" id="upd"></span><div class="switch" id="switch" hidden></div><button class="round" id="refresh" aria-label="Actualiser" title="Actualiser"></button>
@@ -248,8 +248,9 @@ td.n, th.n { text-align: right; }
       <form class="line" id="eq-inv"><input type="text" id="eq-name" maxlength="40" placeholder="Son prénom" aria-label="Son prénom"><button class="btn primary">Créer le compte</button></form>
       <div class="err" id="eq-err"></div></div>
     <div class="revs" id="eq-people"></div>
-    <p class="note">L’équipe lit les messages (avec les e-mails), les suit et te remonte ce qui compte. De tes statistiques, elle voit seulement trois chiffres : installés, encore installés, supprimés. Elle ne peut rien publier ni supprimer.</p>
+    <p class="note">L’équipe lit les messages (avec les e-mails), les suit et te remonte ce qui compte. De tes statistiques, elle voit seulement les installations, les ouvertures de l’app et les suppressions. Elle ne peut rien publier ni supprimer.</p>
   </main>
+  <main id="tab-liens" hidden></main>
   <main id="tab-annonce" hidden>
     <h2>En ce moment dans l'app</h2>
     <div class="revs" id="an-current"><div class="empty">Chargement…</div></div>
@@ -292,7 +293,7 @@ td.n, th.n { text-align: right; }
   </main>
 </div>
 
-<script src="/admin/dash.js?v=2"></script>
+<script src="/admin/dash.js?v=3"></script>
 <script>
 const API = 'https://grwoth-avis.netlify.app/api';
 const $ = (id) => document.getElementById(id);
@@ -300,7 +301,7 @@ const fmt = (n) => Number(n || 0).toLocaleString('fr-FR');
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const country = (() => { try { const d = new Intl.DisplayNames(['fr'], { type: 'region' }); return (c) => (c && c !== '??' ? d.of(c) : 'Inconnu'); } catch { return (c) => c; } })();
 const LANGS = { en: 'Anglais', fr: 'Français', es: 'Espagnol', it: 'Italien', de: 'Allemand', zh: 'Chinois' };
-const api = Dash.api;
+const api = Dash.api, { bars, dayLabels } = Dash;
 // Message d'erreur avec de quoi relancer
 const oops = (what) => '<div class="empty">Ça n’a pas chargé. <button class="btn" data-retry="' + what + '">Réessayer</button></div>';
 document.addEventListener('click', (e) => { const b = e.target.closest('button[data-retry]'); if (b) { b.disabled = true; b.textContent = 'Chargement…'; ({ load, msgs: loadMsgs, byes: loadByes, equipe: loadEquipe })[b.dataset.retry](); } });
@@ -308,44 +309,7 @@ document.addEventListener('dash-out', () => { shownAt = ''; loadId++; eqInfos = 
 $('refresh').onclick = async () => { $('refresh').disabled = true; await Promise.allSettled([load(), loadMsgs(), loadEquipe()]); $('refresh').disabled = false; };
 
 // ---------- Graphique en barres (une série, survol avec infobulle, tableau de données) ----------
-function bars(el, rows, color, label) {
-  el._bars = [rows, color, label];
-  const W = Math.max(240, el.clientWidth || 560), H = 190, L = 34, B = 22, T = 8;
-  const max = Math.max(1, ...rows.map((r) => r.v));
-  const tick = (() => { const raw = Math.max(1, max / 4), p = Math.pow(10, Math.floor(Math.log10(raw))); for (const m of [1, 2, 5, 10]) if (m * p >= raw) return m * p; })();
-  const nice = tick * 4;
-  const step = (W - L) / rows.length, bw = Math.max(2, step - 2);
-  const y = (v) => H - B - (v / nice) * (H - B - T);
-  let g = '';
-  for (let i = 0; i <= 4; i++) {
-    const v = (nice / 4) * i, yy = y(v);
-    g += `<line x1="${L}" x2="${W}" y1="${yy}" y2="${yy}" stroke="${i ? 'var(--grid)' : 'var(--axis)'}" stroke-width="1"/>`;
-    g += `<text x="${L - 6}" y="${yy + 4}" text-anchor="end" font-size="11" fill="var(--mute)">${fmt(v % 1 ? v.toFixed(1) : v)}</text>`;
-  }
-  rows.forEach((r, i) => {
-    const x = L + i * step + 1, top = y(r.v), h = H - B - top;
-    if (h > 0) {
-      const rr = Math.min(4, bw / 2, h);
-      g += `<path d="M${x},${H - B} V${top + rr} Q${x},${top} ${x + rr},${top} H${x + bw - rr} Q${x + bw},${top} ${x + bw},${top + rr} V${H - B} Z" fill="${color}"/>`;
-    }
-    if (i % 5 === 0 || i === rows.length - 1) g += `<text x="${x + bw / 2}" y="${H - 6}" text-anchor="middle" font-size="11" fill="var(--mute)">${r.short}</text>`;
-    g += `<rect class="hit" data-i="${i}" x="${L + i * step}" y="${T}" width="${step}" height="${H - B - T}" fill="transparent"/>`;
-  });
-  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(label)}">${g}</svg><div class="tip" hidden></div>
-    <details class="data"><summary>Voir les données</summary><table><tr><th>Jour</th><th class="n">${esc(label)}</th></tr>${rows.map((r) => `<tr><td>${r.long}</td><td class="n">${fmt(r.v)}</td></tr>`).join('')}</table></details>`;
-  const tip = el.querySelector('.tip'), svg = el.querySelector('svg');
-  svg.addEventListener('mousemove', (e) => {
-    const t = e.target.closest('.hit');
-    if (!t) { tip.hidden = true; return; }
-    const r = rows[+t.dataset.i], box = svg.getBoundingClientRect(), k = box.width / W;
-    tip.innerHTML = `${r.long}<br><b>${fmt(r.v)}</b> ${esc(label.toLowerCase())}`;
-    tip.style.left = (L + (+t.dataset.i + 0.5) * step) * k + 'px';
-    tip.style.top = (y(r.v) * (box.height / H) - 6) + 'px';
-    tip.hidden = false;
-  });
-  svg.addEventListener('mouseleave', () => { tip.hidden = true; });
-}
-const dayLabels = (day) => { const d = new Date(day + 'T12:00:00'); return { short: d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }), long: d.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'long' }) }; };
+
 
 function rank(el, obj, nameOf = (k) => k, limit = 8) {
   const list = Object.entries(obj || {}).sort((a, b) => b[1] - a[1]);
@@ -527,11 +491,9 @@ $('revs').addEventListener('submit', async (e) => {
 
 
 // Onglets
-let lastW = innerWidth;
-const redraw = () => { for (const el of document.querySelectorAll('.chart')) if (el._bars && el.clientWidth) bars(el, ...el._bars); };
-addEventListener('resize', () => { if (innerWidth !== lastW) { lastW = innerWidth; redraw(); } });
+
+
 document.addEventListener('dash-tab', ({ detail: t }) => {
-  if (t === 'stats') redraw();
   if (t === 'equipe') loadEquipe();
   if (t === 'annonce') loadAnnonce();
   if (t === 'bye') loadByes();
