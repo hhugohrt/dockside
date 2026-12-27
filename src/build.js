@@ -6,7 +6,7 @@ const { eachKey, eachPh } = require('./html.js');
 
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://grwoth.io';
-let DOWNLOAD_URL = 'https://github.com/hhugohrt/dockside/releases/latest/download/Grwoth-Interface-Setup.exe';
+let DOWNLOAD_URL;
 const API = 'https://grwoth-avis.netlify.app/api/reviews';
 const INDEXNOW_KEY = 'b7e3f1c94a2d4e8f9c0a6d5e2f1b3c47';
 const TODAY = new Date().toISOString().slice(0, 10);
@@ -43,7 +43,8 @@ try { MB = Math.max(1, Math.round(fs.statSync(path.join(ROOT, '..', 'grwoth-nati
 
 // Depuis la 1.7.73 : le paquet de Windows Installer. « Setup.exe » ne sert plus qu'aux anciennes versions qui se mettent à jour
 const FILE = VER.split('.').reduce((a, n) => a * 1000 + +n, 0) >= 1007073 ? 'Grwoth-Interface.msi' : 'Grwoth-Interface-Setup.exe';
-DOWNLOAD_URL = DOWNLOAD_URL.replace('Grwoth-Interface-Setup.exe', FILE);
+// Lien vers CETTE version, pas vers « latest » : voir src/secours.js
+DOWNLOAD_URL = `https://github.com/hhugohrt/dockside/releases/download/v${VER}/${FILE}`;
 try { MB = Math.max(1, Math.round(fs.statSync(path.join(ROOT, '..', 'grwoth-native', 'release-' + VER, FILE)).size / 1048576)); } catch {}
 
 const DICT = { en: {} };
@@ -53,6 +54,7 @@ const AVIS = require('./avis.js');
 const SEC = require('./securite.js');
 const LEGAL = require('./legal.js');
 const PHONE = require('./telephone.js');
+const BACKUP = require('./secours.js');
 const template = fs.readFileSync(path.join(__dirname, 'template.html'), 'utf8');
 // Mesure d'audience sans cookie, pour les pages sans main.js
 const TRACK = `(function(){var T='https://grwoth-avis.netlify.app/api/track',L=(document.documentElement.lang||'en').slice(0,2),q=new URLSearchParams(location.search);function s(t){try{var b=JSON.stringify({t:t,p:location.pathname,l:L,r:document.referrer,s:q.get('ref')||q.get('utm_source')||''});if(!(navigator.sendBeacon&&navigator.sendBeacon(T,new Blob([b],{type:'text/plain'}))))fetch(T,{method:'POST',body:b,keepalive:true,mode:'no-cors'})}catch(e){}}if(!/^(localhost|127\\.)/.test(location.hostname)){s('view');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-dl]');if(a)s('dl')},true)}})();`;
@@ -64,7 +66,7 @@ eachKey(template, 'data-i18n', (k, v) => { EN[k] = v.trim(); });
 const tr = (l, k) => (l === 'en' ? EN[k] : DICT[l][k] ?? EN[k]);
 
 function fill(s, l) {
-  return PHONE.apply(s, l, SITE + home(l)).replace(/\{\{HOME\}\}/g, home(l)).replace(/\{\{GUIDE\}\}/g, '/' + GUIDES[l].slug)
+  return BACKUP.apply(PHONE.apply(s, l, SITE + home(l)), l, VER, FILE, SEC.T[l].slug).replace(/\{\{HOME\}\}/g, home(l)).replace(/\{\{GUIDE\}\}/g, '/' + GUIDES[l].slug)
     .replace(/Grwoth-Interface-Setup\.exe(?=<\/code>\s*(<b>|\.|。))/g, FILE).replace(/\{\{SECURITY\}\}/g, '/' + SEC.T[l].slug).replace(/\{\{SECNAME\}\}/g, SEC.T[l].kicker)
     .replace(/\{\{LEGAL\}\}/g, Object.keys(LEGAL.P).map((k) => `<a href="${LEGAL.href(k, l)}">${LEGAL.NAMES[k][l]}</a>`).join('\n    '))
     .replace(/\{\{VER\}\}/g, VER).replace(/\{\{MB\}\}/g, MB).replace(/\{\{LANG\}\}/g, HREFLANG[l]);

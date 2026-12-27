@@ -315,7 +315,8 @@ function body(l, ver) {
   const t = T[l], ul = (a, tag = 'ul') => `<${tag}>${a.map((x) => `<li>${x}</li>`).join('')}</${tag}>`;
   const rows = [...LIST].sort((a, b) => num(b.v) - num(a.v));
   const file = (rows.find((x) => x.v === ver) || { file: 'Grwoth-Interface-Setup.exe' }).file;
-  return `<h2>${t.now}</h2>${t.nowP.map((p) => `<p>${p}</p>`).join('')}
+  const B = require('./secours.js'), nowP = ver === B.OLD ? t.nowP : [B.sec(l), ...t.nowP.slice(1)];
+  return `<h2>${t.now}</h2>${nowP.map((p) => `<p>${p}</p>`).join('')}
 <h2>${t.alert}</h2>${ul(t.alertL, 'ol')}
 <h2>${t.gone}</h2>${ul(t.goneL)}
 <h2>${t.check}</h2><p>${t.checkP}</p><pre class="sec-cmd"><code>Get-FileHash .\\${file}</code></pre>
