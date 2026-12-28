@@ -30,7 +30,7 @@ const P = {
   '<b>Crash reports:</b> the place in the code and the type of error, with the same random number. No file names or paths.',
   '<b>Uninstalling:</b> the random number, the country, and your reasons if you choose to give them.',
   '<b>Reviews:</b> your rating, text, the name you choose, the date and a random number that limits reviews to one per PC. The rating, name, text and date are public.',
-  '<b>Messages to the team:</b> what you write, your name, your email if you give it, the app version and language. Only the members of the Grwoth team who handle support can read them, to answer you.',
+  '<b>Messages to the team:</b> what you write, your name, the app version and language, a random number that lets your app receive our reply, and your email if you gave it in an older version. Only the members of the Grwoth team who handle support can read your message, to answer you. Our replies appear in the app and leave our server after 120 days.',
   '<b>A scrambled code of your IP address,</b> to limit spam. We don’t store the plain address in our database.'])}
 <p>To stop statistics and crash reports, turn off <b>Settings › General › Anonymous statistics</b>.</p>
 <h2>Services the app contacts</h2><p>Only for the features you use. Like any website, they see your IP address.</p>${ul([
@@ -47,7 +47,7 @@ const P = {
   '<b>Les plantages :</b> l’endroit du code et le type d’erreur, avec ce même numéro. Aucun nom ni chemin de fichier.',
   '<b>La désinstallation :</b> le numéro, le pays, et tes raisons si tu veux bien les donner.',
   '<b>Les avis :</b> ta note, ton texte, le nom que tu choisis, la date et un numéro au hasard qui limite à un avis par PC. La note, le nom, le texte et la date sont publics.',
-  '<b>Les messages à l’équipe :</b> ce que tu écris, ton nom, ton e-mail si tu le donnes, la version et la langue de l’app. Seules les personnes de l’équipe Grwoth qui s’occupent de l’aide peuvent les lire, pour te répondre.',
+  '<b>Les messages à l’équipe :</b> ce que tu écris, ton nom, la version et la langue de l’app, un numéro au hasard qui permet à ton app de recevoir notre réponse, et ton e-mail si tu l’as donné dans une ancienne version. Seules les personnes de l’équipe Grwoth qui s’occupent de l’aide peuvent lire ton message, pour te répondre. Nos réponses s’affichent dans l’app et partent de notre serveur au bout de 120 jours.',
   '<b>Un code brouillé de ton adresse IP,</b> pour limiter le spam. On n’enregistre pas l’adresse en clair dans notre base.'])}
 <p>Pour couper les statistiques et les rapports de plantage : <b>Réglages › Général › Statistiques anonymes</b>.</p>
 <h2>Les services que l’app contacte</h2><p>Seulement pour les fonctions que tu utilises. Comme n’importe quel site, ils voient ton adresse IP.</p>${ul([

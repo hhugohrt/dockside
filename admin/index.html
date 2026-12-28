@@ -139,6 +139,8 @@ td.n, th.n { text-align: right; }
 .eq .line { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; } .eq .line input[type=text] { flex: 1; min-width: 160px; width: auto; }
 .eq .rev { display: block; content-visibility: visible; } .eq .quote { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--card2); } .eq .kind { margin-right: 6px; }
 
+.rep { grid-column: 1 / -1; flex-basis: 100%; margin-top: 14px; display: grid; gap: 10px; } .rep textarea { width: 100%; box-sizing: border-box; resize: vertical; min-height: 110px; padding: 12px 14px; border: 1px solid rgba(255,255,255,.1); border-radius: 12px; background: var(--card2); line-height: 1.5; } .rep .acts { justify-content: flex-start; } .rep .note { margin: 0; } .rep a.btn { text-decoration: none; display: inline-flex; align-items: center; }
+.repd { margin-top: 12px; padding: 10px 14px; border-radius: 12px; background: rgba(10,132,255,.14); } .repd p { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 </style>
 </head>
 <body data-page="admin">
@@ -591,6 +593,9 @@ async function loadMsgs() {
   renderMsgs();
 }
 const mailto = (m) => 'mailto:' + encodeURIComponent(m.email).replace(/%40/g, '@') + '?subject=' + encodeURIComponent('Re: ton message à Grwoth Interface');
+// Répondre dans l'app de la personne (à partir de la 1.7.96)
+const recoit = (v) => { const a = String(v || '').split('.').map(Number), d = [1, 7, 96]; if (a.length !== 3) return false; for (let i = 0; i < 3; i++) if (a[i] !== d[i]) return a[i] > d[i]; return true; };
+const repPanel = (m) => '<div class="rep"><textarea rows="4" maxlength="2000" placeholder="Ta réponse, dans sa langue si tu peux" aria-label="Ta réponse"></textarea><p class="note">' + (recoit(m.v) ? 'Elle arrive dans son app avec une notification, en général en moins d’une demi-heure si son PC est allumé.' : 'Cette personne a la version ' + esc(m.v || 'inconnue') + '. Elle verra ta réponse quand elle aura la 1.7.96 ou une plus récente.') + '</p><div class="acts"><button class="btn primary" data-rep="send">Envoyer dans son app</button>' + (m.email ? '<a class="btn" href="' + esc(mailto(m)) + '">Répondre par e-mail</a>' : '') + '<button class="btn" data-rep="close">Annuler</button></div></div>';
 function renderMsgs() {
   const unread = msgs.filter((m) => !m.read).length;
   $('msg-badge').hidden = !unread; $('msg-badge').textContent = unread;
@@ -598,11 +603,12 @@ function renderMsgs() {
   if (!list.length) { $('msgs').innerHTML = '<div class="empty">' + (msgs.length ? 'Aucun message dans ce filtre.' : 'Aucun message pour l’instant.') + '</div>'; return; }
   $('msgs').innerHTML = list.map((m) => `<article class="rev${m.read ? '' : ' unread'}" data-id="${esc(m.id)}">
     <div><span class="kind ${esc(KINDS[m.kind] ? m.kind : 'other')}">${esc(KINDS[m.kind] || 'Autre')}</span>
-      <span class="meta"> · <b>${esc(m.name)}</b> · ${m.email ? '<a class="mail" href="' + esc(mailto(m)) + '">' + esc(m.email) + '</a>' : '<i>pas d’e-mail</i>'}
+      <span class="meta"> · <b>${esc(m.name)}</b> · ${m.email ? '<a class="mail" href="' + esc(mailto(m)) + '">' + esc(m.email) + '</a>' : 'réponse dans l’app'}
       · ${new Date(m.date).toLocaleString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })}</span>
       <span class="tag">${esc(LANGS[m.lang] || m.lang || '?')}</span>${m.v ? '<span class="tag">v' + esc(m.v) + '</span>' : ''}
-      ${Dash.text(m.text, m.lang)}</div>
-    <div class="acts">${m.email ? '<a class="btn" href="' + esc(mailto(m)) + '">Répondre</a>' : ''}<button class="btn" data-a="${m.read ? 'unread' : 'read'}">${m.read ? 'Marquer non lu' : 'Marquer lu'}</button><button class="btn danger" data-a="delete">Supprimer</button></div>
+      ${Dash.text(m.text, m.lang)}
+      ${(m.replies || []).map((r) => '<div class="repd"><span class="meta">Répondu par ' + esc(r.by) + ' · ' + new Date(r.date).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + '</span><p>' + esc(r.text) + '</p></div>').join('')}</div>
+    <div class="acts"><button class="btn" data-rep="open">Répondre</button><button class="btn" data-a="${m.read ? 'unread' : 'read'}">${m.read ? 'Marquer non lu' : 'Marquer lu'}</button><button class="btn danger" data-a="delete">Supprimer</button></div>
   </article>`).join('');
 }
 $('mfilters').addEventListener('click', (e) => {
@@ -612,6 +618,19 @@ $('mfilters').addEventListener('click', (e) => {
   renderMsgs();
 });
 $('msgs').addEventListener('click', async (e) => {
+  const r = e.target.closest('button[data-rep]');
+  if (r) {
+    const card = r.closest('.rev'), m = msgs.find((x) => x.id === card.dataset.id), p = card.querySelector('.rep');
+    if (r.dataset.rep === 'close' || (r.dataset.rep === 'open' && p)) return p && p.remove();
+    if (r.dataset.rep === 'open') { card.insertAdjacentHTML('beforeend', repPanel(m)); return card.querySelector('.rep textarea').focus(); }
+    const text = p.querySelector('textarea').value.trim();
+    if (text.length < 2) return p.querySelector('textarea').focus();
+    r.disabled = true; r.textContent = 'Envoi…';
+    const j = await api('/messages', { method: 'POST', body: JSON.stringify({ action: 'reply', id: m.id, text }) }).catch(() => null);
+    if (j && j.ok) return loadMsgs();
+    r.disabled = false; r.textContent = 'Envoyer dans son app'; p.querySelector('.note').textContent = 'Ça n’est pas parti. Ta réponse est toujours là, réessaie.';
+    return;
+  }
   const b = e.target.closest('button[data-a]'); if (!b) return;
   const id = b.closest('.rev').dataset.id, action = b.dataset.a;
   if (action === 'delete' && !confirm('Supprimer définitivement ce message ?')) return;
