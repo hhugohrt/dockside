@@ -196,7 +196,7 @@ const Dash = (() => {
     const el = $('tab-liens'); let list = null;
     el.innerHTML = '<p class="note">Crée un lien pour quelqu’un, par exemple grwoth.io/tom. Il le met dans sa bio, et tu vois combien de gens ont installé Grwoth grâce à lui.</p><form class="card new-link"><label for="li-name">Nom du lien</label><div><span class="pre"><i>grwoth.io/</i><input class="field" id="li-name" maxlength="30" placeholder="tom" autocapitalize="none" autocomplete="off" spellcheck="false" required></span><button class="btn primary">Créer le lien</button></div><div class="err" role="alert"></div></form><div id="li-list"><div class="empty">Chargement…</div></div><p class="note"><b>Les installations sont une estimation.</b> On compte un nouveau PC quand il installe Grwoth dans les 3 jours, avec la même connexion internet que la visite. Quelqu’un qui ouvre le lien en 4G puis installe chez lui n’est pas compté.</p>';
     const err = el.querySelector('.err'), send = async (b) => { const j = await api('/equipe', { method: 'POST', body: JSON.stringify(b) }); if (j.error) throw new Error(j.error); return j; };
-    const card = (l) => '<article class="card link' + (l.off ? ' off' : '') + '"><div class="lh"><div><b>grwoth.io/' + esc(l.slug) + '</b><span>' + (l.off ? 'Désactivé · ' : '') + 'créé par ' + esc(l.by) + ' le ' + new Date(l.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }) + '</span></div>' + (l.off ? '' : '<button class="btn" data-copie="' + esc(l.slug) + '">Copier le lien</button>') + '</div><dl><div class="main"><dt>Installations</dt><dd>' + nb(l.installs) + '</dd><small>' + (l.installs ? nb(l.kept) + (l.kept > 1 ? ' l’ont encore' : ' l’a encore') : 'pas encore') + '</small></div><div><dt>Visites</dt><dd>' + nb(l.visits) + '</dd><small>' + nb(l.visits7) + ' sur 7 jours</small></div><div><dt>Clics « Télécharger »</dt><dd>' + nb(l.clicks) + '</dd><small>sur ordinateur</small></div></dl><button class="tr" data-off="' + esc(l.slug) + '">' + (l.off ? 'Réactiver' : 'Désactiver') + '</button></article>';
+    const card = (l) => '<article class="card link' + (l.off ? ' off' : '') + '"><div class="lh"><div><b>grwoth.io/' + esc(l.slug) + '</b><span>' + (l.off ? 'Désactivé · ' : '') + 'créé par ' + esc(l.by) + ' le ' + new Date(l.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }) + '</span></div>' + (l.off ? '' : '<button class="btn" data-copie="' + esc(l.slug) + '">Copier le lien</button>') + '</div><dl><div class="main"><dt>Installations</dt><dd>' + nb(l.installs) + '</dd><small>' + (l.installs ? nb(l.kept) + (l.kept > 1 ? ' l’ont encore' : ' l’a encore') : 'pas encore') + '</small></div><div><dt>Visites</dt><dd>' + nb(l.visits) + '</dd><small>' + nb(l.visits7) + ' sur 7 jours</small></div><div><dt>Clics « Télécharger »</dt><dd>' + nb(l.clicks) + '</dd><small>sur ordinateur</small></div></dl><button class="tr" data-off="' + esc(l.slug) + '">' + (l.off ? 'Réactiver' : 'Désactiver') + '</button><button class="tr del" data-suppr="' + esc(l.slug) + '">Supprimer</button></article>';
     async function load() {
       try { list = (await api('/equipe?liens=1')).liens; if (!list) throw 0; } catch { if (!list && token) $('li-list').innerHTML = '<div class="empty">Ça n’a pas chargé. Appuie sur le bouton d’actualisation, en haut.</div>'; return; }
       const t = list.reduce((n, l) => n + l.installs, 0);
@@ -208,8 +208,13 @@ const Dash = (() => {
       b.disabled = false;
     };
     el.addEventListener('click', async (e) => {
-      const b = e.target.closest('[data-copie], [data-off]'); if (!b) return;
+      const b = e.target.closest('[data-copie], [data-off], [data-suppr]'); if (!b) return;
       if (b.dataset.copie) { try { await navigator.clipboard.writeText('https://grwoth.io/' + b.dataset.copie); b.textContent = 'Copié'; } catch { b.textContent = 'grwoth.io/' + b.dataset.copie; } setTimeout(() => { b.textContent = 'Copier le lien'; }, 2200); return; }
+      if (b.dataset.suppr) {
+        if (!confirm('Supprimer grwoth.io/' + b.dataset.suppr + ' et tous ses chiffres ? On ne peut pas revenir en arrière.')) return;
+        b.disabled = true; try { await send({ action: 'lien-suppr', slug: b.dataset.suppr }); await load(); } catch { b.disabled = false; b.textContent = 'Réessayer'; }
+        return;
+      }
       const l = list.find((x) => x.slug === b.dataset.off); if (!l.off && !confirm('Désactiver grwoth.io/' + l.slug + ' ? Le lien ne marchera plus, mais ses chiffres restent.')) return;
       b.disabled = true; try { await send({ action: 'lien-off', slug: l.slug, off: !l.off }); await load(); } catch { b.disabled = false; b.textContent = 'Réessayer'; }
     });
