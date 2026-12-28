@@ -7,6 +7,9 @@ const T = {
   it: ['Prima', 'Dopo', 'Confronta il desktop prima e dopo Grwoth', 'Desktop Windows normale', 'Lo stesso desktop con Grwoth Interface'],
   de: ['Vorher', 'Nachher', 'Desktop vor und nach Grwoth vergleichen', 'Normaler Windows-Desktop', 'Derselbe Desktop mit Grwoth Interface'],
   zh: ['之前', '之后', '对比使用 Grwoth 前后的桌面', '普通 Windows 桌面', '使用 Grwoth Interface 的同一桌面'],
+  ru: ["До","После","Сравнить рабочий стол до и после Grwoth","Обычный рабочий стол Windows","Тот же рабочий стол с Grwoth Interface"],
+  pl: ["Przed","Po","Porównaj pulpit przed i po Grwoth","Zwykły pulpit Windows","Ten sam pulpit z Grwoth Interface"],
+  tr: ["Önce","Sonra","Grwoth öncesi ve sonrası masaüstünü karşılaştır","Normal Windows masaüstü","Grwoth Interface ile aynı masaüstü"],
 };
 exports.html = (l) => {
   const t = T[l];

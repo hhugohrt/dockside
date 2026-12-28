@@ -93,7 +93,7 @@ ul { margin: 10px 0 0; padding-left: 18px; } li { margin: 4px 0; }
 const API = Dash.API + '/equipe', $ = (i) => document.getElementById(i);
 const esc = Dash.esc;
 const KINDS = { bug: 'Bug', idea: 'Idée', partner: 'Partenariat', other: 'Autre' }, ST = { new: 'À traiter', doing: 'En cours', done: 'Réglé' };
-const BS = { open: 'Signalé', fixed: 'Corrigé, bientôt en ligne', out: 'Sorti' }, AN = { ok: 'D’accord', later: 'Plus tard', no: 'Non' }, LG = { fr: 'Français', en: 'Anglais', es: 'Espagnol', it: 'Italien', de: 'Allemand', zh: 'Chinois' };
+const BS = { open: 'Signalé', fixed: 'Corrigé, bientôt en ligne', out: 'Sorti' }, AN = { ok: 'D’accord', later: 'Plus tard', no: 'Non' }, LG = { fr: 'Français', en: 'Anglais', es: 'Espagnol', it: 'Italien', de: 'Allemand', zh: 'Chinois', ru: 'Russe', pl: 'Polonais', tr: 'Turc' };
 const when = (d) => { const x = new Date(d); return isNaN(x) ? '' : x.toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); };
 const keep = (k, v) => (v === undefined ? Dash.get(k) : Dash.set(k, v));
 let D = null, state = 'new', max = 40, open = null, draft = '', tt;

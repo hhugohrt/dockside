@@ -94,9 +94,9 @@ const P = {
 const UP = { en: 'Updated on', fr: 'Mis à jour le' }, BACK = { en: 'Back to the home page', fr: 'Retour à l’accueil' };
 /** Noms des liens du bas de page, dans les 6 langues */
 const NAMES = {
-  privacy: { en: 'Privacy', fr: 'Confidentialité', es: 'Privacidad (EN)', it: 'Privacy (EN)', de: 'Datenschutz (EN)', zh: '隐私（英文）' },
-  terms: { en: 'Terms', fr: 'Conditions', es: 'Condiciones (EN)', it: 'Condizioni (EN)', de: 'Nutzungsbedingungen (EN)', zh: '使用条款（英文）' },
-  licenses: { en: 'Licenses', fr: 'Licences', es: 'Licencias (EN)', it: 'Licenze (EN)', de: 'Lizenzen (EN)', zh: '许可证（英文）' },
+  privacy: { en: 'Privacy', fr: 'Confidentialité', es: 'Privacidad (EN)', it: 'Privacy (EN)', de: 'Datenschutz (EN)', zh: '隐私（英文）', ru: 'Конфиденциальность (EN)', pl: 'Prywatność (EN)', tr: 'Gizlilik (EN)' },
+  terms: { en: 'Terms', fr: 'Conditions', es: 'Condiciones (EN)', it: 'Condizioni (EN)', de: 'Nutzungsbedingungen (EN)', zh: '使用条款（英文）', ru: 'Условия (EN)', pl: 'Regulamin (EN)', tr: 'Koşullar (EN)' },
+  licenses: { en: 'Licenses', fr: 'Licences', es: 'Licencias (EN)', it: 'Licenze (EN)', de: 'Lizenzen (EN)', zh: '许可证（英文）', ru: 'Лицензии (EN)', pl: 'Licencje (EN)', tr: 'Lisanslar (EN)' },
 };
 const href = (k, l) => '/' + P[k][LANGS.includes(l) ? l : 'en'].slug;
 module.exports = { LANGS, P, UP, BACK, NAMES, href };

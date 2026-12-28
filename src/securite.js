@@ -1,4 +1,4 @@
-// Page « Sécurité » en 6 langues. À mettre à jour à chaque version (chiffres VirusTotal dans grwoth-native/ANTIVIRUS.md).
+// Page « Sécurité » en 9 langues. À mettre à jour à chaque version (chiffres VirusTotal dans grwoth-native/ANTIVIRUS.md).
 // Règles : dire la vérité, ne jamais promettre « zéro alerte », ne jamais conseiller de couper un antivirus.
 const LIST = require('./empreintes.json');
 const T = {
@@ -307,6 +307,159 @@ const T = {
   "updated": "更新于",
   "back": "返回首页",
   "off": "已撤回"
+ },
+ "ru": {
+  "slug": "ru/bezopasnost/",
+  "kicker": "Безопасность",
+  "title": "Безопасен ли Grwoth Interface? Объясняем предупреждения антивирусов",
+  "desc": "Почему некоторые антивирусы отмечают Grwoth Interface, что приложение делает на твоём ПК, как проверить файл и что делать при предупреждении.",
+  "h1": "Безопасность, <em>простыми словами</em>",
+  "lead": "Некоторые антивирусы отметили Grwoth. Вот что мы знаем, чего не знаем и как проверить всё самому.",
+  "now": "Как обстоят дела",
+  "nowP": [
+   "<b>Сегодня мы предлагаем версию 1.7.70.</b> При последней проверке на VirusTotal 25 декабря 2026 года её отмечал 1 антивирус из 69 (Elastic).",
+   "<b>Мы отозвали версию 1.7.74</b> 26 декабря, потому что её отмечали антивирусы. Microsoft проверила её: файлы не соответствуют её критериям вредоносных или нежелательных программ, и она сняла своё предупреждение. В тот же вечер её всё ещё отмечали 12 антивирусов из 66, в том числе Bitdefender. Мы сообщили об этом Bitdefender и ждём ответа.",
+   "Мы проверили, что файл на сайте в точности тот, который мы собрали, и не нашли скрытого кода. Всё указывает на ложную тревогу, но подтвердить это могут только разработчики антивирусов."
+  ],
+  "why": "Почему так происходит",
+  "whyL": [
+   "<b>Приложение пока не подписано.</b> Windows пишет «Неизвестный издатель», потому что у нас нет платного сертификата.",
+   "<b>Оно новое.</b> Каждую версию скачали немногие, поэтому антивирусы её не знают.",
+   "<b>Оно меняет вид Windows.</b> Доку, который заменяет панель задач, нужны функции, которыми пользуются и некоторые вирусы."
+  ],
+  "does": "Что Grwoth делает на твоём ПК",
+  "doesL": [
+   "<b>Запускается вместе с Windows,</b> если хочешь. Это отключается в настройках Grwoth или в автозагрузке Windows, в зависимости от версии.",
+   "<b>Слушает сочетания клавиш и мышь,</b> чтобы открывать меню или шкалу громкости. То, что ты печатаешь, не сохраняется и не отправляется.",
+   "<b>Скрывает панель задач Windows</b> и возвращает её при выходе или удалении.",
+   "<b>Показывает уведомления Windows в своём стиле,</b> если эта функция включена. Тогда он отключает баннеры самой Windows, включая баннеры Defender. Defender продолжает тебя защищать.",
+   "<b>Подключается к интернету</b> для обновлений, погоды, текстов песен, обложек и подобных функций. Один анонимный сигнал в день считает пользователей: его можно отключить в Настройки › Основные.",
+   "<b>Устанавливается без прав администратора,</b> только для твоей учётной записи."
+  ],
+  "alert": "Если появилось предупреждение",
+  "alertL": [
+   "<b>Не выключай антивирус</b> и не добавляй исключение.",
+   "<b>Проверь, что файл скачан с grwoth.io.</b> Если он из другого места, удали его.",
+   "<b>Сравни отпечаток</b> файла со списком ниже. Если он отличается, удали файл.",
+   "<b>Пришли нам снимок экрана</b> на <a href=\"mailto:hello@grwoth.io\">hello@grwoth.io</a> с названием антивируса и своей версией.",
+   "Если сомневаешься, не устанавливай и дождись нашего ответа."
+  ],
+  "gone": "Если антивирус удалил Grwoth",
+  "goneL": [
+   "<b>Включи уведомления Windows обратно.</b> Они могли остаться выключенными. Открой Параметры › Система › Уведомления и включи их для «Безопасность Windows», а затем для других приложений.",
+   "<b>Верни панель задач.</b> Если она всё ещё скрыта: Параметры › Персонализация › Панель задач › Поведение панели задач, затем сними галочку «Автоматически скрывать панель задач»."
+  ],
+  "check": "Проверь свой файл",
+  "checkP": "Открой PowerShell в папке с файлом и введи эту команду. Результат должен совпасть со строкой твоей версии, буква в букву.",
+  "list": "Отпечатки (SHA-256)",
+  "listP": "Заглавные или строчные буквы, неважно.",
+  "ver": "Версия",
+  "limit": "Мы не можем обещать, что ни один антивирус больше никогда не покажет предупреждение. Мы можем обещать рассказывать то, что знаем.",
+  "updated": "Обновлено",
+  "back": "На главную",
+  "off": "отозвана"
+ },
+ "pl": {
+  "slug": "pl/bezpieczenstwo/",
+  "kicker": "Bezpieczeństwo",
+  "title": "Czy Grwoth Interface jest bezpieczny? Alerty antywirusów wyjaśnione",
+  "desc": "Dlaczego niektóre antywirusy zgłaszają Grwoth Interface, co aplikacja naprawdę robi na komputerze, jak sprawdzić plik i co zrobić w razie alertu.",
+  "h1": "Bezpieczeństwo, <em>po prostu</em>",
+  "lead": "Niektóre antywirusy zgłosiły Grwoth. Oto co wiemy, czego nie wiemy i jak możesz sprawdzić to samodzielnie.",
+  "now": "Jak wygląda sytuacja",
+  "nowP": [
+   "<b>Dziś oferujemy wersję 1.7.70.</b> Podczas ostatniego skanu w VirusTotal, 25 grudnia 2026, zgłaszał ją 1 z 69 antywirusów (Elastic).",
+   "<b>Wycofaliśmy wersję 1.7.74</b> 26 grudnia, ponieważ zgłaszały ją antywirusy. Microsoft ją sprawdził: pliki nie spełniają jego kryteriów złośliwego ani niechcianego oprogramowania, więc usunął swój alert. Tego samego wieczoru nadal zgłaszało ją 12 z 66 antywirusów, w tym Bitdefender. Zgłosiliśmy to firmie Bitdefender i czekamy na odpowiedź.",
+   "Sprawdziliśmy, że plik w sieci jest dokładnie tym, który przygotowaliśmy, i nie znaleźliśmy ukrytego kodu. Wszystko wskazuje na fałszywy alarm, ale potwierdzić to mogą tylko producenci antywirusów."
+  ],
+  "why": "Dlaczego tak się dzieje",
+  "whyL": [
+   "<b>Aplikacja nie jest jeszcze podpisana.</b> Windows pokazuje „Nieznany wydawca”, bo nie mamy płatnego certyfikatu.",
+   "<b>Jest nowa.</b> Każdą wersję pobrało niewiele osób, więc antywirusy jej nie znają.",
+   "<b>Zmienia wygląd Windows.</b> Dock zastępujący pasek zadań potrzebuje funkcji, z których korzystają też niektóre wirusy."
+  ],
+  "does": "Co Grwoth robi na twoim komputerze",
+  "doesL": [
+   "<b>Uruchamia się z Windows,</b> jeśli chcesz. Wyłączysz to w ustawieniach Grwoth albo w aplikacjach startowych Windows, zależnie od wersji.",
+   "<b>Nasłuchuje skrótów klawiszowych i myszy,</b> aby otworzyć menu lub pasek głośności. To, co piszesz, nie jest zapisywane ani wysyłane.",
+   "<b>Ukrywa pasek zadań Windows</b> i przywraca go przy zamknięciu lub odinstalowaniu.",
+   "<b>Pokazuje powiadomienia Windows w swoim stylu,</b> jeśli zostawisz tę opcję. Wyłącza wtedy banery Windows, także te z Defendera. Defender nadal cię chroni.",
+   "<b>Łączy się z internetem</b> po aktualizacje, pogodę, teksty piosenek, okładki i podobne funkcje. Jeden anonimowy sygnał dziennie liczy użytkowników: wyłączysz go w Ustawienia › Ogólne.",
+   "<b>Instaluje się bez uprawnień administratora,</b> tylko na twoim koncie."
+  ],
+  "alert": "Jeśli pojawi się alert",
+  "alertL": [
+   "<b>Nie wyłączaj antywirusa</b> i nie dodawaj wyjątku.",
+   "<b>Sprawdź, czy plik pochodzi z grwoth.io.</b> Jeśli jest z innego miejsca, usuń go.",
+   "<b>Porównaj odcisk</b> pliku z listą poniżej. Jeśli jest inny, usuń plik.",
+   "<b>Wyślij nam zrzut ekranu</b> na <a href=\"mailto:hello@grwoth.io\">hello@grwoth.io</a> z nazwą antywirusa i swoją wersją.",
+   "W razie wątpliwości nie instaluj i poczekaj na naszą odpowiedź."
+  ],
+  "gone": "Jeśli antywirus usunął Grwoth",
+  "goneL": [
+   "<b>Włącz ponownie powiadomienia Windows.</b> Mogły pozostać wyłączone. Otwórz Ustawienia › System › Powiadomienia i włącz je dla „Zabezpieczenia Windows”, a potem dla innych aplikacji.",
+   "<b>Przywróć pasek zadań.</b> Jeśli nadal jest ukryty: Ustawienia › Personalizacja › Pasek zadań › Zachowania paska zadań, a potem odznacz „Automatycznie ukryj pasek zadań”."
+  ],
+  "check": "Sprawdź swój plik",
+  "checkP": "Otwórz PowerShell w folderze z plikiem i wpisz to polecenie. Wynik musi zgadzać się z linią twojej wersji, litera po literze.",
+  "list": "Odciski (SHA-256)",
+  "listP": "Wielkość liter nie ma znaczenia.",
+  "ver": "Wersja",
+  "limit": "Nie możemy obiecać, że żaden antywirus nigdy więcej nie pokaże alertu. Możemy obiecać, że powiemy ci to, co wiemy.",
+  "updated": "Zaktualizowano",
+  "back": "Strona główna",
+  "off": "wycofana"
+ },
+ "tr": {
+  "slug": "tr/guvenlik/",
+  "kicker": "Güvenlik",
+  "title": "Grwoth Interface güvenli mi? Antivirüs uyarıları açıklandı",
+  "desc": "Bazı antivirüsler Grwoth Interface için neden uyarı veriyor, uygulama bilgisayarında gerçekte ne yapıyor, dosyanı nasıl kontrol edersin ve uyarı alırsan ne yapmalısın.",
+  "h1": "Güvenlik, <em>sade bir dille</em>",
+  "lead": "Bazı antivirüsler Grwoth için uyarı verdi. İşte bildiklerimiz, bilmediklerimiz ve kendin nasıl kontrol edeceğin.",
+  "now": "Şu anki durum",
+  "nowP": [
+   "<b>Bugün sunduğumuz sürüm 1.7.70.</b> 25 Aralık 2026’daki son VirusTotal taramasında 69 antivirüsten 1’i uyarı verdi (Elastic).",
+   "<b>1.7.74 sürümünü</b> antivirüsler uyarı verdiği için 26 Aralık’ta <b>geri çektik</b>. Microsoft inceledi: dosyalar kötü amaçlı veya istenmeyen yazılım ölçütlerine uymuyor ve kendi uyarısını kaldırdı. Aynı akşam, Bitdefender dâhil 66 antivirüsten 12’si hâlâ uyarı veriyordu. Bitdefender’a bildirdik ve yanıtını bekliyoruz.",
+   "Çevrimiçi dosyanın tam olarak bizim hazırladığımız dosya olduğunu kontrol ettik ve gizli kod bulmadık. Her şey yanlış alarmı gösteriyor, ama bunu yalnızca antivirüs şirketleri doğrulayabilir."
+  ],
+  "why": "Neden oluyor",
+  "whyL": [
+   "<b>Uygulama henüz imzalı değil.</b> Ücretli bir sertifikamız olmadığı için Windows “Bilinmeyen yayımcı” gösterir.",
+   "<b>Yeni.</b> Her sürümü az kişi indirdi, bu yüzden antivirüsler onu tanımıyor.",
+   "<b>Windows’un görünümünü değiştiriyor.</b> Görev çubuğunun yerini alan bir dock, bazı zararlı yazılımların da kullandığı işlevlere ihtiyaç duyar."
+  ],
+  "does": "Grwoth bilgisayarında ne yapar",
+  "doesL": [
+   "İstersen <b>Windows ile başlar.</b> Sürümüne göre Grwoth ayarlarından veya Windows’un başlangıç uygulamalarından kapatabilirsin.",
+   "Menüyü veya ses çubuğunu açmak için <b>klavye kısayollarını ve fareyi dinler.</b> Yazdıkların kaydedilmez ve gönderilmez.",
+   "<b>Windows görev çubuğunu gizler;</b> çıktığında veya kaldırdığında geri getirir.",
+   "Bu seçeneği açık tutarsan <b>Windows bildirimlerini kendi tarzında gösterir.</b> O zaman Defender’ınkiler dâhil Windows’un kendi bildirim başlıklarını kapatır. Defender seni korumaya devam eder.",
+   "Güncellemeler, hava durumu, şarkı sözleri, kapaklar ve benzeri özellikler için <b>internete bağlanır.</b> Günde bir anonim sinyal kullanıcıları sayar: Ayarlar › Genel bölümünden kapatabilirsin.",
+   "<b>Yönetici izni olmadan,</b> yalnızca senin hesabın için kurulur."
+  ],
+  "alert": "Uyarı alırsan",
+  "alertL": [
+   "<b>Antivirüsünü kapatma</b> ve istisna ekleme.",
+   "<b>Dosyayı grwoth.io’dan indirdiğini kontrol et.</b> Başka yerden geldiyse sil.",
+   "Dosyanın <b>parmak izini</b> aşağıdaki listeyle <b>karşılaştır.</b> Farklıysa dosyayı sil.",
+   "Antivirüsün adını ve sürümünü yazarak <a href=\"mailto:hello@grwoth.io\">hello@grwoth.io</a> adresine <b>bir ekran görüntüsü gönder.</b>",
+   "Emin değilsen kurma ve yanıtımızı bekle."
+  ],
+  "gone": "Antivirüsün Grwoth’u kaldırdıysa",
+  "goneL": [
+   "<b>Windows bildirimlerini yeniden aç.</b> Kapalı kalmış olabilirler. Ayarlar › Sistem › Bildirimler bölümünü aç; önce “Windows Güvenliği”, sonra diğer uygulamaların için bildirimleri aç.",
+   "<b>Görev çubuğunu geri getir.</b> Hâlâ gizliyse: Ayarlar › Kişiselleştirme › Görev çubuğu › Görev çubuğu davranışları, ardından “Görev çubuğunu otomatik olarak gizle” işaretini kaldır."
+  ],
+  "check": "Dosyanı kontrol et",
+  "checkP": "Dosyanın klasöründe PowerShell’i aç ve bu komutu yaz. Sonuç, sürümünün satırıyla harfi harfine aynı olmalı.",
+  "list": "Parmak izleri (SHA-256)",
+  "listP": "Büyük veya küçük harf fark etmez.",
+  "ver": "Sürüm",
+  "limit": "Hiçbir antivirüsün bir daha asla uyarı vermeyeceğine söz veremeyiz. Bildiklerimizi sana anlatacağımıza söz verebiliriz.",
+  "updated": "Güncelleme:",
+  "back": "Ana sayfaya dön",
+  "off": "geri çekildi"
  }
 };
 const num = (v) => v.split('.').reduce((a, n) => a * 1000 + +n, 0);

@@ -300,7 +300,7 @@ const $ = (id) => document.getElementById(id);
 const fmt = (n) => Number(n || 0).toLocaleString('fr-FR');
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const country = (() => { try { const d = new Intl.DisplayNames(['fr'], { type: 'region' }); return (c) => (c && c !== '??' ? d.of(c) : 'Inconnu'); } catch { return (c) => c; } })();
-const LANGS = { en: 'Anglais', fr: 'Français', es: 'Espagnol', it: 'Italien', de: 'Allemand', zh: 'Chinois' };
+const LANGS = { en: 'Anglais', fr: 'Français', es: 'Espagnol', it: 'Italien', de: 'Allemand', zh: 'Chinois', ru: 'Russe', pl: 'Polonais', tr: 'Turc' };
 const api = Dash.api, { bars, dayLabels } = Dash;
 // Message d'erreur avec de quoi relancer
 const oops = (what) => '<div class="empty">Ça n’a pas chargé. <button class="btn" data-retry="' + what + '">Réessayer</button></div>';
@@ -634,15 +634,15 @@ $('v-save').onclick = async () => {
 
 // ---------- Annonces affichées dans l'app (carte en verre en bas à droite, à partir de la 1.7.61) ----------
 // Écrite en français ; les autres langues sont traduites par MyMemory (le même service gratuit que l'app), modifiables.
-const AN_LANGS = ['fr', 'en', 'es', 'it', 'de', 'zh'];
-const AN_MM = { en: 'en', es: 'es', it: 'it', de: 'de', zh: 'zh-CN' };
+const AN_LANGS = ['fr', 'en', 'es', 'it', 'de', 'zh', 'ru', 'pl', 'tr'];
+const AN_MM = { en: 'en', es: 'es', it: 'it', de: 'de', zh: 'zh-CN', ru: 'ru', pl: 'pl', tr: 'tr' };
 const AN_URL = /^https:\/\/grwoth\.io(\/[A-Za-z0-9\-._~\/?#=&%+]*)?$/;
 // Libellés des boutons, tels que l'app les affiche dans chaque langue
 const AN_BTN = {
-  ok: { fr: 'OK', en: 'OK', es: 'Aceptar', it: 'OK', de: 'OK', zh: '确定' },
-  close: { fr: 'Fermer', en: 'Close', es: 'Cerrar', it: 'Chiudi', de: 'Schließen', zh: '关闭' },
-  link: { fr: 'Voir', en: 'View', es: 'Ver', it: 'Vedi', de: 'Ansehen', zh: '查看' },
-  update: { fr: 'Mettre à jour', en: 'Update', es: 'Actualizar', it: 'Aggiorna', de: 'Aktualisieren', zh: '更新' },
+  ok: { fr: 'OK', en: 'OK', es: 'Aceptar', it: 'OK', de: 'OK', zh: '确定', ru: 'OK', pl: 'OK', tr: 'Tamam' },
+  close: { fr: 'Fermer', en: 'Close', es: 'Cerrar', it: 'Chiudi', de: 'Schließen', zh: '关闭', ru: 'Закрыть', pl: 'Zamknij', tr: 'Kapat' },
+  link: { fr: 'Voir', en: 'View', es: 'Ver', it: 'Vedi', de: 'Ansehen', zh: '查看', ru: 'Посмотреть', pl: 'Zobacz', tr: 'Görüntüle' },
+  update: { fr: 'Mettre à jour', en: 'Update', es: 'Actualizar', it: 'Aggiorna', de: 'Aktualisieren', zh: '更新', ru: 'Обновить', pl: 'Aktualizuj', tr: 'Güncelle' },
 };
 const AN_ERR = { title: 'Il manque le titre.', url: 'Le lien doit être une page de grwoth.io, par exemple https://grwoth.io/fr/', until: 'La date de fin est déjà passée.', server: 'Le serveur n’a pas encore la partie Annonces : publie d’abord grwoth-avis.' };
 let latestVersion = '', anPrevLang = 'fr', anHist = [];

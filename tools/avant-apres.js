@@ -2,11 +2,12 @@
 //   node dockside-site/tools/avant-apres.js <dossier de travail : fond.jpg et ico/*.png (icônes Windows normales)> [langues]
 const fs = require('fs'), path = require('path'), R = path.join(__dirname, '..', '..'), S = path.resolve(process.argv[2]);
 const pp = require(R + '/vice-guide/node_modules/puppeteer-core'), sharp = require(R + '/devtech/node_modules/sharp');
-const OUT = R + '/dockside-site/avant/', LANGS = (process.argv[3] || 'fr,en,es,it,de,zh').split(',');
+const OUT = R + '/dockside-site/avant/', LANGS = (process.argv[3] || 'fr,en,es,it,de,zh,ru,pl,tr').split(',');
 const L = { // corbeille, ce PC, dossiers, rechercher, date
   fr: ['Corbeille', 'Ce PC', 'Cours', 'Photos', 'Rechercher', '26/12/2026'], en: ['Recycle Bin', 'This PC', 'School', 'Photos', 'Search', '12/26/2026'],
   es: ['Papelera', 'Este equipo', 'Clase', 'Fotos', 'Buscar', '26/12/2026'], it: ['Cestino', 'Questo PC', 'Scuola', 'Foto', 'Cerca', '26/12/2026'],
   de: ['Papierkorb', 'Dieser PC', 'Schule', 'Fotos', 'Suchen', '26.12.2026'], zh: ['回收站', '此电脑', '学校', '照片', '搜索', '2026/12/26'],
+  ru: ['Корзина', 'Этот компьютер', 'Учёба', 'Фото', 'Поиск', '26.12.2026'], pl: ['Kosz', 'Ten komputer', 'Szkoła', 'Zdjęcia', 'Wyszukaj', '26.12.2026'], tr: ['Geri Dönüşüm Kutusu', 'Bu bilgisayar', 'Okul', 'Fotoğraflar', 'Ara', '26.12.2026'],
 };
 const b64 = (f) => 'data:image/' + (f.endsWith('jpg') ? 'jpeg' : 'png') + ';base64,' + fs.readFileSync(f).toString('base64');
 const wall = b64(S + '/fond.jpg'), ico = (n) => b64(S + '/ico/' + n + '.png');

@@ -1,5 +1,5 @@
 // Génère le site statique multilingue : node src/build.js
-// Pages : / (en), /fr/, /es/, /it/, /de/, /zh/ + un guide par langue, sitemap.xml, robots.txt, 404.html
+// Pages : / (en), /fr/, /es/, /it/, /de/, /zh/, /ru/, /pl/, /tr/ + un guide par langue, sitemap.xml, robots.txt, 404.html
 const fs = require('fs');
 const path = require('path');
 const { eachKey, eachPh } = require('./html.js');
@@ -11,10 +11,10 @@ const API = 'https://grwoth-avis.netlify.app/api/reviews';
 const INDEXNOW_KEY = 'b7e3f1c94a2d4e8f9c0a6d5e2f1b3c47';
 const TODAY = new Date().toISOString().slice(0, 10);
 
-const LANGS = ['en', 'fr', 'es', 'it', 'de', 'zh'];
-const HREFLANG = { en: 'en', fr: 'fr', es: 'es', it: 'it', de: 'de', zh: 'zh-Hans' };
-const OG_LOCALE = { en: 'en_US', fr: 'fr_FR', es: 'es_ES', it: 'it_IT', de: 'de_DE', zh: 'zh_CN' };
-const NAMES = { en: 'English', fr: 'Français', es: 'Español', it: 'Italiano', de: 'Deutsch', zh: '中文' };
+const LANGS = ['en', 'fr', 'es', 'it', 'de', 'zh', 'ru', 'pl', 'tr'];
+const HREFLANG = { en: 'en', fr: 'fr', es: 'es', it: 'it', de: 'de', zh: 'zh-Hans', ru: 'ru', pl: 'pl', tr: 'tr' };
+const OG_LOCALE = { en: 'en_US', fr: 'fr_FR', es: 'es_ES', it: 'it_IT', de: 'de_DE', zh: 'zh_CN', ru: 'ru_RU', pl: 'pl_PL', tr: 'tr_TR' };
+const NAMES = { en: 'English', fr: 'Français', es: 'Español', it: 'Italiano', de: 'Deutsch', zh: '中文', ru: 'Русский', pl: 'Polski', tr: 'Türkçe' };
 const home = (l) => (l === 'en' ? '/' : `/${l}/`);
 
 // Titres et descriptions pour Google, par langue
@@ -25,6 +25,9 @@ const META = {
   it: { title: 'Grwoth Interface – Dock e widget gratis per Windows 11/10', desc: "Sostituisci la barra delle applicazioni di Windows con un dock fluido, metti widget dove vuoi sul desktop e controlla la musica da un'isola animata. Gratis per Windows 10 e 11.", og: 'Il tuo desktop Windows, finalmente bello.' },
   de: { title: 'Grwoth Interface – Gratis Dock & Widgets für Windows 11/10', desc: 'Ersetze die Windows-Taskleiste durch ein flüssiges Dock, platziere Widgets frei auf dem Desktop und steuere Musik über eine lebendige Insel. Kostenlos für Windows 10 und 11.', og: 'Dein Windows-Desktop, endlich schön.' },
   zh: { title: 'Grwoth Interface – 免费的 Windows 11/10 程序坞与桌面小组件', desc: '用流畅的程序坞替换 Windows 任务栏，在桌面任意位置放置小组件，并在顶部岛控制音乐和音量。免费支持 Windows 10 和 11。', og: '你的 Windows 桌面，终于好看了。' },
+  ru: { title: 'Grwoth Interface – бесплатный док и виджеты для Windows 11/10', desc: 'Замени панель задач Windows плавным доком, поставь виджеты где угодно и управляй музыкой с живого острова вверху экрана. Бесплатно для Windows 10 и 11.', og: 'Твой рабочий стол Windows, наконец красивый.' },
+  pl: { title: 'Grwoth Interface – darmowy dock i widżety dla Windows 11/10', desc: 'Zastąp pasek zadań Windows płynnym dockiem, ustaw widżety gdzie chcesz na pulpicie i steruj muzyką z żywej wyspy. Za darmo dla Windows 10 i 11.', og: 'Twój pulpit Windows, wreszcie piękny.' },
+  tr: { title: 'Grwoth Interface – Windows 11/10 için ücretsiz dock ve widget’lar', desc: 'Windows görev çubuğunu akıcı bir dock ile değiştir, widget’ları masaüstünde istediğin yere koy ve müziğini canlı bir adadan yönet. Windows 10 ve 11 için ücretsiz.', og: 'Windows masaüstün, sonunda güzel.' },
 };
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -49,6 +52,9 @@ try { MB = Math.max(1, Math.round(fs.statSync(path.join(ROOT, '..', 'grwoth-nati
 
 const DICT = { en: {} };
 for (const l of LANGS.slice(1)) DICT[l] = require(`./i18n/${l}.js`);
+// Langues de l'app : neuf depuis la 1.7.87. Tant que la version proposée est plus ancienne, le site dit la vérité
+const NINE = VER.split('.').reduce((a, n) => a * 1000 + +n, 0) >= 1007087;
+const SIX = require('./six-langues.js');
 const GUIDES = require('./guides.js');
 const AVIS = require('./avis.js');
 const SEC = require('./securite.js');
@@ -109,7 +115,7 @@ ${langs.filter((x) => x !== l).map((x) => `<meta property="og:locale:alternate" 
 <meta name="twitter:image" content="${SITE}/og/${img}.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Instrument+Serif:ital@0;1${l === 'ru' ? '&family=Playfair+Display:ital@1' : ''}&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css?v=${V}">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`;
 }
@@ -141,8 +147,9 @@ function homeLd(l, reviews) {
 }
 
 function translate(html, l) {
+  if (!NINE) html = eachKey(html, 'data-i18n', (k, v) => SIX[l][k] ?? v);
   if (l !== 'en') {
-    html = eachKey(html, 'data-i18n', (k) => DICT[l][k]);
+    html = eachKey(html, 'data-i18n', (k) => (NINE ? undefined : SIX[l][k]) ?? DICT[l][k]);
     html = eachPh(html, (k) => DICT[l][k]);
   }
   return html;
@@ -156,15 +163,17 @@ function write(rel, html) {
 
 // Bureaux des utilisateurs : [largeur, hauteur] de desks/N.webp (grande) ; desks/N-s.webp fait 1000 px de large
 const DESKS = [[1919, 1079], [1918, 1198], [1916, 1074], [1919, 1072], [1920, 1080], [1918, 1078], [1919, 1079], [1920, 1080], [1365, 767], [1920, 1080], [1919, 1079]];
-const DESK_ALT = { en: 'Windows desktop customized with Grwoth Interface, example', fr: 'Bureau Windows personnalisé avec Grwoth Interface, exemple', es: 'Escritorio de Windows personalizado con Grwoth Interface, ejemplo', it: 'Desktop Windows personalizzato con Grwoth Interface, esempio', de: 'Mit Grwoth Interface angepasster Windows-Desktop, Beispiel', zh: '用 Grwoth Interface 定制的 Windows 桌面，示例' };
+const DESK_ALT = { en: 'Windows desktop customized with Grwoth Interface, example', fr: 'Bureau Windows personnalisé avec Grwoth Interface, exemple', es: 'Escritorio de Windows personalizado con Grwoth Interface, ejemplo', it: 'Desktop Windows personalizzato con Grwoth Interface, esempio', de: 'Mit Grwoth Interface angepasster Windows-Desktop, Beispiel', zh: '用 Grwoth Interface 定制的 Windows 桌面，示例', ru: 'Рабочий стол Windows с Grwoth Interface, пример', pl: 'Pulpit Windows dostosowany z Grwoth Interface, przykład', tr: 'Grwoth Interface ile özelleştirilmiş Windows masaüstü, örnek' };
 const desks = (l) => DESKS.map(([w, h], i) => `<button type="button" class="desk" style="aspect-ratio:${w}/${h}"><img src="/desks/${i + 1}-s.webp" srcset="/desks/${i + 1}-s.webp 1000w, /desks/${i + 1}.webp ${w}w" sizes="(max-width: 900px) 86vw, 900px" width="${w}" height="${h}" loading="lazy" decoding="async" draggable="false" alt="${DESK_ALT[l]} ${i + 1}"></button>`).join('');
 
 // Écran de veille : vraies captures de l'app (morceaux et paroles inventés), une série par langue, dans veille/
-const VEILLE_ALT = { en: 'Grwoth Interface screensaver with music', fr: "Écran de veille de Grwoth Interface avec la musique", es: 'Salvapantallas de Grwoth Interface con música', it: 'Salvaschermo di Grwoth Interface con la musica', de: 'Bildschirmschoner von Grwoth Interface mit Musik', zh: 'Grwoth Interface 音乐屏保' };
-const VEILLE_LYR = { en: 'Lyrics', fr: 'Paroles', es: 'Letra', it: 'Testo', de: 'Songtext', zh: '歌词' };
+const VEILLE_ALT = { en: 'Grwoth Interface screensaver with music', fr: "Écran de veille de Grwoth Interface avec la musique", es: 'Salvapantallas de Grwoth Interface con música', it: 'Salvaschermo di Grwoth Interface con la musica', de: 'Bildschirmschoner von Grwoth Interface mit Musik', zh: 'Grwoth Interface 音乐屏保', ru: 'Заставка Grwoth Interface с музыкой', pl: 'Wygaszacz ekranu Grwoth Interface z muzyką', tr: 'Müzikli Grwoth Interface ekran koruyucusu' };
+const VEILLE_LYR = { en: 'Lyrics', fr: 'Paroles', es: 'Letra', it: 'Testo', de: 'Songtext', zh: '歌词', ru: 'Текст', pl: 'Tekst', tr: 'Sözler' };
+// Pas de captures en russe, polonais et turc : la version proposée n'affiche pas encore ces langues
+const VEILLE_IMG = { ru: 'en', pl: 'en', tr: 'en' };
 const veille = (l) => {
   const img = (m) => {
-    const f = '/veille/silhouette-' + m + '-' + l, set = f + '-s.webp 1100w, ' + f + '.webp 1920w', words = m === 'paroles';
+    const f = '/veille/silhouette-' + m + '-' + (VEILLE_IMG[l] || l), set = f + '-s.webp 1100w, ' + f + '.webp 1920w', words = m === 'paroles';
     // Celle des paroles ne se charge qu'en approchant (main.js)
     return '<img' + (words ? ' data-src="' + f + '-s.webp" data-set="' + set + '" aria-hidden="true"' : ' class="on" src="' + f + '-s.webp" srcset="' + set + '" loading="lazy"') + ' data-k="' + m + '" sizes="(max-width: 1160px) 100vw, 1120px" width="1920" height="1080" decoding="async" draggable="false" alt="' + VEILLE_ALT[l] + (words ? ' – ' + VEILLE_LYR[l] : '') + '">';
   };
@@ -199,7 +208,7 @@ function guidePage(l) {
       { '@type': 'ListItem', position: 1, name: 'Grwoth Interface', item: SITE + home(l) },
       { '@type': 'ListItem', position: 2, name: g.title, item: SITE + url } ] },
   ] };
-  const date = new Date(TODAY).toLocaleDateString({ en: 'en-US', fr: 'fr-FR', es: 'es-ES', it: 'it-IT', de: 'de-DE', zh: 'zh-CN' }[l], { day: 'numeric', month: 'long', year: 'numeric' });
+  const date = new Date(TODAY).toLocaleDateString({ en: 'en-US', fr: 'fr-FR', es: 'es-ES', it: 'it-IT', de: 'de-DE', zh: 'zh-CN', ru: 'ru-RU', pl: 'pl-PL', tr: 'tr-TR' }[l], { day: 'numeric', month: 'long', year: 'numeric' });
   const html = `<!DOCTYPE html>
 <html lang="${HREFLANG[l]}">
 <head>
@@ -280,7 +289,7 @@ function textPage(l, s, sHref, body, langs = LANGS) {
   const tpl = translate(template, l);
   const cut = (x) => tpl.slice(tpl.indexOf('<' + x), tpl.indexOf('</' + x + '>') + x.length + 3);
   const ld = { '@context': 'https://schema.org', '@graph': [{ '@type': 'WebPage', '@id': SITE + url + '#page', url: SITE + url, name: s.title, description: s.desc, inLanguage: HREFLANG[l], dateModified: TODAY, about: { '@id': SITE + '/#app' } }] };
-  const date = new Date(TODAY).toLocaleDateString({ en: 'en-US', fr: 'fr-FR', es: 'es-ES', it: 'it-IT', de: 'de-DE', zh: 'zh-CN' }[l], { day: 'numeric', month: 'long', year: 'numeric' });
+  const date = new Date(TODAY).toLocaleDateString({ en: 'en-US', fr: 'fr-FR', es: 'es-ES', it: 'it-IT', de: 'de-DE', zh: 'zh-CN', ru: 'ru-RU', pl: 'pl-PL', tr: 'tr-TR' }[l], { day: 'numeric', month: 'long', year: 'numeric' });
   return fill(`<!DOCTYPE html>
 <html lang="${HREFLANG[l]}">
 <head>

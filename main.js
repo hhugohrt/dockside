@@ -1,22 +1,22 @@
 // Mesure d'audience sans cookie (compteurs agrégés par jour, rien de personnel)
 (function(){var T='https://grwoth-avis.netlify.app/api/track',L=(document.documentElement.lang||'en').slice(0,2),q=new URLSearchParams(location.search),V=(q.get('via')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,24);function s(t){try{var b=JSON.stringify({t:t,p:location.pathname,l:L,r:document.referrer,s:q.get('ref')||q.get('utm_source')||V&&'lien '+V||'',a:V||undefined});if(!(navigator.sendBeacon&&navigator.sendBeacon(T,new Blob([b],{type:'text/plain'}))))fetch(T,{method:'POST',body:b,keepalive:true,mode:'no-cors'})}catch(e){}}if(!/^(localhost|127\.)/.test(location.hostname)){s('view');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-dl]');if(a)s('dl')},true)}if(V)document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a&&a.origin===location.origin&&!a.download&&a.search.indexOf('via=')<0){var u=new URL(a.href);u.searchParams.set('via',V);a.href=u.href}},true)})();
 
-// ---------- Langue : une vraie page par langue (/, /fr/, /es/, /it/, /de/, /zh/) ----------
+// ---------- Langue : une vraie page par langue (/, /fr/, /es/, /it/, /de/, /zh/, /ru/, /pl/, /tr/) ----------
 const LANG = (document.documentElement.lang || 'en').slice(0, 2);
-const LOCALE = { en: 'en-US', fr: 'fr-FR', es: 'es-ES', it: 'it-IT', de: 'de-DE', zh: 'zh-CN' }[LANG] || 'en-US';
+const LOCALE = { en: 'en-US', fr: 'fr-FR', es: 'es-ES', it: 'it-IT', de: 'de-DE', zh: 'zh-CN', ru: 'ru-RU', pl: 'pl-PL', tr: 'tr-TR' }[LANG] || 'en-US';
 const UI = {
-  review: { en: ['review', 'reviews'], fr: ['avis', 'avis'], es: ['reseña', 'reseñas'], it: ['recensione', 'recensioni'], de: ['Bewertung', 'Bewertungen'], zh: ['条评价', '条评价'] },
-  replyBy: { en: 'Reply from Grwoth', fr: 'Réponse de Grwoth', es: 'Respuesta de Grwoth', it: 'Risposta di Grwoth', de: 'Antwort von Grwoth', zh: 'Grwoth 回复' },
-  sending: { en: 'Sending…', fr: 'Envoi…', es: 'Enviando…', it: 'Invio…', de: 'Wird gesendet…', zh: '发送中…' },
-  ok: { en: 'Thanks! Your review is live.', fr: 'Merci ! Ton avis est en ligne.', es: '¡Gracias! Tu reseña ya está publicada.', it: 'Grazie! La tua recensione è online.', de: 'Danke! Deine Bewertung ist online.', zh: '谢谢！你的评价已发布。' },
-  links: { en: 'Links are not allowed in reviews.', fr: 'Les liens ne sont pas autorisés dans les avis.', es: 'No se permiten enlaces en las reseñas.', it: 'I link non sono ammessi nelle recensioni.', de: 'Links sind in Bewertungen nicht erlaubt.', zh: '评价中不能包含链接。' },
-  wait: { en: 'You just posted a review. Try again in a minute.', fr: 'Tu viens de publier un avis. Réessaie dans une minute.', es: 'Acabas de publicar una reseña. Inténtalo en un minuto.', it: 'Hai appena pubblicato una recensione. Riprova tra un minuto.', de: 'Du hast gerade bewertet. Versuch es in einer Minute erneut.', zh: '你刚发布过评价，请一分钟后再试。' },
-  text: { en: 'Write a few words.', fr: 'Écris quelques mots.', es: 'Escribe unas palabras.', it: 'Scrivi qualche parola.', de: 'Schreib ein paar Worte.', zh: '请写几句话。' },
-  err: { en: 'Something went wrong. Try again.', fr: 'Un problème est survenu. Réessaie.', es: 'Algo salió mal. Inténtalo de nuevo.', it: 'Si è verificato un problema. Riprova.', de: 'Etwas ist schiefgelaufen. Versuch es erneut.', zh: '出了点问题，请重试。' },
-  prev: { en: 'Previous', fr: 'Précédent', es: 'Anterior', it: 'Precedente', de: 'Zurück', zh: '上一张' },
-  next: { en: 'Next', fr: 'Suivant', es: 'Siguiente', it: 'Successivo', de: 'Weiter', zh: '下一张' },
-  close: { en: 'Close', fr: 'Fermer', es: 'Cerrar', it: 'Chiudi', de: 'Schließen', zh: '关闭' },
-  net: { en: 'Connection problem. Try again.', fr: 'Problème de connexion. Réessaie.', es: 'Problema de conexión. Inténtalo de nuevo.', it: 'Problema di connessione. Riprova.', de: 'Verbindungsproblem. Versuch es erneut.', zh: '网络问题，请重试。' },
+  review: { en: ['review', 'reviews'], fr: ['avis', 'avis'], es: ['reseña', 'reseñas'], it: ['recensione', 'recensioni'], de: ['Bewertung', 'Bewertungen'], zh: ['条评价', '条评价'], ru: ['отзыв', 'отзыва', 'отзывов'], pl: ['opinia', 'opinie', 'opinii'], tr: ['yorum', 'yorum'] },
+  replyBy: { en: 'Reply from Grwoth', fr: 'Réponse de Grwoth', es: 'Respuesta de Grwoth', it: 'Risposta di Grwoth', de: 'Antwort von Grwoth', zh: 'Grwoth 回复', ru: 'Ответ от Grwoth', pl: 'Odpowiedź Grwoth', tr: 'Grwoth’un yanıtı' },
+  sending: { en: 'Sending…', fr: 'Envoi…', es: 'Enviando…', it: 'Invio…', de: 'Wird gesendet…', zh: '发送中…', ru: 'Отправка…', pl: 'Wysyłanie…', tr: 'Gönderiliyor…' },
+  ok: { en: 'Thanks! Your review is live.', fr: 'Merci ! Ton avis est en ligne.', es: '¡Gracias! Tu reseña ya está publicada.', it: 'Grazie! La tua recensione è online.', de: 'Danke! Deine Bewertung ist online.', zh: '谢谢！你的评价已发布。', ru: 'Спасибо! Твой отзыв опубликован.', pl: 'Dziękujemy! Twoja opinia jest już widoczna.', tr: 'Teşekkürler! Yorumun yayında.' },
+  links: { en: 'Links are not allowed in reviews.', fr: 'Les liens ne sont pas autorisés dans les avis.', es: 'No se permiten enlaces en las reseñas.', it: 'I link non sono ammessi nelle recensioni.', de: 'Links sind in Bewertungen nicht erlaubt.', zh: '评价中不能包含链接。', ru: 'Ссылки в отзывах запрещены.', pl: 'Linki w opiniach są niedozwolone.', tr: 'Yorumlarda bağlantıya izin verilmiyor.' },
+  wait: { en: 'You just posted a review. Try again in a minute.', fr: 'Tu viens de publier un avis. Réessaie dans une minute.', es: 'Acabas de publicar una reseña. Inténtalo en un minuto.', it: 'Hai appena pubblicato una recensione. Riprova tra un minuto.', de: 'Du hast gerade bewertet. Versuch es in einer Minute erneut.', zh: '你刚发布过评价，请一分钟后再试。', ru: 'Отзыв уже отправлен. Попробуй через минуту.', pl: 'Twoja opinia została właśnie dodana. Spróbuj za minutę.', tr: 'Az önce yorum yaptın. Bir dakika sonra tekrar dene.' },
+  text: { en: 'Write a few words.', fr: 'Écris quelques mots.', es: 'Escribe unas palabras.', it: 'Scrivi qualche parola.', de: 'Schreib ein paar Worte.', zh: '请写几句话。', ru: 'Напиши пару слов.', pl: 'Napisz kilka słów.', tr: 'Birkaç kelime yaz.' },
+  err: { en: 'Something went wrong. Try again.', fr: 'Un problème est survenu. Réessaie.', es: 'Algo salió mal. Inténtalo de nuevo.', it: 'Si è verificato un problema. Riprova.', de: 'Etwas ist schiefgelaufen. Versuch es erneut.', zh: '出了点问题，请重试。', ru: 'Что-то пошло не так. Попробуй ещё раз.', pl: 'Coś poszło nie tak. Spróbuj ponownie.', tr: 'Bir sorun oluştu. Tekrar dene.' },
+  prev: { en: 'Previous', fr: 'Précédent', es: 'Anterior', it: 'Precedente', de: 'Zurück', zh: '上一张', ru: 'Назад', pl: 'Poprzedni', tr: 'Önceki' },
+  next: { en: 'Next', fr: 'Suivant', es: 'Siguiente', it: 'Successivo', de: 'Weiter', zh: '下一张', ru: 'Вперёд', pl: 'Następny', tr: 'Sonraki' },
+  close: { en: 'Close', fr: 'Fermer', es: 'Cerrar', it: 'Chiudi', de: 'Schließen', zh: '关闭', ru: 'Закрыть', pl: 'Zamknij', tr: 'Kapat' },
+  net: { en: 'Connection problem. Try again.', fr: 'Problème de connexion. Réessaie.', es: 'Problema de conexión. Inténtalo de nuevo.', it: 'Problema di connessione. Riprova.', de: 'Verbindungsproblem. Versuch es erneut.', zh: '网络问题，请重试。', ru: 'Проблема с подключением. Попробуй ещё раз.', pl: 'Problem z połączeniem. Spróbuj ponownie.', tr: 'Bağlantı sorunu. Tekrar dene.' },
 };
 const t = (k) => UI[k][LANG] || UI[k].en;
 // Choix de langue : mémorisé ; à la première visite de l'accueil anglais, on propose la langue du navigateur
@@ -27,7 +27,7 @@ for (const a of document.querySelectorAll('[data-setlang]')) a.addEventListener(
   try { saved = localStorage.getItem('lang'); } catch {}
   if (saved === 'en') return;
   const nav = (saved || (navigator.languages && navigator.languages[0]) || navigator.language || '').slice(0, 2).toLowerCase();
-  if (['fr', 'es', 'it', 'de', 'zh'].includes(nav)) location.replace('/' + nav + '/' + location.search + location.hash);
+  if (['fr', 'es', 'it', 'de', 'zh', 'ru', 'pl', 'tr'].includes(nav)) location.replace('/' + nav + '/' + location.search + location.hash);
 })();
 // Menu des langues
 const langMenu = document.querySelector('.lang-menu');
@@ -659,8 +659,8 @@ for (const det of document.querySelectorAll('.faq details, .ss-note')) {
     sum.hidden = !reviews.length;
     if (!reviews.length) return;
     const avg = reviews.reduce((a, r) => a + r.rating, 0) / reviews.length;
-    sum.innerHTML = '<b>' + avg.toFixed(1).replace('.', ['fr', 'es', 'it', 'de'].includes(LANG) ? ',' : '.') + '</b>' + starsHtml(Math.round(avg)) +
-      '<span>' + reviews.length + ' ' + t('review')[reviews.length > 1 ? 1 : 0] + '</span>';
+    sum.innerHTML = '<b>' + avg.toFixed(1).replace('.', ['fr', 'es', 'it', 'de', 'ru', 'pl', 'tr'].includes(LANG) ? ',' : '.') + '</b>' + starsHtml(Math.round(avg)) +
+      '<span>' + reviews.length + ' ' + t('review')[t('review').length > 2 ? { one: 0, few: 1 }[new Intl.PluralRules(LANG).select(reviews.length)] ?? 2 : reviews.length > 1 ? 1 : 0] + '</span>';
     addCards(0);
   };
   function addCards(from) {

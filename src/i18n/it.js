@@ -24,7 +24,7 @@ module.exports = {
  'm3.t': 'Menu Start', 'm3.p': 'Un menu Start in vetro con la ricerca. Si apre con il tasto Windows.',
  'm4.t': 'Volume per app', 'm4.p': "Abbassa Discord senza toccare la musica, direttamente dall'isola.",
  'm5.t': "Si avvia con Windows", 'm5.p': 'Accendi il PC e il dock è già lì. Niente da aprire.',
- 'm6.t': 'Sei lingue', 'm6.p': 'Italiano, inglese, francese, spagnolo, tedesco e cinese.',
+ 'm6.t': 'Nove lingue', 'm6.p': 'Italiano, inglese, francese, spagnolo, tedesco, cinese, russo, polacco e turco.',
  'ins.kicker': 'Installazione', 'ins.title': 'Pronto in <em>un minuto.</em>',
  's1': '<b>Scarica</b> <code>Grwoth-Interface-Setup.exe</code>.',
  's2': "<b>Aprilo.</b> Se Windows mostra «PC protetto da Windows», clicca su <em>Ulteriori informazioni</em> e poi su <em>Esegui comunque</em>. È normale per un'app nuova.{{OLDTEXT}}",

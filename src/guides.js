@@ -246,4 +246,127 @@ zh: {
 <h2>4. 恢复原样</h2>
 <p>想要回到经典任务栏？右键单击桌面 ›“恢复普通 Windows”；或在设置 › 应用中卸载：Windows 任务栏会自动恢复。</p>
 `},
+ru: {
+ slug: 'ru/gid/nastroika-paneli-zadach-windows-11/',
+ title: 'Как настроить панель задач Windows 11 (гид 2026)',
+ desc: 'Значки по центру или слева, автоматическое скрытие, док и виджеты на рабочем столе: все способы настроить панель задач Windows 11 и 10, шаг за шагом.',
+ kicker: 'Руководство', h1: 'Как настроить <em>панель задач Windows 11</em>',
+ lead: 'Всё, что Windows позволяет изменить сама, чего она не умеет и как пойти дальше с доком и виджетами. Подходит и для Windows 10.',
+ updated: 'Обновлено', read: '4 минуты чтения', cta: 'Скачать Grwoth Interface бесплатно', back: 'На главную',
+ body: `
+<h2>1. Что позволяет изменить Windows</h2>
+<p>Открой <b>Параметры › Персонализация › Панель задач</b> (или правый клик по панели задач › <b>Параметры панели задач</b>). Там можно:</p>
+<ul>
+<li><b>Сдвинуть значки влево:</b> Поведение панели задач › Выравнивание панели задач › Слева.</li>
+<li><b>Автоматически скрывать панель:</b> Поведение панели задач › Автоматически скрывать панель задач.</li>
+<li><b>Убрать ненужные кнопки:</b> выключи Поиск, Представление задач или Виджеты в элементах панели задач.</li>
+<li><b>Закрепить или открепить приложения:</b> правый клик по приложению › Закрепить на панели задач / Открепить от панели задач.</li>
+<li><b>Поменять цвета:</b> Параметры › Персонализация › Цвета, затем выбери тёмный режим и цвет элементов для панели задач.</li>
+</ul>
+<p>В <b>Windows 10</b> те же настройки находятся в Параметры › Персонализация › Панель задач, и там есть ещё переключатель «Использовать маленькие кнопки панели задач».</p>
+
+<h2>2. Чего Windows не умеет</h2>
+<ul>
+<li>Нет увеличения значков при наведении.</li>
+<li>Размер значков и расстояние между ними почти не настраиваются.</li>
+<li>Виджеты живут в боковой панели, а не там, где хочешь, на рабочем столе.</li>
+<li>Нет громкости по приложениям и управления музыкой на виду.</li>
+<li>Нет тем значков под цвет обоев.</li>
+</ul>
+
+<h2>3. Больше возможностей: док и виджеты</h2>
+<p><a href="{{HOME}}">Grwoth Interface</a> – бесплатное приложение, которое заменяет панель задач плавным доком, ставит виджеты прямо на рабочий стол и добавляет живой остров вверху экрана.</p>
+<ol>
+<li><b>Скачай</b> Grwoth Interface и открой установщик. Если Windows покажет «Система Windows защитила ваш компьютер», нажми <b>Подробнее</b>, затем <b>Выполнить в любом случае</b>.</li>
+<li><b>Выбери язык, город и обои</b> на экране приветствия.</li>
+<li><b>Открытые приложения уже в доке.</b> Наведи курсор, чтобы увеличить их, правый клик › «Закрепить в доке», чтобы оставить, перетащи, чтобы поменять порядок.</li>
+<li><b>Добавь виджеты</b> клавишами <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>W</kbd>: погода, календарь, часы, заметки, напоминания, таймер, фото…</li>
+<li><b>Настрой под себя:</b> размер и увеличение значков, темы (восемь цветов или под обои), обои.</li>
+</ol>
+
+<h2>4. Как вернуть всё обратно</h2>
+<p>Хочешь обычную панель задач? Правый клик по рабочему столу › «Вернуть обычную Windows». Или удали приложение в Параметры › Приложения: панель задач Windows вернётся автоматически.</p>
+`},
+pl: {
+ slug: 'pl/poradnik/dostosuj-pasek-zadan-windows-11/',
+ title: 'Jak dostosować pasek zadań Windows 11 (poradnik 2026)',
+ desc: 'Ikony na środku lub po lewej, automatyczne ukrywanie, dock i widżety na pulpicie: wszystkie sposoby na pasek zadań Windows 11 i 10, krok po kroku.',
+ kicker: 'Poradnik', h1: 'Jak dostosować <em>pasek zadań Windows 11</em>',
+ lead: 'Wszystko, co Windows pozwala zmienić sam, czego nie potrafi i jak pójść dalej z dockiem i widżetami. Działa też w Windows 10.',
+ updated: 'Zaktualizowano', read: '4 min czytania', cta: 'Pobierz Grwoth Interface za darmo', back: 'Strona główna',
+ body: `
+<h2>1. Co pozwala zmienić Windows</h2>
+<p>Otwórz <b>Ustawienia › Personalizacja › Pasek zadań</b> (albo prawy przycisk na pasku zadań › <b>Ustawienia paska zadań</b>). Możesz tam:</p>
+<ul>
+<li><b>Przesunąć ikony w lewo:</b> Zachowania paska zadań › Wyrównanie paska zadań › Do lewej.</li>
+<li><b>Automatycznie ukrywać pasek:</b> Zachowania paska zadań › Automatycznie ukryj pasek zadań.</li>
+<li><b>Usunąć nieużywane przyciski:</b> wyłącz Wyszukiwanie, Widok zadań lub Widżety w elementach paska zadań.</li>
+<li><b>Przypiąć lub odpiąć aplikacje:</b> prawy przycisk na aplikacji › Przypnij do paska zadań / Odepnij od paska zadań.</li>
+<li><b>Zmienić kolory:</b> Ustawienia › Personalizacja › Kolory, a potem wybierz tryb ciemny i kolor akcentu na pasku zadań.</li>
+</ul>
+<p>W <b>Windows 10</b> te same opcje są w Ustawienia › Personalizacja › Pasek zadań, z dodatkowym przełącznikiem „Użyj małych przycisków paska zadań”.</p>
+
+<h2>2. Czego Windows nie potrafi</h2>
+<ul>
+<li>Brak powiększania ikon po najechaniu kursorem.</li>
+<li>Bardzo ograniczona kontrola nad rozmiarem i odstępami ikon.</li>
+<li>Widżety są w bocznym panelu, a nie tam, gdzie chcesz na pulpicie.</li>
+<li>Brak głośności każdej aplikacji i sterowania muzyką pod ręką.</li>
+<li>Brak motywów ikon dopasowanych do tapety.</li>
+</ul>
+
+<h2>3. Więcej możliwości: dock i widżety</h2>
+<p><a href="{{HOME}}">Grwoth Interface</a> to darmowa aplikacja, która zastępuje pasek zadań płynnym dockiem, dodaje widżety na pulpit i żywą wyspę u góry ekranu.</p>
+<ol>
+<li><b>Pobierz</b> Grwoth Interface i otwórz instalator. Jeśli Windows pokaże „System Windows ochronił ten komputer”, kliknij <b>Więcej informacji</b>, a potem <b>Uruchom mimo to</b>.</li>
+<li><b>Wybierz język, miasto i tapetę</b> na ekranie powitalnym.</li>
+<li><b>Otwarte aplikacje są już w docku.</b> Najedź, aby je powiększyć, prawy przycisk › „Przypnij do docka”, aby je zostawić, przeciągnij, aby zmienić kolejność.</li>
+<li><b>Dodaj widżety</b> skrótem <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>W</kbd>: pogoda, kalendarz, zegary, notatki, przypomnienia, minutnik, zdjęcia…</li>
+<li><b>Ustaw po swojemu:</b> rozmiar i powiększenie ikon, motywy (osiem kolorów lub dopasowanie do tapety), tapety.</li>
+</ol>
+
+<h2>4. Jak wrócić</h2>
+<p>Chcesz odzyskać klasyczny pasek zadań? Prawy przycisk na pulpicie › „Wróć do zwykłego Windows”. Możesz też odinstalować aplikację w Ustawienia › Aplikacje: pasek zadań Windows wróci automatycznie.</p>
+`},
+tr: {
+ slug: 'tr/rehber/windows-11-gorev-cubugu-ozellestirme/',
+ title: 'Windows 11 görev çubuğu nasıl özelleştirilir (2026 rehberi)',
+ desc: 'Simgeleri ortala veya sola al, çubuğu otomatik gizle, masaüstüne dock ve widget ekle: Windows 11 ve 10 görev çubuğunu özelleştirmenin tüm yolları, adım adım.',
+ kicker: 'Rehber', h1: '<em>Windows 11 görev çubuğu</em> nasıl özelleştirilir',
+ lead: 'Windows’un kendi başına değiştirmene izin verdiği her şey, yapamadıkları ve bir dock ile widget’larla nasıl daha ileri gidileceği. Windows 10 için de geçerli.',
+ updated: 'Güncelleme:', read: '4 dakikalık okuma', cta: 'Grwoth Interface’i ücretsiz indir', back: 'Ana sayfaya dön',
+ body: `
+<h2>1. Windows neleri değiştirmene izin verir</h2>
+<p><b>Ayarlar › Kişiselleştirme › Görev çubuğu</b> bölümünü aç (ya da görev çubuğuna sağ tıkla › <b>Görev çubuğu ayarları</b>). Oradan şunları yapabilirsin:</p>
+<ul>
+<li><b>Simgeleri sola almak:</b> Görev çubuğu davranışları › Görev çubuğu hizalaması › Sol.</li>
+<li><b>Çubuğu otomatik gizlemek:</b> Görev çubuğu davranışları › Görev çubuğunu otomatik olarak gizle.</li>
+<li><b>Kullanmadığın düğmeleri kaldırmak:</b> görev çubuğu öğelerinde Arama, Görev görünümü veya Pencere öğelerini kapat.</li>
+<li><b>Uygulama sabitlemek veya kaldırmak:</b> uygulamaya sağ tıkla › Görev çubuğuna sabitle / Görev çubuğundan kaldır.</li>
+<li><b>Renkleri değiştirmek:</b> Ayarlar › Kişiselleştirme › Renkler, ardından koyu modu ve görev çubuğunda görünecek vurgu rengini seç.</li>
+</ul>
+<p><b>Windows 10</b>’da aynı seçenekler Ayarlar › Kişiselleştirme › Görev çubuğu bölümünde; ek olarak “Küçük görev çubuğu düğmelerini kullan” anahtarı var.</p>
+
+<h2>2. Windows neleri yapamaz</h2>
+<ul>
+<li>Simgelerin üzerine gelince büyütme efekti yok.</li>
+<li>Simge boyutu ve aralığı üzerinde çok sınırlı denetim.</li>
+<li>Widget’lar masaüstünde istediğin yerde değil, yan panelde durur.</li>
+<li>Uygulama başına ses veya müzik kontrolü göz önünde değil.</li>
+<li>Duvar kâğıdına uyan simge temaları yok.</li>
+</ul>
+
+<h2>3. Dock ve widget’larla daha ileri git</h2>
+<p><a href="{{HOME}}">Grwoth Interface</a>, görev çubuğunu akıcı bir dock ile değiştiren, masaüstüne widget’lar ve ekranın üstüne canlı bir ada ekleyen ücretsiz bir uygulamadır.</p>
+<ol>
+<li>Grwoth Interface’i <b>indir</b> ve yükleyiciyi aç. Windows “Windows kişisel bilgisayarınızı korudu” derse <b>Ek bilgi</b>, ardından <b>Yine de çalıştır</b> seçeneğine tıkla.</li>
+<li>Karşılama ekranında <b>dilini, şehrini ve duvar kâğıdını seç</b>.</li>
+<li><b>Açık uygulamaların dock’ta.</b> Büyütmek için üzerlerine gel, tutmak için sağ tıkla › “Dock’a sabitle”, sıralamak için sürükle.</li>
+<li><kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>W</kbd> ile <b>widget ekle</b>: hava durumu, takvim, saatler, notlar, anımsatıcılar, zamanlayıcı, fotoğraflar…</li>
+<li>Ayarlar’dan <b>kendine göre düzenle</b>: simge boyutu ve büyütme, simge temaları (sekiz renk ya da duvar kâğıdına uyumlu), duvar kâğıtları.</li>
+</ol>
+
+<h2>4. Geri dönmek</h2>
+<p>Klasik görev çubuğunu geri mi istiyorsun? Masaüstüne sağ tıkla › “Normal Windows’a dön” ya da uygulamayı Ayarlar › Uygulamalar’dan kaldır: Windows görev çubuğu kendiliğinden geri gelir.</p>
+`},
 };

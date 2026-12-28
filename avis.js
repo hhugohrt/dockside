@@ -3,8 +3,8 @@
   const root = document.querySelector('.avis');
   const W = JSON.parse(root.dataset.words);
   const L = (document.documentElement.lang || 'en').slice(0, 2);
-  const LOC = { en: 'en-US', fr: 'fr-FR', es: 'es-ES', it: 'it-IT', de: 'de-DE', zh: 'zh-CN' }[L] || 'en-US';
-  const BY = { en: 'Reply from Grwoth', fr: 'Réponse de Grwoth', es: 'Respuesta de Grwoth', it: 'Risposta di Grwoth', de: 'Antwort von Grwoth', zh: 'Grwoth 回复' }[L];
+  const LOC = { en: 'en-US', fr: 'fr-FR', es: 'es-ES', it: 'it-IT', de: 'de-DE', zh: 'zh-CN', ru: 'ru-RU', pl: 'pl-PL', tr: 'tr-TR' }[L] || 'en-US';
+  const BY = { en: 'Reply from Grwoth', fr: 'Réponse de Grwoth', es: 'Respuesta de Grwoth', it: 'Risposta di Grwoth', de: 'Antwort von Grwoth', zh: 'Grwoth 回复', ru: 'Ответ от Grwoth', pl: 'Odpowiedź Grwoth', tr: 'Grwoth’un yanıtı' }[L];
   const cols = document.getElementById('av-cols'), more = document.getElementById('av-more');
   const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
   let all = [], star = 0, reply = false, shown = 24, n = 0;
@@ -62,9 +62,9 @@
     all = (Array.isArray(d) ? d : []).filter((r) => r && r.rating >= 1 && r.rating <= 5);
     if (!all.length) return;
     const avg = (all.reduce((a, r) => a + r.rating, 0) / all.length).toFixed(1);
-    document.getElementById('av-avg').textContent = ['fr', 'es', 'it', 'de'].includes(L) ? avg.replace('.', ',') : avg;
+    document.getElementById('av-avg').textContent = ['fr', 'es', 'it', 'de', 'ru', 'pl', 'tr'].includes(L) ? avg.replace('.', ',') : avg;
     document.getElementById('av-count').textContent = all.length;
-    document.getElementById('av-word').textContent = W.count[all.length > 1 ? 1 : 0];
+    document.getElementById('av-word').textContent = W.count[W.count.length > 2 ? { one: 0, few: 1 }[new Intl.PluralRules(L).select(all.length)] ?? 2 : all.length > 1 ? 1 : 0];
     for (const b of bars) {
       const k = all.filter((r) => r.rating === Number(b.dataset.star)).length;
       b.querySelector('u').style.width = (k / all.length * 100).toFixed(1) + '%';

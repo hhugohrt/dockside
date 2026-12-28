@@ -24,7 +24,7 @@ module.exports = {
  'm3.t': 'Startmenü', 'm3.p': 'Ein Startmenü aus Glas mit Suche. Es öffnet sich mit der Windows-Taste.',
  'm4.t': 'Lautstärke pro App', 'm4.p': 'Mach Discord leiser, ohne deine Musik anzufassen, direkt über die Insel.',
  'm5.t': 'Startet mit Windows', 'm5.p': 'PC einschalten, das Dock ist schon da. Nichts zu starten.',
- 'm6.t': 'Sechs Sprachen', 'm6.p': 'Deutsch, Englisch, Französisch, Spanisch, Italienisch und Chinesisch.',
+ 'm6.t': 'Neun Sprachen', 'm6.p': 'Deutsch, Englisch, Französisch, Spanisch, Italienisch, Chinesisch, Russisch, Polnisch und Türkisch.',
  'ins.kicker': 'Installation', 'ins.title': 'Fertig in <em>einer Minute.</em>',
  's1': '<b>Lade</b> <code>Grwoth-Interface-Setup.exe</code> <b>herunter</b>.',
  's2': '<b>Öffne die Datei.</b> Zeigt Windows „Der Computer wurde durch Windows geschützt“, klick auf <em>Weitere Informationen</em> und dann auf <em>Trotzdem ausführen</em>. Das ist bei neuen Apps normal.{{OLDTEXT}}',
