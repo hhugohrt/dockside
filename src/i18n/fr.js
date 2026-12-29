@@ -115,7 +115,7 @@ module.exports = {
  "q7": "Comment avoir un dock sur Windows 11 ?",
  "a7": "Installe Grwoth Interface : le dock apparaît en bas de l'écran avec les apps que tu as ouvertes. Pour en garder une, fais clic droit dessus › « Épingler au Dock ».",
  "q8": "Je peux mettre des widgets sur mon bureau Windows ?",
- "a8": "Oui. Fais clic droit sur le bureau › « Widgets… », ou appuie sur <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>W</kbd>. Météo, musique, calendrier, horloges du monde, bourse, rappels, notes, minuteur, compte à rebours, photos et plus se posent directement sur ton bureau, derrière tes fenêtres.",
+ "a8": "Oui. Fais clic droit sur le bureau › « Widgets… », ou appuie sur <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>W</kbd>. Météo, musique, calendrier, horloges du monde, bourse, rappels, notes, minuteur, photos et plus se posent directement sur ton bureau, derrière tes fenêtres.",
  "q9": "Est-ce que ça ralentit mon PC ?",
  "a9": "Il est fait pour rester discret : il n'anime que ce que tu vois. Sur un PC modeste, retire les widgets dont tu ne te sers pas. Si tu joues, active le mode gamer : le dock et les widgets s'arrêtent pendant tes jeux.",
  "q10": "Quelle différence avec RocketDock, ObjectDock ou Nexus ?",

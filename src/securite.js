@@ -12,7 +12,7 @@ const T = {
   "now": "Where things stand",
   "nowP": [
    "<b>The version offered today is 1.7.70.</b> At its last VirusTotal scan, on December 25, 2026, 1 of 69 antivirus engines flagged it (Elastic).",
-   "<b>We withdrew version 1.7.74</b> on December 26, because antivirus engines flagged it. Microsoft reviewed it: the files don’t meet its criteria for malware or unwanted apps, and it removed its detection. That same evening, 12 of 66 engines still flagged it, including Bitdefender. We reported it to Bitdefender and are waiting for its answer.",
+   "<b>We withdrew version 1.7.74</b> on December 26, because antivirus engines flagged it. Microsoft reviewed it: the files don’t meet its criteria for malware or unwanted apps, and it removed its detection. That same evening, 12 of 66 engines still flagged it, including Bitdefender. Bitdefender then reviewed the file we sent and confirmed it is clean.",
    "We checked that the file online is exactly the one we built, and we found no hidden code. Everything points to a false alarm, but only the antivirus companies can confirm it."
   ],
   "why": "Why it happens",
@@ -26,7 +26,7 @@ const T = {
    "<b>Starts with Windows,</b> if you want. Turn it off in Grwoth’s settings or in Windows’ startup apps, depending on your version.",
    "<b>Listens for keyboard shortcuts and the mouse</b> to open the menu or the volume bar. What you type is neither saved nor sent.",
    "<b>Hides the Windows taskbar</b> and puts it back when you quit or uninstall.",
-   "<b>Shows Windows notifications in its own style,</b> if you keep that option. It then turns off Windows’ own banners, including Defender’s. Defender keeps protecting you.",
+   "<b>Shows Windows notifications in its own style,</b> if you keep that option. It then turns off your apps’ Windows banners, but never those of Windows Security. Version 1.7.70 also turns off Defender’s. Defender keeps protecting you.",
    "<b>Connects to the internet</b> for updates, weather, lyrics, covers and similar features. One anonymous signal a day counts users: you can turn it off in Settings › General.",
    "<b>Installs without administrator rights,</b> for your account only."
   ],
@@ -63,7 +63,7 @@ const T = {
   "now": "Où on en est",
   "nowP": [
    "<b>La version proposée aujourd’hui est la 1.7.70.</b> À sa dernière analyse sur VirusTotal, le 25 décembre 2026, 1 antivirus sur 69 la signalait (Elastic).",
-   "<b>On a retiré la version 1.7.74</b> le 26 décembre, car des antivirus la signalaient. Microsoft l’a examinée : les fichiers ne correspondent pas à ses critères de virus ou d’appli indésirable, et il a retiré son alerte. Le soir même, 12 antivirus sur 66 la signalaient encore, dont Bitdefender. On lui a signalé l’erreur probable et on attend sa réponse.",
+   "<b>On a retiré la version 1.7.74</b> le 26 décembre, car des antivirus la signalaient. Microsoft l’a examinée : les fichiers ne correspondent pas à ses critères de virus ou d’appli indésirable, et il a retiré son alerte. Le soir même, 12 antivirus sur 66 la signalaient encore, dont Bitdefender. Bitdefender a ensuite examiné le fichier envoyé et confirmé qu’il est propre.",
    "On a vérifié que le fichier en ligne est exactement celui qu’on a fabriqué, et on n’a trouvé aucun code caché. Tout indique une fausse alerte, mais seuls les éditeurs d’antivirus peuvent le confirmer."
   ],
   "why": "Pourquoi ça arrive",
@@ -77,7 +77,7 @@ const T = {
    "<b>Il démarre avec Windows,</b> si tu veux. Ça se coupe dans les réglages de Grwoth ou dans les applications de démarrage de Windows, selon ta version.",
    "<b>Il écoute les raccourcis clavier et la souris</b> pour ouvrir le menu ou la barre de son. Ce que tu tapes n’est ni enregistré ni envoyé.",
    "<b>Il cache la barre des tâches de Windows,</b> et la remet quand tu quittes ou désinstalles.",
-   "<b>Il affiche les notifications de Windows à sa façon,</b> si tu gardes cette option. Il coupe alors les bannières de Windows, y compris celles de Defender. Defender continue de te protéger.",
+   "<b>Il affiche les notifications de Windows à sa façon,</b> si tu gardes cette option. Il coupe alors les bannières Windows de tes applis, mais jamais celles de Sécurité Windows. La version 1.7.70 coupe aussi celles de Defender. Defender continue de te protéger.",
    "<b>Il se connecte à internet</b> pour les mises à jour, la météo, les paroles, les pochettes et d’autres fonctions du même genre. Un signal anonyme par jour compte les utilisateurs : tu peux le couper dans Réglages › Général.",
    "<b>Il s’installe sans droits d’administrateur,</b> pour ton compte seulement."
   ],
@@ -114,7 +114,7 @@ const T = {
   "now": "La situación actual",
   "nowP": [
    "<b>La versión que ofrecemos hoy es la 1.7.70.</b> En su último análisis en VirusTotal, el 25 de diciembre de 2026, 1 de 69 antivirus la marcaba (Elastic).",
-   "<b>Retiramos la versión 1.7.74</b> el 26 de diciembre porque algunos antivirus la marcaban. Microsoft la revisó: los archivos no cumplen sus criterios de malware ni de app no deseada, y retiró su detección. Esa misma tarde, 12 de 66 antivirus aún la marcaban, entre ellos Bitdefender. Le avisamos del probable error y esperamos su respuesta.",
+   "<b>Retiramos la versión 1.7.74</b> el 26 de diciembre porque algunos antivirus la marcaban. Microsoft la revisó: los archivos no cumplen sus criterios de malware ni de app no deseada, y retiró su detección. Esa misma tarde, 12 de 66 antivirus aún la marcaban, entre ellos Bitdefender. Después, Bitdefender revisó el archivo que enviamos y confirmó que está limpio.",
    "Hemos comprobado que el archivo en línea es exactamente el que creamos, y no hemos encontrado código oculto. Todo apunta a una falsa alarma, pero solo las empresas de antivirus pueden confirmarlo."
   ],
   "why": "Por qué ocurre",
@@ -128,7 +128,7 @@ const T = {
    "<b>Se inicia con Windows,</b> si quieres. Se desactiva en los ajustes de Grwoth o en las aplicaciones de inicio de Windows, según tu versión.",
    "<b>Escucha los atajos de teclado y el ratón</b> para abrir el menú o la barra de volumen. Lo que escribes no se guarda ni se envía.",
    "<b>Oculta la barra de tareas de Windows</b> y la devuelve al salir o desinstalar.",
-   "<b>Muestra las notificaciones de Windows a su manera,</b> si mantienes esa opción. Entonces desactiva los avisos de Windows, incluidos los de Defender. Defender te sigue protegiendo.",
+   "<b>Muestra las notificaciones de Windows a su manera,</b> si mantienes esa opción. Entonces desactiva los avisos de Windows de tus apps, pero nunca los de Seguridad de Windows. La versión 1.7.70 también desactiva los de Defender. Defender te sigue protegiendo.",
    "<b>Se conecta a internet</b> para las actualizaciones, el tiempo, las letras, las carátulas y funciones similares. Una señal anónima al día cuenta los usuarios: puedes desactivarla en Ajustes › General.",
    "<b>Se instala sin permisos de administrador,</b> solo para tu cuenta."
   ],
@@ -165,7 +165,7 @@ const T = {
   "now": "A che punto siamo",
   "nowP": [
    "<b>La versione offerta oggi è la 1.7.70.</b> Alla sua ultima analisi su VirusTotal, il 25 dicembre 2026, la segnalava 1 antivirus su 69 (Elastic).",
-   "<b>Abbiamo ritirato la versione 1.7.74</b> il 26 dicembre perché alcuni antivirus la segnalavano. Microsoft l’ha esaminata: i file non rientrano nei suoi criteri di malware o app indesiderata, e ha rimosso la segnalazione. Quella stessa sera la segnalavano ancora 12 antivirus su 66, tra cui Bitdefender. Gli abbiamo segnalato il probabile errore e aspettiamo la risposta.",
+   "<b>Abbiamo ritirato la versione 1.7.74</b> il 26 dicembre perché alcuni antivirus la segnalavano. Microsoft l’ha esaminata: i file non rientrano nei suoi criteri di malware o app indesiderata, e ha rimosso la segnalazione. Quella stessa sera la segnalavano ancora 12 antivirus su 66, tra cui Bitdefender. Poi Bitdefender ha esaminato il file inviato e ha confermato che è pulito.",
    "Abbiamo verificato che il file online è esattamente quello che abbiamo creato, e non abbiamo trovato codice nascosto. Tutto fa pensare a un falso allarme, ma solo le aziende di antivirus possono confermarlo."
   ],
   "why": "Perché succede",
@@ -179,7 +179,7 @@ const T = {
    "<b>Si avvia con Windows,</b> se vuoi. Si disattiva nelle impostazioni di Grwoth o nelle app di avvio di Windows, secondo la versione.",
    "<b>Ascolta le scorciatoie da tastiera e il mouse</b> per aprire il menu o la barra del volume. Ciò che scrivi non viene salvato né inviato.",
    "<b>Nasconde la barra delle applicazioni di Windows</b> e la rimette quando esci o disinstalli.",
-   "<b>Mostra le notifiche di Windows a modo suo,</b> se mantieni l’opzione. In quel caso disattiva i banner di Windows, compresi quelli di Defender. Defender continua a proteggerti.",
+   "<b>Mostra le notifiche di Windows a modo suo,</b> se mantieni l’opzione. In quel caso disattiva i banner di Windows delle tue app, ma mai quelli di Sicurezza di Windows. La versione 1.7.70 disattiva anche quelli di Defender. Defender continua a proteggerti.",
    "<b>Si connette a internet</b> per aggiornamenti, meteo, testi, copertine e funzioni simili. Un segnale anonimo al giorno conta gli utenti: puoi disattivarlo in Impostazioni › Generali.",
    "<b>Si installa senza diritti di amministratore,</b> solo per il tuo account."
   ],
@@ -216,7 +216,7 @@ const T = {
   "now": "Aktueller Stand",
   "nowP": [
    "<b>Aktuell bieten wir Version 1.7.70 an.</b> Bei ihrem letzten Scan auf VirusTotal am 25. Dezember 2026 meldete sie 1 von 69 Virenscannern (Elastic).",
-   "<b>Version 1.7.74 haben wir am 26. Dezember zurückgezogen,</b> weil Virenscanner sie meldeten. Microsoft hat sie geprüft: Die Dateien erfüllen seine Kriterien für Malware oder unerwünschte Apps nicht, und die Erkennung wurde entfernt. Am selben Abend meldeten sie noch 12 von 66 Scannern, darunter Bitdefender. Wir haben Bitdefender den wahrscheinlichen Fehler gemeldet und warten auf Antwort.",
+   "<b>Version 1.7.74 haben wir am 26. Dezember zurückgezogen,</b> weil Virenscanner sie meldeten. Microsoft hat sie geprüft: Die Dateien erfüllen seine Kriterien für Malware oder unerwünschte Apps nicht, und die Erkennung wurde entfernt. Am selben Abend meldeten sie noch 12 von 66 Scannern, darunter Bitdefender. Danach hat Bitdefender die eingesandte Datei geprüft und als sauber bestätigt.",
    "Wir haben geprüft, dass die Datei online genau die ist, die wir erstellt haben, und keinen versteckten Code gefunden. Alles deutet auf einen Fehlalarm hin, aber nur die Antivirus-Hersteller können das bestätigen."
   ],
   "why": "Warum das passiert",
@@ -230,7 +230,7 @@ const T = {
    "<b>Startet mit Windows,</b> wenn du willst. Abschalten lässt sich das je nach Version in den Grwoth-Einstellungen oder in den Autostart-Apps von Windows.",
    "<b>Achtet auf Tastenkürzel und die Maus,</b> um das Menü oder die Lautstärkeleiste zu öffnen. Was du tippst, wird weder gespeichert noch gesendet.",
    "<b>Blendet die Windows-Taskleiste aus</b> und stellt sie beim Beenden oder Deinstallieren wieder her.",
-   "<b>Es zeigt Windows-Benachrichtigungen auf seine Art,</b> wenn du die Option anlässt. Dann schaltet es die Banner von Windows ab, auch die von Defender. Defender schützt dich weiterhin.",
+   "<b>Es zeigt Windows-Benachrichtigungen auf seine Art,</b> wenn du die Option anlässt. Dann schaltet es die Windows-Banner deiner Apps ab, aber nie die der Windows-Sicherheit. Version 1.7.70 schaltet auch die von Defender ab. Defender schützt dich weiterhin.",
    "<b>Verbindet sich mit dem Internet</b> für Updates, Wetter, Songtexte, Cover und ähnliche Funktionen. Ein anonymes Signal pro Tag zählt die Nutzer: Du kannst es unter Einstellungen › Allgemein ausschalten.",
    "<b>Installiert sich ohne Administratorrechte,</b> nur für dein Konto."
   ],
@@ -267,7 +267,7 @@ const T = {
   "now": "目前的情况",
   "nowP": [
    "<b>目前提供的版本是 1.7.70。</b>在 2026 年 12 月 25 日 VirusTotal 的最近一次分析中，69 款杀毒引擎中有 1 款（Elastic）报告了它。",
-   "<b>我们在 12 月 26 日撤回了 1.7.74 版本，</b>因为有杀毒引擎报告了它。微软进行了审查：这些文件不符合其恶意软件或不受欢迎应用的标准，并已移除检测。当天晚上，66 款引擎中仍有 12 款报告它，包括 Bitdefender。我们已向 Bitdefender 说明这很可能是误报，正在等待答复。",
+   "<b>我们在 12 月 26 日撤回了 1.7.74 版本，</b>因为有杀毒引擎报告了它。微软进行了审查：这些文件不符合其恶意软件或不受欢迎应用的标准，并已移除检测。当天晚上，66 款引擎中仍有 12 款报告它，包括 Bitdefender。之后 Bitdefender 审查了我们提交的文件，并确认它是干净的。",
    "我们确认了线上文件与我们制作的文件完全一致，也没有发现任何隐藏代码。种种迹象表明这是误报，但只有杀毒软件厂商才能确认。"
   ],
   "why": "为什么会这样",
@@ -281,7 +281,7 @@ const T = {
    "<b>随 Windows 启动，</b>由你决定。根据版本不同，可在 Grwoth 设置或 Windows 的启动应用中关闭。",
    "<b>监听快捷键和鼠标，</b>用来打开菜单或音量条。你输入的内容不会被保存，也不会被发送。",
    "<b>隐藏 Windows 任务栏，</b>退出或卸载时会恢复。",
-   "<b>以自己的样式显示 Windows 通知，</b>前提是你保留该选项。此时它会关闭 Windows 自带的横幅，包括 Defender 的横幅。Defender 仍会继续保护你。",
+   "<b>以自己的样式显示 Windows 通知，</b>前提是你保留该选项。此时它会关闭各应用的 Windows 横幅，但绝不会关闭“Windows 安全中心”的横幅。1.7.70 版本还会关闭 Defender 的横幅。Defender 仍会继续保护你。",
    "<b>连接互联网，</b>用于更新、天气、歌词、封面等功能。每天一次匿名信号用于统计用户数量，可在“设置 › 通用”中关闭。",
    "<b>安装时不需要管理员权限，</b>只对你的账户生效。"
   ],
@@ -318,7 +318,7 @@ const T = {
   "now": "Как обстоят дела",
   "nowP": [
    "<b>Сегодня мы предлагаем версию 1.7.70.</b> При последней проверке на VirusTotal 25 декабря 2026 года её отмечал 1 антивирус из 69 (Elastic).",
-   "<b>Мы отозвали версию 1.7.74</b> 26 декабря, потому что её отмечали антивирусы. Microsoft проверила её: файлы не соответствуют её критериям вредоносных или нежелательных программ, и она сняла своё предупреждение. В тот же вечер её всё ещё отмечали 12 антивирусов из 66, в том числе Bitdefender. Мы сообщили об этом Bitdefender и ждём ответа.",
+   "<b>Мы отозвали версию 1.7.74</b> 26 декабря, потому что её отмечали антивирусы. Microsoft проверила её: файлы не соответствуют её критериям вредоносных или нежелательных программ, и она сняла своё предупреждение. В тот же вечер её всё ещё отмечали 12 антивирусов из 66, в том числе Bitdefender. Затем Bitdefender проверила присланный файл и подтвердила, что он чистый.",
    "Мы проверили, что файл на сайте в точности тот, который мы собрали, и не нашли скрытого кода. Всё указывает на ложную тревогу, но подтвердить это могут только разработчики антивирусов."
   ],
   "why": "Почему так происходит",
@@ -332,7 +332,7 @@ const T = {
    "<b>Запускается вместе с Windows,</b> если хочешь. Это отключается в настройках Grwoth или в автозагрузке Windows, в зависимости от версии.",
    "<b>Слушает сочетания клавиш и мышь,</b> чтобы открывать меню или шкалу громкости. То, что ты печатаешь, не сохраняется и не отправляется.",
    "<b>Скрывает панель задач Windows</b> и возвращает её при выходе или удалении.",
-   "<b>Показывает уведомления Windows в своём стиле,</b> если эта функция включена. Тогда он отключает баннеры самой Windows, включая баннеры Defender. Defender продолжает тебя защищать.",
+   "<b>Показывает уведомления Windows в своём стиле,</b> если эта функция включена. Тогда он отключает баннеры Windows твоих приложений, но никогда не трогает «Безопасность Windows». Версия 1.7.70 отключает и баннеры Defender. Defender продолжает тебя защищать.",
    "<b>Подключается к интернету</b> для обновлений, погоды, текстов песен, обложек и подобных функций. Один анонимный сигнал в день считает пользователей: его можно отключить в Настройки › Основные.",
    "<b>Устанавливается без прав администратора,</b> только для твоей учётной записи."
   ],
@@ -369,7 +369,7 @@ const T = {
   "now": "Jak wygląda sytuacja",
   "nowP": [
    "<b>Dziś oferujemy wersję 1.7.70.</b> Podczas ostatniego skanu w VirusTotal, 25 grudnia 2026, zgłaszał ją 1 z 69 antywirusów (Elastic).",
-   "<b>Wycofaliśmy wersję 1.7.74</b> 26 grudnia, ponieważ zgłaszały ją antywirusy. Microsoft ją sprawdził: pliki nie spełniają jego kryteriów złośliwego ani niechcianego oprogramowania, więc usunął swój alert. Tego samego wieczoru nadal zgłaszało ją 12 z 66 antywirusów, w tym Bitdefender. Zgłosiliśmy to firmie Bitdefender i czekamy na odpowiedź.",
+   "<b>Wycofaliśmy wersję 1.7.74</b> 26 grudnia, ponieważ zgłaszały ją antywirusy. Microsoft ją sprawdził: pliki nie spełniają jego kryteriów złośliwego ani niechcianego oprogramowania, więc usunął swój alert. Tego samego wieczoru nadal zgłaszało ją 12 z 66 antywirusów, w tym Bitdefender. Potem Bitdefender sprawdził przesłany plik i potwierdził, że jest czysty.",
    "Sprawdziliśmy, że plik w sieci jest dokładnie tym, który przygotowaliśmy, i nie znaleźliśmy ukrytego kodu. Wszystko wskazuje na fałszywy alarm, ale potwierdzić to mogą tylko producenci antywirusów."
   ],
   "why": "Dlaczego tak się dzieje",
@@ -383,7 +383,7 @@ const T = {
    "<b>Uruchamia się z Windows,</b> jeśli chcesz. Wyłączysz to w ustawieniach Grwoth albo w aplikacjach startowych Windows, zależnie od wersji.",
    "<b>Nasłuchuje skrótów klawiszowych i myszy,</b> aby otworzyć menu lub pasek głośności. To, co piszesz, nie jest zapisywane ani wysyłane.",
    "<b>Ukrywa pasek zadań Windows</b> i przywraca go przy zamknięciu lub odinstalowaniu.",
-   "<b>Pokazuje powiadomienia Windows w swoim stylu,</b> jeśli zostawisz tę opcję. Wyłącza wtedy banery Windows, także te z Defendera. Defender nadal cię chroni.",
+   "<b>Pokazuje powiadomienia Windows w swoim stylu,</b> jeśli zostawisz tę opcję. Wyłącza wtedy banery Windows twoich aplikacji, ale nigdy te z Zabezpieczeń Windows. Wersja 1.7.70 wyłącza też banery Defendera. Defender nadal cię chroni.",
    "<b>Łączy się z internetem</b> po aktualizacje, pogodę, teksty piosenek, okładki i podobne funkcje. Jeden anonimowy sygnał dziennie liczy użytkowników: wyłączysz go w Ustawienia › Ogólne.",
    "<b>Instaluje się bez uprawnień administratora,</b> tylko na twoim koncie."
   ],
@@ -420,7 +420,7 @@ const T = {
   "now": "Şu anki durum",
   "nowP": [
    "<b>Bugün sunduğumuz sürüm 1.7.70.</b> 25 Aralık 2026’daki son VirusTotal taramasında 69 antivirüsten 1’i uyarı verdi (Elastic).",
-   "<b>1.7.74 sürümünü</b> antivirüsler uyarı verdiği için 26 Aralık’ta <b>geri çektik</b>. Microsoft inceledi: dosyalar kötü amaçlı veya istenmeyen yazılım ölçütlerine uymuyor ve kendi uyarısını kaldırdı. Aynı akşam, Bitdefender dâhil 66 antivirüsten 12’si hâlâ uyarı veriyordu. Bitdefender’a bildirdik ve yanıtını bekliyoruz.",
+   "<b>1.7.74 sürümünü</b> antivirüsler uyarı verdiği için 26 Aralık’ta <b>geri çektik</b>. Microsoft inceledi: dosyalar kötü amaçlı veya istenmeyen yazılım ölçütlerine uymuyor ve kendi uyarısını kaldırdı. Aynı akşam, Bitdefender dâhil 66 antivirüsten 12’si hâlâ uyarı veriyordu. Ardından Bitdefender gönderdiğimiz dosyayı inceledi ve temiz olduğunu doğruladı.",
    "Çevrimiçi dosyanın tam olarak bizim hazırladığımız dosya olduğunu kontrol ettik ve gizli kod bulmadık. Her şey yanlış alarmı gösteriyor, ama bunu yalnızca antivirüs şirketleri doğrulayabilir."
   ],
   "why": "Neden oluyor",
@@ -434,7 +434,7 @@ const T = {
    "İstersen <b>Windows ile başlar.</b> Sürümüne göre Grwoth ayarlarından veya Windows’un başlangıç uygulamalarından kapatabilirsin.",
    "Menüyü veya ses çubuğunu açmak için <b>klavye kısayollarını ve fareyi dinler.</b> Yazdıkların kaydedilmez ve gönderilmez.",
    "<b>Windows görev çubuğunu gizler;</b> çıktığında veya kaldırdığında geri getirir.",
-   "Bu seçeneği açık tutarsan <b>Windows bildirimlerini kendi tarzında gösterir.</b> O zaman Defender’ınkiler dâhil Windows’un kendi bildirim başlıklarını kapatır. Defender seni korumaya devam eder.",
+   "Bu seçeneği açık tutarsan <b>Windows bildirimlerini kendi tarzında gösterir.</b> O zaman uygulamalarının Windows bildirim başlıklarını kapatır, ama Windows Güvenliği’ninkileri asla kapatmaz. 1.7.70 sürümü Defender’ınkileri de kapatır. Defender seni korumaya devam eder.",
    "Güncellemeler, hava durumu, şarkı sözleri, kapaklar ve benzeri özellikler için <b>internete bağlanır.</b> Günde bir anonim sinyal kullanıcıları sayar: Ayarlar › Genel bölümünden kapatabilirsin.",
    "<b>Yönetici izni olmadan,</b> yalnızca senin hesabın için kurulur."
   ],
@@ -462,13 +462,27 @@ const T = {
   "off": "geri çekildi"
  }
 };
+/** Dernière analyse VirusTotal connue de chaque version proposée : à refaire quand Bitdefender aura répondu */
+const SCAN = {
+  '1.8.7': {
+    en: '<b>Version 1.8.7</b> was scanned on VirusTotal on December 29, 2026. Installer: 0 of 63 antivirus engines flagged it. The program it installs: 9 of 67, including Bitdefender. Microsoft Defender flagged neither. We asked Bitdefender to review it and are waiting for its answer.',
+    fr: '<b>La 1.8.7</b> a été analysée sur VirusTotal le 29 décembre 2026. L’installeur : signalé par 0 antivirus sur 63. Le programme qu’il installe : 9 sur 67, dont Bitdefender. Microsoft Defender ne signalait aucun des deux. On a demandé à Bitdefender de l’examiner et on attend sa réponse.',
+    es: '<b>La 1.8.7</b> se analizó en VirusTotal el 29 de diciembre de 2026. El instalador: 0 de 63 antivirus lo marcaban. El programa que instala: 9 de 67, entre ellos Bitdefender. Microsoft Defender no marcaba ninguno de los dos. Pedimos a Bitdefender que lo revise y esperamos su respuesta.',
+    it: '<b>La 1.8.7</b> è stata analizzata su VirusTotal il 29 dicembre 2026. L’installer: segnalato da 0 antivirus su 63. Il programma che installa: 9 su 67, tra cui Bitdefender. Microsoft Defender non segnalava nessuno dei due. Abbiamo chiesto a Bitdefender di esaminarlo e aspettiamo la risposta.',
+    de: '<b>Version 1.8.7</b> wurde am 29. Dezember 2026 auf VirusTotal gescannt. Installationsdatei: von 0 von 63 Virenscannern gemeldet. Das installierte Programm: von 9 von 67, darunter Bitdefender. Microsoft Defender meldete keines von beiden. Wir haben Bitdefender um eine Prüfung gebeten und warten auf Antwort.',
+    zh: '<b>1.8.7 版本</b>于 2026 年 12 月 29 日在 VirusTotal 上扫描。安装包：63 款引擎中 0 款报告。安装后的程序：67 款中有 9 款报告，包括 Bitdefender。Microsoft Defender 对两者均未报告。我们已请 Bitdefender 审查，正在等待答复。',
+    ru: '<b>Версия 1.8.7</b> проверена на VirusTotal 29 декабря 2026 года. Установщик: 0 антивирусов из 63. Программа, которую он устанавливает: 9 из 67, в том числе Bitdefender. Microsoft Defender не отметил ни то, ни другое. Мы попросили Bitdefender проверить её и ждём ответа.',
+    pl: '<b>Wersja 1.8.7</b> została przeskanowana w VirusTotal 29 grudnia 2026 r. Instalator: zgłoszony przez 0 z 63 antywirusów. Instalowany program: przez 9 z 67, w tym Bitdefender. Microsoft Defender nie zgłosił żadnego z nich. Poprosiliśmy Bitdefender o sprawdzenie i czekamy na odpowiedź.',
+    tr: '<b>1.8.7 sürümü</b> 29 Aralık 2026’da VirusTotal’da tarandı. Kurulum dosyası: 63 antivirüsten 0’ı uyarı verdi. Kurduğu program: 67 antivirüsten 9’u, aralarında Bitdefender da var. Microsoft Defender ikisi için de uyarı vermedi. Bitdefender’dan incelemesini istedik ve yanıtını bekliyoruz.'
+  }
+};
 const num = (v) => v.split('.').reduce((a, n) => a * 1000 + +n, 0);
 /** Corps de la page ; `ver` : version proposée. `off` dans empreintes.json : version retirée, gardée pour ceux qui l'ont */
 function body(l, ver) {
   const t = T[l], ul = (a, tag = 'ul') => `<${tag}>${a.map((x) => `<li>${x}</li>`).join('')}</${tag}>`;
   const rows = [...LIST].sort((a, b) => num(b.v) - num(a.v));
   const file = (rows.find((x) => x.v === ver) || { file: 'Grwoth-Interface-Setup.exe' }).file;
-  const B = require('./secours.js'), nowP = ver === B.OLD ? t.nowP : [B.sec(l), ...t.nowP.slice(1)];
+  const B = require('./secours.js'), nowP = ver === B.OLD ? t.nowP : [B.sec(l), ...(SCAN[ver] ? [SCAN[ver][l]] : []), ...t.nowP.slice(1)];
   return `<h2>${t.now}</h2>${nowP.map((p) => `<p>${p}</p>`).join('')}
 <h2>${t.alert}</h2>${ul(t.alertL, 'ol')}
 <h2>${t.gone}</h2>${ul(t.goneL)}
