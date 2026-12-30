@@ -175,6 +175,8 @@ $('nb').onsubmit = async (e) => { e.preventDefault(); if ($('nbt').value.trim().
 const NB = ['n1', 'n7', 'n30', 'd1', 'd7', 'd30', 'total', 'now', 'gone'];
 // Comptage de l'app coupé du 29/12/2026 22 h 16 au 1er janvier vers 9 h (ancien serveur à sa limite) : pas de faux chiffres
 const coupe = (day, actifs) => day === '2026-12-30' || day === '2026-12-31' || (day === '2027-01-01' && actifs < 300);
+// Ce que valent les totaux quand la période touche la coupure : '' si elle ne la touche pas
+const manque = (auj, stop, n) => { if (stop) return 'compté jusqu’au 29 décembre'; const de = new Date(auj + 'T12:00:00Z'); de.setUTCDate(de.getUTCDate() - n + 1); const d = de.toISOString().slice(0, 10); return d <= '2027-01-01' && auj >= '2026-12-30' ? 'sans les 30 et 31 décembre' : ''; };
 async function users() {
   try {
     const c = await call(null, '?chiffres=1'), n = (x) => Number(x).toLocaleString('fr-FR'), pc = (x) => (c.total ? Math.round(x / c.total * 100) : 0) + ' % des installations';
@@ -183,8 +185,11 @@ async function users() {
     const dl = c.dl || {}, z = (x) => (x == null ? '–' : n(x)), auj = c.jours.at(-1);
     $('u-dl1').textContent = z(dl.d1); $('u-dl7').textContent = z(dl.d7); $('u-dl1p').textContent = 'Hier, sur toute la journée : ' + z(dl.hier);
     const stop = coupe(auj.day, auj.a); $('u-coupe').hidden = !stop;
+    const m7 = manque(auj.day, stop, 7), m30 = manque(auj.day, stop, 30), dire = (k, t) => { const c = $('u-' + k).parentElement; let e = c.querySelector('.trou'); if (!e) { e = document.createElement('span'); e.className = 'meta trou'; c.append(e); } e.textContent = t; e.hidden = !t; };
+    for (const k of ['n7', 'd7']) dire(k, m7); for (const k of ['n30', 'd30']) dire(k, m30); for (const k of ['total', 'now', 'gone']) dire(k, stop ? m7 : '');
+    for (const k of ['n', 'a', 'g']) { let e = $('g-' + k).parentElement.querySelector('.trou'); if (!e) { e = document.createElement('p'); e.className = 'sub trou'; $('g-' + k).before(e); } e.textContent = '30 et 31 décembre : pas de comptage'; e.hidden = !m30; }
     if (stop) { $('u-n1').textContent = $('u-d1').textContent = '–'; $('u-n1p').textContent = 'Comptage en pause'; }
-    for (const [k, col, t] of [['n', 'var(--aqua)', 'Installations'], ['a', 'var(--blue)', 'Utilisateurs'], ['g', 'var(--bad)', 'Suppressions']]) Dash.bars($('g-' + k), c.jours.map((x) => ({ ...Dash.dayLabels(x.day), v: x[k] })), col, t);
+    for (const [k, col, t] of [['n', 'var(--aqua)', 'Installations'], ['a', 'var(--blue)', 'Utilisateurs'], ['g', 'var(--bad)', 'Suppressions']]) Dash.bars($('g-' + k), c.jours.map((x) => ({ ...Dash.dayLabels(x.day), v: coupe(x.day, x.a) ? 0 : x[k] })), col, t);
   } catch { for (const i of NB) if ($('u-' + i).textContent === '…') $('u-' + i).textContent = '–'; }
 }
 let asked = false;
