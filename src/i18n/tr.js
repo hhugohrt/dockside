@@ -1,7 +1,7 @@
 // Turc. Mêmes clés que src/template.html (data-i18n)
 module.exports = {
   'nav.demo': 'Önizleme', 'nav.desks': 'Örnekler', 'nav.features': 'Özellikler', 'nav.install': 'Kurulum', 'nav.reviews': 'Yorumlar', 'nav.faq': 'Sorular', 'nav.cta': 'İndir',
-  'hero.chip': 'Şimdiden <b>7.000’den fazla kullanıcı</b>',
+  'hero.chip': 'Şimdiden <b>8.000’den fazla kullanıcı</b>',
   'hero.title': 'Windows masaüstün,<br><em>sonunda güzel.</em>',
   'hero.lead': 'Akıcı bir dock, istediğin yere koyduğun widget’lar ve ekranın üstünde canlı bir ada. Grwoth Interface, hiçbir şeyi bozmadan görev çubuğunun yerini alır.',
   'store.small': 'Ücretsiz indir:', 'hero.see': 'Canlı gör',

@@ -1,7 +1,7 @@
 // Polonais. Mêmes clés que src/template.html (data-i18n)
 module.exports = {
   'nav.demo': 'Podgląd', 'nav.desks': 'Przykłady', 'nav.features': 'Funkcje', 'nav.install': 'Instalacja', 'nav.reviews': 'Opinie', 'nav.faq': 'Pytania', 'nav.cta': 'Pobierz',
-  'hero.chip': 'Już <b>ponad 7000 użytkowników</b>',
+  'hero.chip': 'Już <b>ponad 8000 użytkowników</b>',
   'hero.title': 'Twój pulpit Windows,<br><em>wreszcie piękny.</em>',
   'hero.lead': 'Płynny dock, widżety tam, gdzie chcesz, i żywa wyspa u góry ekranu. Grwoth Interface zastępuje pasek zadań i niczego nie psuje.',
   'store.small': 'Pobierz za darmo na', 'hero.see': 'Zobacz na żywo',

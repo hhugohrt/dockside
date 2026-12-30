@@ -1,7 +1,7 @@
 // Russe. Mêmes clés que src/template.html (data-i18n)
 module.exports = {
   'nav.demo': 'Демо', 'nav.desks': 'Примеры', 'nav.features': 'Функции', 'nav.install': 'Установка', 'nav.reviews': 'Отзывы', 'nav.faq': 'Вопросы', 'nav.cta': 'Скачать',
-  'hero.chip': 'Уже <b>более 7000 пользователей</b>',
+  'hero.chip': 'Уже <b>более 8000 пользователей</b>',
   'hero.title': 'Твой рабочий стол Windows,<br><em>наконец красивый.</em>',
   'hero.lead': 'Плавный док, виджеты где угодно и живой остров вверху экрана. Grwoth Interface заменяет панель задач и ничего не ломает.',
   'store.small': 'Скачать бесплатно для', 'hero.see': 'Посмотреть вживую',
