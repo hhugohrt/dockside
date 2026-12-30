@@ -54,6 +54,9 @@ ul { margin: 10px 0 0; padding-left: 18px; } li { margin: 4px 0; }
     <p class="note">Ces messages sont privés. Les e-mails servent seulement à répondre à la personne.</p>
   </main>
   <main id="tab-stats" hidden>
+    <div class="card" id="u-coupe" hidden style="border-color:rgba(255,184,77,.55);margin-bottom:14px"><b>Comptage de l’app en pause jusqu’au 1er janvier</b><p class="sub" style="margin:6px 0 0">Les ouvertures, les installations et les suppressions ne sont pas comptées en ce moment. L’app marche normalement chez les gens. Les téléchargements, comptés par GitHub, restent justes.</p></div>
+    <h2>Téléchargements</h2>
+    <div class="users"><div class="card hero"><span class="meta">Téléchargements aujourd’hui</span><div class="big" id="u-dl1">…</div><span class="meta" id="u-dl1p">&nbsp;</span></div><div class="card"><span class="meta">Ces 7 derniers jours</span><div class="big" id="u-dl7">…</div><span class="meta">mises à jour comprises</span></div></div>
     <h2>Installations</h2>
     <div class="users"><div class="card hero"><span class="meta">Ont installé l’app aujourd’hui</span><div class="big" id="u-n1">…</div><span class="meta" id="u-n1p">&nbsp;</span></div><div class="card"><span class="meta">Ces 7 derniers jours</span><div class="big " id="u-n7">…</div></div><div class="card"><span class="meta">Ces 30 derniers jours</span><div class="big " id="u-n30">…</div></div></div>
     <div class="card"><h3>Nouvelles installations par jour</h3><p class="sub">PC qui ouvrent l’app pour la première fois</p><div class="chart" id="g-n"></div></div>
@@ -170,11 +173,17 @@ $('nu').onsubmit = async (e) => { e.preventDefault(); if ($('nut').value.trim().
 $('nb').onsubmit = async (e) => { e.preventDefault(); if ($('nbt').value.trim().length < 4) return $('nbt').focus(); if (await send({ action: 'bug', title: $('nbt').value, text: $('nbd').value }, 'Bug ajouté')) $('nbt').value = $('nbd').value = ''; };
 // ---------- État et version de test ----------
 const NB = ['n1', 'n7', 'n30', 'd1', 'd7', 'd30', 'total', 'now', 'gone'];
+// Comptage de l'app coupé du 29/12/2026 22 h 16 au 1er janvier vers 9 h (ancien serveur à sa limite) : pas de faux chiffres
+const coupe = (day, actifs) => day === '2026-12-30' || day === '2026-12-31' || (day === '2027-01-01' && actifs < 300);
 async function users() {
   try {
     const c = await call(null, '?chiffres=1'), n = (x) => Number(x).toLocaleString('fr-FR'), pc = (x) => (c.total ? Math.round(x / c.total * 100) : 0) + ' % des installations';
     for (const i of NB) $('u-' + i).textContent = n(c[i]);
     $('u-n1p').textContent = 'Hier, sur toute la journée : ' + n(c.jours.at(-2).n); $('u-nowp').textContent = pc(c.now); $('u-gonep').textContent = pc(c.gone);
+    const dl = c.dl || {}, z = (x) => (x == null ? '–' : n(x)), auj = c.jours.at(-1);
+    $('u-dl1').textContent = z(dl.d1); $('u-dl7').textContent = z(dl.d7); $('u-dl1p').textContent = 'Hier, sur toute la journée : ' + z(dl.hier);
+    const stop = coupe(auj.day, auj.a); $('u-coupe').hidden = !stop;
+    if (stop) { $('u-n1').textContent = $('u-d1').textContent = '–'; $('u-n1p').textContent = 'Comptage en pause'; }
     for (const [k, col, t] of [['n', 'var(--aqua)', 'Installations'], ['a', 'var(--blue)', 'Utilisateurs'], ['g', 'var(--bad)', 'Suppressions']]) Dash.bars($('g-' + k), c.jours.map((x) => ({ ...Dash.dayLabels(x.day), v: x[k] })), col, t);
   } catch { for (const i of NB) if ($('u-' + i).textContent === '…') $('u-' + i).textContent = '–'; }
 }
