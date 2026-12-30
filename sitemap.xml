@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://grwoth.io/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://grwoth.io/"/>
@@ -18,7 +18,7 @@
   </url>
   <url>
     <loc>https://grwoth.io/fr/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://grwoth.io/"/>
@@ -34,7 +34,7 @@
   </url>
   <url>
     <loc>https://grwoth.io/es/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://grwoth.io/"/>
@@ -50,7 +50,7 @@
   </url>
   <url>
     <loc>https://grwoth.io/it/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://grwoth.io/"/>
@@ -66,7 +66,7 @@
   </url>
   <url>
     <loc>https://grwoth.io/de/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://grwoth.io/"/>
@@ -82,7 +82,7 @@
   </url>
   <url>
     <loc>https://grwoth.io/zh/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://grwoth.io/"/>
@@ -98,7 +98,7 @@
   </url>
   <url>
     <loc>https://grwoth.io/ru/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://grwoth.io/"/>
@@ -114,7 +114,7 @@
   </url>
   <url>
     <loc>https://grwoth.io/pl/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://grwoth.io/"/>
@@ -130,7 +130,7 @@
   </url>
   <url>
     <loc>https://grwoth.io/tr/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://grwoth.io/"/>
@@ -146,7 +146,7 @@
   </url>
   <url>
     <loc>https://grwoth.io/guide/customize-windows-11-taskbar/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://grwoth.io/guide/customize-windows-11-taskbar/"/>
@@ -162,7 +162,7 @@
   </url>
   <url>
     <loc>https://grwoth.io/fr/guide/personnaliser-barre-des-taches-windows-11/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://grwoth.io/guide/customize-windows-11-taskbar/"/>
@@ -178,7 +178,7 @@
   </url>
   <url>
     <loc>https://grwoth.io/es/guia/personalizar-barra-de-tareas-windows-11/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://grwoth.io/guide/customize-windows-11-taskbar/"/>
@@ -194,7 +194,7 @@
   </url>
   <url>
     <loc>https://grwoth.io/it/guida/personalizzare-barra-delle-applicazioni-windows-11/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://grwoth.io/guide/customize-windows-11-taskbar/"/>
@@ -210,7 +210,7 @@
   </url>
   <url>
     <loc>https://grwoth.io/de/anleitung/windows-11-taskleiste-anpassen/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://grwoth.io/guide/customize-windows-11-taskbar/"/>
@@ -226,7 +226,7 @@
   </url>
   <url>
     <loc>https://grwoth.io/zh/guide/windows-11-taskbar-customize/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://grwoth.io/guide/customize-windows-11-taskbar/"/>
@@ -242,7 +242,7 @@
   </url>
   <url>
     <loc>https://grwoth.io/ru/gid/nastroika-paneli-zadach-windows-11/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://grwoth.io/guide/customize-windows-11-taskbar/"/>
@@ -258,7 +258,7 @@
   </url>
   <url>
     <loc>https://grwoth.io/pl/poradnik/dostosuj-pasek-zadan-windows-11/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://grwoth.io/guide/customize-windows-11-taskbar/"/>
@@ -274,7 +274,7 @@
   </url>
   <url>
     <loc>https://grwoth.io/tr/rehber/windows-11-gorev-cubugu-ozellestirme/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://grwoth.io/guide/customize-windows-11-taskbar/"/>
@@ -290,7 +290,7 @@
   </url>
   <url>
     <loc>https://grwoth.io/reviews/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://grwoth.io/reviews/"/>
@@ -306,7 +306,7 @@
   </url>
   <url>
     <loc>https://grwoth.io/fr/avis/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://grwoth.io/reviews/"/>
@@ -322,7 +322,7 @@
   </url>
   <url>
     <loc>https://grwoth.io/es/resenas/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://grwoth.io/reviews/"/>
@@ -338,7 +338,7 @@
   </url>
   <url>
     <loc>https://grwoth.io/it/recensioni/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://grwoth.io/reviews/"/>
@@ -354,7 +354,7 @@
   </url>
   <url>
     <loc>https://grwoth.io/de/bewertungen/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://grwoth.io/reviews/"/>
@@ -370,7 +370,7 @@
   </url>
   <url>
     <loc>https://grwoth.io/zh/reviews/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://grwoth.io/reviews/"/>
@@ -386,7 +386,7 @@
   </url>
   <url>
     <loc>https://grwoth.io/ru/otzyvy/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://grwoth.io/reviews/"/>
@@ -402,7 +402,7 @@
   </url>
   <url>
     <loc>https://grwoth.io/pl/opinie/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://grwoth.io/reviews/"/>
@@ -418,7 +418,7 @@
   </url>
   <url>
     <loc>https://grwoth.io/tr/yorumlar/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://grwoth.io/reviews/"/>
@@ -434,7 +434,7 @@
   </url>
   <url>
     <loc>https://grwoth.io/security/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://grwoth.io/security/"/>
@@ -450,7 +450,7 @@
   </url>
   <url>
     <loc>https://grwoth.io/fr/securite/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://grwoth.io/security/"/>
@@ -466,7 +466,7 @@
   </url>
   <url>
     <loc>https://grwoth.io/es/seguridad/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://grwoth.io/security/"/>
@@ -482,7 +482,7 @@
   </url>
   <url>
     <loc>https://grwoth.io/it/sicurezza/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://grwoth.io/security/"/>
@@ -498,7 +498,7 @@
   </url>
   <url>
     <loc>https://grwoth.io/de/sicherheit/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://grwoth.io/security/"/>
@@ -514,7 +514,7 @@
   </url>
   <url>
     <loc>https://grwoth.io/zh/anquan/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://grwoth.io/security/"/>
@@ -530,7 +530,7 @@
   </url>
   <url>
     <loc>https://grwoth.io/ru/bezopasnost/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://grwoth.io/security/"/>
@@ -546,7 +546,7 @@
   </url>
   <url>
     <loc>https://grwoth.io/pl/bezpieczenstwo/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://grwoth.io/security/"/>
@@ -562,7 +562,7 @@
   </url>
   <url>
     <loc>https://grwoth.io/tr/guvenlik/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://grwoth.io/security/"/>
@@ -578,32 +578,32 @@
   </url>
   <url>
     <loc>https://grwoth.io/privacy/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://grwoth.io/fr/confidentialite/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://grwoth.io/terms/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://grwoth.io/fr/conditions/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://grwoth.io/licenses/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://grwoth.io/fr/licences/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <priority>0.4</priority>
   </url>
 </urlset>

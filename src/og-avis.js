@@ -29,7 +29,7 @@ p{margin-top:26px;color:#a1a1a6;font-size:26px}
 <body><div class="brand"><img src="${logo}">Grwoth Interface</div>
 <main><div><h1>${T[l][0]}<em>${T[l][1]}</em></h1><p>${T[l][2]}</p></div><div class="n"><b>${avg}</b><span>★★★★★</span></div></main></body></html>`;
 app.whenReady().then(async () => {
-  const r = await (await fetch('https://grwoth-avis.netlify.app/api/reviews')).json();
+  const r = await (await fetch('https://serveur.grwoth.io/api/reviews')).json();
   const avg = (r.reduce((a, x) => a + x.rating, 0) / r.length).toFixed(1);
   const w = new BrowserWindow({ width: 1200, height: 630, show: false, useContentSize: true, webPreferences: { offscreen: true } });
   for (const l of (process.argv[2] || Object.keys(T).join()).split(',')) {

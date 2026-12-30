@@ -9,6 +9,6 @@ module.exports = ({ LANGS, NAMES, home, SITE, V }) => `<!DOCTYPE html><html lang
   l = H[l] ? l : (navigator.language || 'en').slice(0, 2);
   function go() { location.replace((H[l] || H.en) + '?via=' + n); }
   var t = setTimeout(go, 6000); // serveur trop lent : on ne perd pas la visite
-  fetch('https://grwoth-avis.netlify.app/api/lien?n=' + n).then(function (r) { return r.json(); }).then(function (j) { clearTimeout(t); if (j.ok) go(); else d.classList.remove('lien'); }).catch(function () { clearTimeout(t); go(); });
+  fetch('https://serveur.grwoth.io/api/lien?n=' + n).then(function (r) { return r.json(); }).then(function (j) { clearTimeout(t); if (j.ok) go(); else d.classList.remove('lien'); }).catch(function () { clearTimeout(t); go(); });
 })();
 </script></head><body class="guide-page"><main class="article" style="text-align:center;padding-top:20vh"><p class="kicker">404</p><h1>Page not found.</h1><p class="article-lead">${LANGS.map((x) => `<a href="${home(x)}">${NAMES[x]}</a>`).join(' · ')}</p></main></body></html>\n`;

@@ -1,5 +1,5 @@
 // Mesure d'audience sans cookie (compteurs agrégés par jour, rien de personnel)
-(function(){var T='https://grwoth-avis.netlify.app/api/track',L=(document.documentElement.lang||'en').slice(0,2),q=new URLSearchParams(location.search),V=(q.get('via')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,24);function s(t){try{var b=JSON.stringify({t:t,p:location.pathname,l:L,r:document.referrer,s:q.get('ref')||q.get('utm_source')||V&&'lien '+V||'',a:V||undefined});if(!(navigator.sendBeacon&&navigator.sendBeacon(T,new Blob([b],{type:'text/plain'}))))fetch(T,{method:'POST',body:b,keepalive:true,mode:'no-cors'})}catch(e){}}if(!/^(localhost|127\.)/.test(location.hostname)){s('view');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-dl]');if(a)s('dl')},true)}if(V)document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a&&a.origin===location.origin&&!a.download&&a.search.indexOf('via=')<0){var u=new URL(a.href);u.searchParams.set('via',V);a.href=u.href}},true)})();
+(function(){var T='https://serveur.grwoth.io/api/track',L=(document.documentElement.lang||'en').slice(0,2),q=new URLSearchParams(location.search),V=(q.get('via')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,24);function s(t){try{var b=JSON.stringify({t:t,p:location.pathname,l:L,r:document.referrer,s:q.get('ref')||q.get('utm_source')||V&&'lien '+V||'',a:V||undefined});if(!(navigator.sendBeacon&&navigator.sendBeacon(T,new Blob([b],{type:'text/plain'}))))fetch(T,{method:'POST',body:b,keepalive:true,mode:'no-cors'})}catch(e){}}if(!/^(localhost|127\.)/.test(location.hostname)){s('view');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-dl]');if(a)s('dl')},true)}if(V)document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a&&a.origin===location.origin&&!a.download&&a.search.indexOf('via=')<0){var u=new URL(a.href);u.searchParams.set('via',V);a.href=u.href}},true)})();
 
 // ---------- Langue : une vraie page par langue (/, /fr/, /es/, /it/, /de/, /zh/, /ru/, /pl/, /tr/) ----------
 const LANG = (document.documentElement.lang || 'en').slice(0, 2);
@@ -644,7 +644,7 @@ for (const det of document.querySelectorAll('.faq details, .ss-note')) {
 
 // ---------- Avis : donnés depuis l'app (un par PC), affichés ici ----------
 (() => {
-  const API = 'https://grwoth-avis.netlify.app/api/reviews';
+  const API = 'https://serveur.grwoth.io/api/reviews';
   const grid = document.getElementById('rev-grid');
   const empty = document.getElementById('rev-empty');
   const sum = document.getElementById('rev-sum');

@@ -1,7 +1,7 @@
 // Commun aux deux dashboards : connexion (nom + mot de passe, enregistrée), menu, passage d'un dashboard à l'autre.
 // Tous les droits sont vérifiés par le serveur (/api/equipe) : rien ici ne protège quoi que ce soit.
 const Dash = (() => {
-  const API = 'https://grwoth-avis.netlify.app/api', page = document.body.dataset.page;
+  const API = 'https://serveur.grwoth.io/api', page = document.body.dataset.page;
   const $ = (i) => document.getElementById(i), esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const get = (k) => { try { return localStorage.getItem(k) || ''; } catch { return ''; } }, set = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch {} };
   const ADMIN = 'grwoth-admin', TEAM = 'grwoth-equipe', WHO = 'grwoth-qui';

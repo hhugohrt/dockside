@@ -58,7 +58,7 @@
   let wait;
   addEventListener('resize', () => { clearTimeout(wait); wait = setTimeout(() => { if (all.length && wanted() !== n) draw(0); }, 150); });
 
-  fetch('https://grwoth-avis.netlify.app/api/reviews').then((r) => (r.ok ? r.json() : [])).then((d) => {
+  fetch('https://serveur.grwoth.io/api/reviews').then((r) => (r.ok ? r.json() : [])).then((d) => {
     all = (Array.isArray(d) ? d : []).filter((r) => r && r.rating >= 1 && r.rating <= 5);
     if (!all.length) return;
     const avg = (all.reduce((a, r) => a + r.rating, 0) / all.length).toFixed(1);
